@@ -1,0 +1,18 @@
+services:
+  app:
+    container_name: app
+    build:
+      context: ./app  
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000" 
+    volumes:
+      - ./app/wegia:/app  
+    environment:
+      - NODE_ENV=development 
+    networks:
+      - wegia-network
+
+networks:
+  wegia-network:
+    driver: bridge
