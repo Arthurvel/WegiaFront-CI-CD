@@ -1,6 +1,6 @@
 // Mixins de responsividade e variaveis de css
 @use "responsive" as *;
-@use "css-variables" as *;
+@use "variables" as *;
 
 * {
     margin: 0;
