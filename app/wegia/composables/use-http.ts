@@ -1,0 +1,24 @@
+const useHttp = (endpoint: string, options: RequestInit = {}) => {
+  const config = useRuntimeConfig();
+  const baseURL = config.public.BASE_URL_API_WEGIA;
+  const url = `${baseURL}${endpoint}`;
+
+  const dataToken = buscarTokenCookie()
+  let autenticador = ''
+
+  if(dataToken?.value) {
+    autenticador = dataToken?.value ? `${dataToken.value.tipo} ${dataToken.value.token}` : ''
+  }
+
+  return $fetch(url, {
+    method: options.method || 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+      'Authorization': autenticador
+    },
+    ...options,
+  });
+};
+
+export default useHttp;

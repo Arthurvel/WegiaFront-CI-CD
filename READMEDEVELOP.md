@@ -6,6 +6,7 @@ Este README oferece uma visão geral das tecnologias utilizadas, como rodar o pr
 
 * Nuxt 3
 * Pinia 3
+* Fontawesome
 * Docker
 * Nginx
 * Sass
@@ -104,3 +105,4 @@ A pasta **composables** contém funções reutilizáveis que lidam com a comunic
 - [Nuxt 3](https://nuxt.com/)
 - [Pinia 3](https://pinia.vuejs.org/)
 - [Sass](https://sass-lang.com/)
+- [UseCookie](https://nuxt.com/docs/api/composables/use-cookie)

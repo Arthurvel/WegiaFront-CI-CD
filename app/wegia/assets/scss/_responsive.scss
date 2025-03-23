@@ -1,34 +1,34 @@
 // até 576px
 @mixin sm {
-    @media (max-width: 576px) {
+    @media (min-width: 576px) {
         @content;
     }
 }
   
 // até 768px
 @mixin md {
-    @media (max-width: 768px) {
+    @media (min-width: 768px) {
       @content;
     }
 }
   
 // até 768px
 @mixin lg {
-    @media (max-width: 1024px) {
+    @media (min-width: 1024px) {
       @content;
     }
 }
   
 // até 1200px
 @mixin xl {
-    @media (max-width: 1200px) {
+    @media (min-width: 1200px) {
         @content;
     }
 }
   
 // até 1400px
 @mixin xxl {
-    @media (max-width: 1400px) {
+    @media (min-width: 1400px) {
         @content;
     }
 }
