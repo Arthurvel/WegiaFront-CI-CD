@@ -1,7 +1,9 @@
 <template>
   <div>
     <Alert v-if="visivel" />
-    <NuxtPage />
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
   </div>
 </template>
 

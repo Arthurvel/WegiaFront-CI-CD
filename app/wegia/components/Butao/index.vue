@@ -1,11 +1,12 @@
 <template>
-    <button :type="type" @click="handleClick">{{ texto }}</button>
+    <button :type="type" @click="handleClick" :class="classExtra">{{ texto }}</button>
 </template>
 
 <script setup lang="ts">
 
 defineProps({
     texto: String,
+    classExtra: String,
     type: {
         type: String,
         default: 'button'
@@ -28,6 +29,10 @@ button {
     color: $color-tertiary;
     height: 32px;
     width: 100%;
+}
+
+button.erro {
+    background: $color-error;
 }
 
 </style>

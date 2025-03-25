@@ -26,7 +26,7 @@ export const useAuthStore = defineStore('auth', {
 
             pessoaStore.setPessoa(data.pessoa)
 
-            router.push('/home')
+            router.push('/')
         } catch (error) {
             const alertStore = useAlertStore()
             alertStore.mostrarAlerta('error', 'Usuário ou senha inválidos!')
