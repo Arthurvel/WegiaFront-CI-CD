@@ -37,12 +37,15 @@
 
 import { useAuthStore } from '~/stores/authStore';
 
+definePageMeta({
+  layout: false
+});
+
 const authStore = useAuthStore()
 const credenciais = reactive({
     cpf: '',
     senha: ''
 })
-
 
 const enviarFormulario = () => {
     authStore.fetchLogin(credenciais)
