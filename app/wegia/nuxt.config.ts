@@ -14,11 +14,23 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       BASE_URL_API_WEGIA: process.env.BASE_URL_API_WEGIA, 
+      BASE_URL_API_CEP: process.env.BASE_URL_API_CEP, 
     },
 
   },
 
   vite: {
+    server: {
+      proxy: {
+        '/wegia/': {
+          target: process.env.BASE_URL_API_WEGIA,
+          ws: true,
+          changeOrigin: true,
+          secure: false,
+          rewrite: (path) => path.replace('/wegia/', '/')
+        }
+      }
+    },
     css: {
       preprocessorOptions: {
         scss: {

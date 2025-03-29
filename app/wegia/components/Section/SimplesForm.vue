@@ -5,11 +5,15 @@
         <form>
             <slot />
 
-            <Butao 
-                :texto="textoButao"
-                class="butao"
-                @click-botao="handleClick"
-            />
+            <div class="botoes">
+                <slot name="botao" />
+                <Butao 
+                    :texto="textoBotao"
+                    :bloqueado="bloqueado"
+                    class="botao"
+                    @click-botao="handleClick"
+                />
+            </div>
         </form>
 
     </div>
@@ -19,9 +23,13 @@
 
 defineProps({
     titulo: String,
-    textoButao: {
+    textoBotao: {
         type: String,
         default: 'Enviar'
+    },
+    bloqueado: {
+        type: Boolean,
+        default: false
     }
 })
 
@@ -33,7 +41,7 @@ const handleClick = () => {
 
 </script>
 
-<style scoped lang="scss">
+<style lang="scss">
 
 .simples-form {
     .titulo {
@@ -52,13 +60,22 @@ const handleClick = () => {
         min-height: 120px;
         padding: 24px;
 
-        .butao {
-            align-self: flex-end;
-            margin-top: 24px;
-            font-weight: 700;
-            height: 40px;
-            width: 80px;
+        .botoes {
+            display: flex;
+            flex-direction: row;
+            gap: 8px;
+            justify-content: flex-end;
+
+            .botao {
+                align-self: flex-end;
+                margin-top: 24px;
+                font-weight: 700;
+                height: 40px;
+                text-transform: capitalize;
+                width: 80px;
+            }
         }
+
     }
 }
 

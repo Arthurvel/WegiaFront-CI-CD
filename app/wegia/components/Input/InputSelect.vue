@@ -7,7 +7,7 @@
             </label>
     
             <div class="select-container">
-                <select v-model="selectedValue">
+                <select v-model="selectedValue" @change="selectChange" :disabled="bloqueado" :class="{'bloqueado': bloqueado}">
                     <option value="">Selecionar</option>
                     <option 
                         v-for="o in opcoesLocal" 
@@ -29,19 +29,23 @@
 <script setup lang="ts">
 
 const props = defineProps({
-    modelValue: String,
+    modelValue: [String, Number] as PropType<string | number>,
     label: String,
     obrigatorio: Boolean,
     erro: String,
     storeOpcoes: Object,
+    bloqueado: {
+        type: Boolean,
+        default: false
+    },
     opcoes: {
-        type: Array as () => { value: string, texto: string }[],
+        type: Array as () => { value: string | number, texto: string }[],
     }
 });
-const emit = defineEmits(['update:modelValue']);
+const emit = defineEmits(['update:modelValue', 'select-change']);
 const opcoesLocal = computed(() => {
     let opt;
-    if (props.storeOpcoes) {
+    if (props.storeOpcoes && props.storeOpcoes.action) {
         const { store, stateProp } = props.storeOpcoes;
 
         opt =  store()[stateProp]
@@ -52,6 +56,10 @@ const opcoesLocal = computed(() => {
     return opt
 })
 
+const selectChange = (event: Event) => {
+    const valor = (event.target as HTMLInputElement).value
+    emit("select-change", valor)
+}
 
 onMounted(async () => {
     if (props.storeOpcoes) {
@@ -90,7 +98,7 @@ const abrirModal = () => {
             color: $color-octonary;
             display: block;
             margin-bottom: 8px;
-            min-width: 120px;
+            width: 136px;
 
             span {
                 color: $color-error;
@@ -123,6 +131,10 @@ const abrirModal = () => {
                     box-shadow: 0 0 6px rgba($color-primary, 0.4);
                     outline: none;
                 }
+            }
+
+            select.bloqueado {
+                cursor:not-allowed;
             }
 
             .dropdown-icon {

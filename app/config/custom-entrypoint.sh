@@ -7,6 +7,4 @@ else
     npm run start &
 fi
 
-nginx -g 'daemon off;' &
-
-tail -f /dev/null
+nginx -g 'daemon off;'

@@ -9,6 +9,13 @@ class PessoaService {
     async getPessoaPorCpf(cpf: string) {
         return await useHttp(`${this.baseRoute}/${cpf}`);
     }
+
+    async putPessoa(body, id: number) {
+        return await useHttp(`${this.baseRoute}/${id}`, {
+            method: 'Put',
+            body: body
+        });
+    }
 }
 
 export default new PessoaService()

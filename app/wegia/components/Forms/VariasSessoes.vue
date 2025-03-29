@@ -18,6 +18,9 @@
             v-model="item.value"
         />
     </section>
+    <template #botao>
+        <slot name="botao" />
+    </template>
 </SectionSimplesForm>
 
 </template>

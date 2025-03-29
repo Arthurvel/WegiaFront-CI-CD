@@ -75,37 +75,42 @@ const iconClass = computed(() => {
   top: 8px;
   transform: translate(-50%);
   width: 320px;
-  z-index: 99999;
+  z-index: 9999999999999999999999999999999999999999999999999999999999999999999999999;
 
 
   &.success {
     background-color: $color-primary;
-    color: white;
     border: 1px solid darken($color-primary, 10%);
+    color: white;
+    z-index: 99999999;
   }
 
   &.error {
     background-color: $color-error;
-    color: white;
     border: 1px solid darken($color-error, 10%);
+    color: white;
+    z-index: 99999999;
   }
 
   &.warning {
     background-color: $color-warning;
-    color: white;
     border: 1px solid darken($color-warning, 10%);
+    color: white;
+    z-index: 99999999;
   }
 
   &.info {
     background-color: $color-intercurrences;
     color: white;
     border: 1px solid darken($color-intercurrences, 10%);
+    z-index: 99999999;
   }
 
   .alert-content {
     display: flex;
     align-items: center;
     gap: 16px;
+    z-index: 9999999999999;
 
     i {
       font-size: 18px;

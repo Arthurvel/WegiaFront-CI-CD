@@ -3,6 +3,7 @@
       :is="inputComponent" 
       v-bind="$props" 
       @update:modelValue="$emit('update:modelValue', $event)"
+      @update:erro="$emit('update:erro', $event)" 
     />
   </template>
   
@@ -29,6 +30,11 @@ const props = defineProps({
         type: String,
         default: ''
     },
+    bloqueado: {
+      type: Boolean,
+      default: false
+    },
+    desabilitado: Boolean,
     obrigatorio: Boolean,
     icon: String,
     mask: String,

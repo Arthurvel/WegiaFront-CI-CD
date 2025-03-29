@@ -1,3 +1,4 @@
+import type { CepInterface } from "~/interface/Cep/CepInterface";
 import type { FormularioInterface } from "~/interface/Formulario/FormularioInterface";
 
 export const criarFormData = (formulario: { titulo: string; itens: FormularioInterface[] }[]): FormData => {
@@ -11,7 +12,6 @@ export const criarFormData = (formulario: { titulo: string; itens: FormularioInt
 
             if (campo.formatarParaEnviar && typeof valor === "string") {
                 const [campo1, campo2] = campo.formatarParaEnviar
-                console.log(campo1)
                 valor = valor.replace(campo1, campo2);
             }
 
@@ -38,6 +38,27 @@ export const preencherFormulario = (dadosApi: any, formulario: { titulo: string;
                 item.value = valor;
             }
         });
+    });
+}
+
+export const preecherFormularioComCep = (endereco: CepInterface, formulario: { titulo: string; itens: FormularioInterface[] }[]) => {
+
+    formulario.forEach(f => {
+
+        f.itens.forEach(item => {
+
+          if (endereco[item.nome] || item.nome == 'cidade') {
+              if (item.nome == 'cidade') {
+                item.value = endereco.localidade;
+
+            } else if (endereco[item.nome]) {
+                item.value = endereco[item.nome];
+
+            }
+          }
+
+        });
+
     });
 }
 

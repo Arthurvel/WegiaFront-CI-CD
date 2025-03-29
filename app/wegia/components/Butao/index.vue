@@ -1,5 +1,5 @@
 <template>
-    <button :type="type" @click="handleClick" :class="classExtra">{{ texto }}</button>
+    <button :type="type" @click="handleClick" :class="{'bloqueado': bloqueado, classExtra}" :disabled="bloqueado">{{ texto }}</button>
 </template>
 
 <script setup lang="ts">
@@ -10,6 +10,10 @@ defineProps({
     type: {
         type: String,
         default: 'button'
+    },
+    bloqueado: {
+        type: Boolean,
+        default: false
     }
 })
 
@@ -35,4 +39,7 @@ button.erro {
     background: $color-error;
 }
 
+.bloqueado {
+    cursor:not-allowed;
+}
 </style>

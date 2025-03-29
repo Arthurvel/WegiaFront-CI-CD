@@ -1,7 +1,7 @@
 const useHttp = (endpoint: string, options: RequestInit = {}) => {
   const config = useRuntimeConfig();
   const baseURL = config.public.BASE_URL_API_WEGIA;
-  const url = `${baseURL}${endpoint}`;
+  const url = `${baseURL}/api${endpoint}`;
 
   const dataToken = buscarTokenCookie()
   let autenticador = ''

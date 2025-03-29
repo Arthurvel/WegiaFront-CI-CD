@@ -1,0 +1,55 @@
+<template>
+    <Modal @fechar-modal="fecharModal" >
+        <p v-if="texto">{{ texto }}</p>
+        <InputText v-model="valor" :placeholder="placeholder" />
+        <div class="butoes">
+            <Butao texto="Cancelar" :class="'erro'" @click-botao="fecharModal" />
+            <Butao texto="Ok" @click-botao="enviar" />
+        </div>
+    </Modal>
+</template>
+
+<script setup lang="ts">
+
+defineProps({
+    texto: String,
+    placeholder: String
+})
+
+const valor = ref('')
+const emit = defineEmits(['enviar-modal', 'fechar-modal'])
+
+const enviar = async () => {
+    emit('enviar-modal', valor.value)
+}
+
+const fecharModal = () => {
+    emit('fechar-modal')
+}
+
+</script>
+
+<style lang="scss">
+
+.modal  {
+    width: 720px;
+
+    p {
+        margin-bottom: 24px;
+        font-size: 20px;
+    }
+    
+    .butoes {
+        justify-content: flex-end;
+        display: flex;
+        gap: 16px;
+        
+        button {
+            width: 15%;
+            height: 40px;
+        }
+    }
+
+}
+
+</style>

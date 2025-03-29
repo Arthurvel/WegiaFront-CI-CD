@@ -10,7 +10,7 @@ export const menuConfigMixin = ref([
             { nome: 'Funcionários', icone: 'fa fa-briefcase', link: '', submenu: 
                 [
                     { nome: 'Cadastrar Funcionário', icone: '', link: '/funcionario/cadastrar', submenu: [] },
-                    { nome: 'Informações Funcionários', icone: '', link: '', submenu: [] }
+                    { nome: 'Informações Funcionários', icone: '', link: '/funcionario', submenu: [] }
                 ]
             },
             { nome: 'Atendidos', icone: 'fa fa-user', link: '', submenu: 

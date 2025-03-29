@@ -19,6 +19,16 @@ class FormatarParaForm {
         return rgLimpo.replace(/(\d{2})(\d{3})(\d{3})(\d{1})/, '$1.$2.$3-$4');
     }
 
+    formatarCep(cep: string): string {
+        const cepLimpo = cep.replace(/\D/g, '');
+    
+        if (cepLimpo.length !== 8) {
+            return cep;
+        }
+    
+        return cep.replace(/^(\d{5})(\d{3})$/, '$1-$2');
+    }
+
     formatarTelefone(telefone: string): string {
         const telefoneLimpo = telefone.replace(/\D/g, '');
     
@@ -27,6 +37,26 @@ class FormatarParaForm {
         }
     
         return telefoneLimpo.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+    }
+
+    formatarPIS(pis: string) {
+        const pisLimpo = pis.replace(/\D/g, '');
+    
+        if (pisLimpo.length !== 11) {
+            return pisLimpo;
+        }
+    
+        return pisLimpo.replace(/(\d{3})(\d{5})(\d{2})(\d{1})/, '$1.$2.$3-$4');
+    }
+
+    formatarCTPS(ctps: string) {
+        const ctpsLimpo = ctps.replace(/\D/g, '');
+    
+        if (ctpsLimpo.length !== 11) {
+            return ctpsLimpo;
+        }
+    
+        return ctpsLimpo.replace(/(\d{7})(\d{4})/, '$1/$2');
     }
     
 }

@@ -70,7 +70,7 @@ const segundoForm = reactive(cadastrarFuncionario)
 const imagemForm = reactive({ value: null, erro: '', mimeType: 'png|jpg|jpeg'})
 
 const enviarPrimeiroFormulario = async () => {
-    const validacao = ValidateForm.validate(primeiroForm)
+    const validacao = await ValidateForm.validate(primeiroForm)
 
     if(!validacao) return
 
@@ -95,13 +95,12 @@ const enviarPrimeiroFormulario = async () => {
 }
 
 const enviarSegundoFormulario = async () => {
-    const validacao1 = ValidateForm.validate(segundoForm)
+    const validacao1 = await ValidateForm.validate(segundoForm)
     imagemForm.erro = ValidateForm.arquivoValidacao(imagemForm.value, imagemForm.mimeType)
 
     if(!validacao1 && imagemForm.erro.length > 0) return
     
     const formData = criarFormData(segundoForm)
-    console.log(imagemForm.value)
     if (imagemForm.value) {
         formData.append('imagem', imagemForm.value);
     }
