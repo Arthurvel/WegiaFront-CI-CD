@@ -58,7 +58,6 @@ class FormatarParaForm {
     
         return ctpsLimpo.replace(/(\d{7})(\d{4})/, '$1/$2');
     }
-    
 }
 
 export default new FormatarParaForm()

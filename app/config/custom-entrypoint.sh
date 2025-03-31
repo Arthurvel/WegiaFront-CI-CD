@@ -7,4 +7,6 @@ else
     npm run start &
 fi
 
-nginx -g 'daemon off;'
+nginx -g 'daemon off;' > /dev/null &
+sleep 10  &&
+tail -f /var/log/nginx/error.log

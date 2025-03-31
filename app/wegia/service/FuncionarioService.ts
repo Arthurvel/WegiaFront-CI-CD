@@ -96,19 +96,73 @@ class FuncionarioService {
         return await useHttp(`${this.baseRoute}/${id_funcionario}/documento?${params}`)
     }
 
-    async cadastrarTipoDocumentos(body: {arquivo: File, id_docfuncional: number}, id_funcionario: number) {
+    async cadastrarDocumento(body: {arquivo: File, id_docfuncional: number}, id_funcionario: number) {
         return await useHttp(`${this.baseRoute}/${id_funcionario}/documento`, {
             method: 'Post',
-            body: body,
-            headers: {
-                'Content-type': 'multipart/form-data'
-            }
+            body: body
+        })
+    }
+
+    async deletarDocumento(id_documento: number){
+        return await useHttp(`${this.baseRoute}/documento/${id_documento}`, {
+            method: 'Delete'
         })
     }
 
     async buscarTipoDocumentos () {
         return await useHttp(`${this.baseRoute}/documento/tipo`)
     }
+
+    async cadastrarTipoDocumento(body: {nome_docfuncional: string, descricao_docfuncional: string | null}) {
+        return await useHttp(`${this.baseRoute}/documento/tipo`, {
+            method: 'Post',
+            body: body
+        })
+    }
+
+    // Carga Horaria
+
+    async buscarCargaHoraria(id_funcionario: number) {
+        return await useHttp(`${this.baseRoute}/${id_funcionario}/quadro-horario`)
+    }
+
+    async cadastrarCargaHoraria(body, id_funcionario: number) {
+        return await useHttp(`${this.baseRoute}/${id_funcionario}/quadro-horario`, {
+            method: 'Post',
+            body: body
+        })
+    }
+
+    // Dependentes
+
+    async buscarDependentes(id_funcionario: number, params = {}) {
+        return await useHttp(`${this.baseRoute}/${id_funcionario}/dependente?${params}`)
+    }
+
+    async cadastrarDependentes(body) {
+        return await useHttp(`${this.baseRoute}/dependente`, {
+            method: 'Post',
+            body: body
+        })
+    }
+
+    async deletarDependentes(id_dependente: number) {
+        return await useHttp(`${this.baseRoute}/dependente/${id_dependente}`, {
+            method: 'Delete'
+        })
+    }
+
+    async buscarTiposDependentes() {
+        return await useHttp(`${this.baseRoute}/dependente/tipo`)
+    }
+
+    async cadastrarTiposDependentes(body: {descricao: string}) {
+        return await useHttp(`${this.baseRoute}/dependente/tipo`, {
+            method: 'Post',
+            body: body
+        })
+    }
+
 }
 
 export default new FuncionarioService()

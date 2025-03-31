@@ -72,6 +72,14 @@ export const formDataParaJson = (formData: FormData) => {
     return obj; 
 }
 
+export const desabilitarCampos = (formulario: { titulo: string; itens: FormularioInterface[]}[]) => {
+    formulario.forEach(secao => {
+        secao.itens.forEach(campo => {
+            campo.desabilitado = true
+        });
+    });
+}
+
 export const limparCampos = (formulario: { titulo: string; itens: FormularioInterface[] }[]) => {
     formulario.forEach(section => {
         section.itens.forEach(item => {

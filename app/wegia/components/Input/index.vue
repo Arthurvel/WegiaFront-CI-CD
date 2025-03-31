@@ -8,9 +8,11 @@
   </template>
   
 <script setup lang="ts">
+import InputCheckBox from './InputCheckBox.vue';
 import InputRadioButton from './InputRadioButton.vue';
 import InputSelect from './InputSelect.vue';
 import InputText from './InputText.vue';
+import InputTime from './InputTime.vue';
   
 const props = defineProps({
     modelValue: [String, Boolean, Number],
@@ -48,6 +50,10 @@ const inputComponent = computed(() => {
         return InputRadioButton;
       case 'select':
         return InputSelect
+      case 'time':
+        return InputTime
+      case 'checkbox':
+        return InputCheckBox
       default:
         return InputText;
     }

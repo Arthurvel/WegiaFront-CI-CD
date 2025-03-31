@@ -68,6 +68,13 @@
                         <TabelaFuncionarioRemuneracao :id_funcionario="id_funcionario" />
                     </div>
                 </template>
+                <template #6>
+                    <FormsFuncionarioCargaHoraria :id_funcionario="id_funcionario" />
+                </template>
+
+                <template #7>
+                    <TabelaFuncionarioDependente :id_funcionario="id_funcionario" />
+                </template>
             </Abas>
         </div>
     </div>

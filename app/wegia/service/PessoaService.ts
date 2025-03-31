@@ -2,6 +2,13 @@ class PessoaService {
 
     protected baseRoute = '/pessoa'
 
+    async criarPessoa(body) {
+        return await useHttp(`${this.baseRoute}`, {
+            method: 'Post',
+            body: body
+        });
+    }
+
     async getMe() {
         return await useHttp(`${this.baseRoute}/logada`);
     }

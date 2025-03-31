@@ -20,17 +20,6 @@ export default defineNuxtConfig({
   },
 
   vite: {
-    server: {
-      proxy: {
-        '/wegia/': {
-          target: process.env.BASE_URL_API_WEGIA,
-          ws: true,
-          changeOrigin: true,
-          secure: false,
-          rewrite: (path) => path.replace('/wegia/', '/')
-        }
-      }
-    },
     css: {
       preprocessorOptions: {
         scss: {

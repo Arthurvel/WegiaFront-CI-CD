@@ -24,6 +24,8 @@
             @atualizar-orderBy="atualizarOrderBy"
             @click-linha="clickLinha"
             @excluir="excluir"
+            @editar="editar"
+            @baixar="baixar"
         />
 
         <div class="paginacao">
@@ -68,7 +70,7 @@ const props = defineProps({
         type: Array as PropType<{ nome: string; chave: string }[]>,
         required: true
     },
-    linhas: Array<LinhaInterface>,
+    linhas: Array<LinhaInterface> || [],
     textoBotao: String,
     orderBy: {
         type: Object as PropType<OrderByInterface>,
@@ -105,8 +107,8 @@ const itensPorPaginaLocal = ref(props.itensPorPagina);
 
 const emit = defineEmits([
     'click-botao', 'excluir', 'click-linha',
-    'update:pagina-atual', 'update:buscar', 'update:itens-por-pagina',
-    'update:order-by'
+    'baixar', 'editar', 'update:pagina-atual', 
+    'update:buscar', 'update:order-by', 'update:itens-por-pagina'
 ])
 
 const paginacaoTexto = computed(() => {
@@ -138,6 +140,14 @@ const cliqueBuscar = () => {
 
 const excluir = (linha: any) => {
     emit('excluir', linha)
+}
+
+const baixar = (linha: any) => {
+    emit('baixar', linha)
+}
+
+const editar = (linha: any) => {
+    emit('editar', linha)
 }
 
 const buscarItensPorPagina = () => {

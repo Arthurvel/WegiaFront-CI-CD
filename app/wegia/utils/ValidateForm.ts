@@ -158,7 +158,7 @@ class ValidateForm {
      * @param array - O array de objetos deve ser mandado com um padrao valido
      * @returns boolena - Retorna true caso o envio nao tenha nenhum erro
      */
-    async validate(array: { titulo: string; itens: FormularioInterface[] }[]) : boolean {
+    async validate(array: { titulo: string; itens: FormularioInterface[] }[]) : Promise<Boolean> {
         let tudoCerto = true
 
         for (const a of array) {
@@ -178,11 +178,7 @@ class ValidateForm {
                 }
             }
         }
-        
-        if(tudoCerto) {
-            console.log('parabens formulario enviado!')
-        }
-
+    
         return tudoCerto
     }
 }

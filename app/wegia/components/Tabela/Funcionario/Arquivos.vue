@@ -6,7 +6,7 @@
         { nome: 'Ação', chave: 'acao' },
     ]" 
     :linhas="documentos"
-    :acao="['deletar']"
+    :acao="['deletar', 'baixar']"
     :orderBy="orderBy"
     :buscar="buscar"
     :itensPorPagina="itensPorPagina"
@@ -15,6 +15,7 @@
     :totalItens="totalItens"
     textoBotao="Adicionar Arquivo"
     @click-botao="documentoStore.setModal"
+    @baixar="baixar"
     @excluir="excluir"
     @update:pagina-atual="paginaAtual = $event"
     @update:buscar="buscar = $event"
@@ -22,10 +23,12 @@
     @update:order-by="orderBy = $event"
 />
 
-<ModalCadastrarFuncionarioArquivo v-if="modalAberto" @enviar-modal="enviarArquivo" />
+<ModalCadastrarFuncionarioArquivo v-if="modalAberto" @enviar-modal="enviarArquivo" @fechar-modal="documentoStore.setModal" />
 </template>
 
 <script setup lang="ts">
+
+import { baixarImagem } from '~/utils/imagem'
 
 const props = defineProps({
     id_funcionario: {
@@ -35,6 +38,8 @@ const props = defineProps({
 })
 
 const documentoStore = useDocumentoStore()
+const alertStore = useAlertStore()
+
 const modalAberto = computed(() => documentoStore.getModalAberto)
 
 const documentos = computed(() => {
@@ -44,7 +49,6 @@ const documentos = computed(() => {
 
     return items
 })
-const documento = computed(() => documentoStore.getDocumento)
 
 const orderBy = ref({orderBy: 'arquivo', tipoOrderBy: 'ASC'})
 const buscar = ref('')
@@ -53,8 +57,17 @@ const paginaAtual = ref(1)
 const ultimaPagina = ref(1)
 const totalItens = ref(10)
 
-const excluir = () => {
+const baixar = (dados: any) => {
+    baixarImagem(dados.arquivo, dados.extensao_arquivo, dados.nome_arquivo)
+}
 
+const excluir = (dado: {id_fundocs: number}) => {
+    documentoStore.fetchDeletarDocumento(dado.id_fundocs).then(async () => {
+        await buscarDocumentos()
+        alertStore.mostrarAlerta('success', 'Documento deletado com sucesso!')
+    }).catch(() => {
+        alertStore.mostrarAlerta('error', 'Erro ao deletar documento!')
+    })
 }
 
 const enviarArquivo = async (dados: {arquivo: File, id_docfuncional: number}) => {
@@ -62,7 +75,13 @@ const enviarArquivo = async (dados: {arquivo: File, id_docfuncional: number}) =>
     formData.append('arquivo', dados.arquivo)
     formData.append('id_docfuncional', dados.id_docfuncional)
 
-    await documentoStore.fetchCadastrarTipoDocumento(formData, props.id_funcionario)
+    await documentoStore.fetchCadastrarDocumento(formData, props.id_funcionario).then(async () => {
+        await buscarDocumentos()
+        alertStore.mostrarAlerta('success', 'Documento cadastrado com sucesso!')
+        documentoStore.setModal()
+    }).catch(() => {
+        alertStore.mostrarAlerta('erro', 'Erro ao cadastrar documento!')
+    })
 }
 
 const buscarDocumentos = async () => {
@@ -82,7 +101,7 @@ const buscarDocumentos = async () => {
     })
 }
 
-watch([buscar, itensPorPagina, paginaAtual, orderBy, documento], async () => {
+watch([buscar, itensPorPagina, paginaAtual, orderBy], async () => {
     await buscarDocumentos()
 })
 

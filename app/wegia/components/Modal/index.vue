@@ -28,6 +28,7 @@ const fechar = () =>  {
     display: flex;
     height: 100vh;
     left: 0px;
+    overflow: auto;
     position: absolute;
     top: 0px;
     width: 100vw;

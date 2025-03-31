@@ -42,6 +42,24 @@ export const useDocumentoStore = defineStore('documento', {
         }
       },
 
+      async fetchCadastrarDocumento(body: {arquivo: File, id_docfuncional: number}, id_funcionario: number) {
+        try {
+          const {data} = await FuncionarioService.cadastrarDocumento(body, id_funcionario) as { data: FuncionarioDocumentoInterface };
+          this.documento = data
+        } catch (e) {
+          console.log(e)
+        }
+      },
+
+      async fetchDeletarDocumento(id_documento: number) {
+        try {
+          const data = await FuncionarioService.deletarDocumento(id_documento) as { data: Boolean };
+          return data
+        } catch (e) {
+          console.log(e)
+        }
+      },
+
       async fetchTipoDocumento() {
         try {
           const {data} = await FuncionarioService.buscarTipoDocumentos() as { data: FuncionarioDocumentoTipoInterface[] };
@@ -51,10 +69,10 @@ export const useDocumentoStore = defineStore('documento', {
         }
       },
 
-      async fetchCadastrarTipoDocumento(body: {arquivo: File, id_docfuncional: number}, id_funcionario: number) {
+      async fetchCadastrarTipoDocumento(body: {nome_docfuncional: string, descricao_docfuncional: string | null}) {
         try {
-          const {data} = await FuncionarioService.cadastrarTipoDocumentos(body, id_funcionario) as { data: FuncionarioDocumentoInterface };
-          this.documento = data
+          const {data} = await FuncionarioService.cadastrarTipoDocumento(body) as { data: FuncionarioDocumentoTipoInterface };
+          this.tipoDocumentos.push(data)
         } catch (e) {
           console.log(e)
         }

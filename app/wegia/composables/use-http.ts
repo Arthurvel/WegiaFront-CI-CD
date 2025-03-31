@@ -13,9 +13,10 @@ const useHttp = (endpoint: string, options: RequestInit = {}) => {
   return $fetch(url, {
     method: options.method || 'GET',
     headers: {
-      'Content-Type': 'application/json',
+      //'Accept': 'application/json',
+      //'Content-Type': 'application/json',
       ...options.headers,
-      'Authorization': autenticador
+      'Authorization': autenticador,
     },
     ...options,
   });

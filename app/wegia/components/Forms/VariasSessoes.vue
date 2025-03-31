@@ -14,6 +14,7 @@
             :label="item.label"
             :opcoes="item.opcoes"
             :storeOpcoes="item.storeOpcoes"
+            :desabilitado="item.desabilitado"
             :obrigatorio="item.obrigatorio"
             v-model="item.value"
         />

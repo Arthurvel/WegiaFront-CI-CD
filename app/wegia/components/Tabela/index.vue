@@ -25,7 +25,9 @@
       <div v-for="(linha, index) in linhas" :key="index" @click="clickLinha(linha)" class="tabela-corpo-linha">
         <div v-for="cabecalho in cabecalhos" :key="cabecalho.chave" class="tabela-corpo-linha-coluna">
 
-          <div v-if="cabecalho.chave === 'acao'">
+          <div v-if="cabecalho.chave === 'acao'" class="icones">
+            <i v-if="acao?.includes('editar')" class="fas fa-edit" @click.stop="editar(linha)"></i>
+            <i v-if="acao?.includes('baixar')" class="fas fa-download" @click.stop="baixar(linha)"></i>
             <i v-if="acao?.includes('deletar')" class="fas fa-trash" @click.stop="toggleModalExcluir(linha)"></i>
           </div>
 
@@ -58,7 +60,7 @@ const props = defineProps({
   acao: Array
 });
 
-const emit = defineEmits(['atualizar-orderBy', 'click-linha', 'excluir']);
+const emit = defineEmits(['atualizar-orderBy', 'click-linha', 'excluir', 'baixar', 'editar']);
 
 const modalExcluirAberto = ref(false)
 const linhaASerExcluida = ref(null)
@@ -75,6 +77,14 @@ const toggleModalExcluir = (linha: any) => {
 const excluir = () => {
   emit('excluir', linhaASerExcluida.value)
   modalExcluirAberto.value = false
+}
+
+const editar = (linha: any) => {
+  emit('editar', linha)
+}
+
+const baixar = (linha: any) => {
+  emit('baixar', linha)
 }
 
 const ordernar = (chave: string) => {
@@ -142,12 +152,28 @@ const ordernar = (chave: string) => {
     min-width: 100px;
     position: relative;
 
-    .fa-trash {
-      background-color: $color-error;
-      border-radius: 8px;
-      color: $color-white;
-      padding: 12px;
+
+    .icones {
+      display: flex;
+      flex-direction: row;
+      gap: 8px;
+
+      .fa-download, .fa-edit {
+        background-color: $color-primary;
+        border-radius: 8px;
+        color: $color-white;
+        padding: 12px;
+      }
+
+      .fa-trash {
+        background-color: $color-error;
+        border-radius: 8px;
+        color: $color-white;
+        padding: 12px;
+      }
+
     }
+    
   }
 
   .tabela-corpo {

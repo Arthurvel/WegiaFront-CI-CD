@@ -9,6 +9,8 @@
 >
     <section v-for="(form, index1) in formulario" :key="index1">
         <h2>{{ form.titulo }}</h2>
+        <slot name="antesFormulario"/>
+
         <Input 
             v-for="(item, index2) in form.itens"
             :key="index2"
