@@ -1,4 +1,13 @@
 <template>
-    <h1>Hello World</h1>
+    <div>
+        <SectionBoxPages :itens="menuConfig" />
+    </div>
 </template>
 
+<script setup>
+
+import { menuConfigMixin } from '~/mixins/menuConfigMixin';
+
+const menuConfig = menuConfigMixin;
+
+</script>
