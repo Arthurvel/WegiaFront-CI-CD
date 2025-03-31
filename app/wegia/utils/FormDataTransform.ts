@@ -1,3 +1,4 @@
+import type { CepInterface } from "~/interface/Cep/CepInterface";
 import type { FormularioInterface } from "~/interface/Formulario/FormularioInterface";
 
 export const criarFormData = (formulario: { titulo: string; itens: FormularioInterface[] }[]): FormData => {
@@ -11,7 +12,6 @@ export const criarFormData = (formulario: { titulo: string; itens: FormularioInt
 
             if (campo.formatarParaEnviar && typeof valor === "string") {
                 const [campo1, campo2] = campo.formatarParaEnviar
-                console.log(campo1)
                 valor = valor.replace(campo1, campo2);
             }
 
@@ -41,6 +41,27 @@ export const preencherFormulario = (dadosApi: any, formulario: { titulo: string;
     });
 }
 
+export const preecherFormularioComCep = (endereco: CepInterface, formulario: { titulo: string; itens: FormularioInterface[] }[]) => {
+
+    formulario.forEach(f => {
+
+        f.itens.forEach(item => {
+
+          if (endereco[item.nome] || item.nome == 'cidade') {
+              if (item.nome == 'cidade') {
+                item.value = endereco.localidade;
+
+            } else if (endereco[item.nome]) {
+                item.value = endereco[item.nome];
+
+            }
+          }
+
+        });
+
+    });
+}
+
 export const formDataParaJson = (formData: FormData) => {
     const obj = {};
     
@@ -49,6 +70,14 @@ export const formDataParaJson = (formData: FormData) => {
     });
     
     return obj; 
+}
+
+export const desabilitarCampos = (formulario: { titulo: string; itens: FormularioInterface[]}[]) => {
+    formulario.forEach(secao => {
+        secao.itens.forEach(campo => {
+            campo.desabilitado = true
+        });
+    });
 }
 
 export const limparCampos = (formulario: { titulo: string; itens: FormularioInterface[] }[]) => {

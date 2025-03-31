@@ -63,7 +63,12 @@ class ValidateForm {
         return "";
     }
 
-    dataMaiorQueHoje(value: string) {
+    /**
+     * Valida o Se a data enviada é maior que a de hoje
+     * @param value - O value deve ser a string da data no padrao dd/mm/aaaa
+     * @returns string - Retorna a mensagem de erro para o usuario
+     */
+    dataMenorQueHoje(value: string) {
         const hoje = new Date();
 
         const dataInformada = new Date(value?.split('/').reverse().join('-'));
@@ -71,30 +76,109 @@ class ValidateForm {
         return dataInformada > hoje ? "A data não pode ser maior que hoje!" : "";
     }
 
+
+    /**
+     * Valida o cep por meio da cep ViaCep
+     * @param cep - O cep de um endereco deve ser mandado com um padrao valido
+     * @returns string - Retorna a mensagem de erro para o usuario
+     */
+    async cepValido(cep: string) {
+        const cepStore = useCepStore()
+        let erro = ""
+
+        await cepStore.fetchEndereco(cep).then(() => {
+            if(cepStore.getEndereco.erro) {
+                erro =  "Cep Inválido"
+            }
+        }).catch(() => erro =  "Cep Inválido")
+
+        console.log('erro => ', erro)
+        return erro
+    }
+
+    validacaoRg(rg: string) {
+        const rgLimpo = rg.replace(/[^0-9A-Za-z]/g, ""); 
+
+        if(/^(\d)\1+$/.test(rgLimpo)) {
+            return 'Rg Inválido';
+        }
+        return ''
+    }
+
+    validarPIS(pis: string): String {
+        const pisLimpo = pis.replace(/\D/g, '');
+        
+        if (pisLimpo.length !== 11) {
+            return 'PIS inválido. Deve ter 11 dígitos.';
+        }
+    
+        const pesos = [3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+
+        let soma = 0;
+        for (let i = 0; i < 10; i++) {
+            soma += parseInt(pisLimpo.charAt(i)) * pesos[i];
+        }
+    
+        const resto = soma % 11;
+        const digitoVerificador = resto === 0 || resto === 1 ? 0 : 11 - resto;
+    
+        if (parseInt(pisLimpo.charAt(10)) !== digitoVerificador) {
+            return 'PIS inválido. O dígito verificador está incorreto.';
+        }
+    
+        return '';
+    }
+
+    validarCTPS(ctps: string) : String {
+        const ctpsLimpo = ctps.replace(/[^0-9A-Za-z]/g, ""); 
+
+        if(/^(\d)\1+$/.test(ctpsLimpo)) {
+            return 'CTPS Inválido.';
+        }
+
+        if(ctpsLimpo.length != 11) {
+            return 'CTPS Inválido. Precisa conter 11 digitos.'
+        }
+        return ''
+    }
+
+    validarTituloEleitor(titulo: string) : String {
+        const tituloLimpo = titulo.replace(/[^0-9A-Za-z]/g, ""); 
+
+        if(tituloLimpo.length != 12) {
+            return 'Titulo Inválido. Precisa conter 12 digitos.'
+        }
+
+        return ''
+    }
+    
+
     /**
      * Valida o Formulario com um padrao de objeto enviado
      * @param array - O array de objetos deve ser mandado com um padrao valido
      * @returns boolena - Retorna true caso o envio nao tenha nenhum erro
      */
-    validate(array: { titulo: string; itens: FormularioInterface[] }[]) : boolean {
+    async validate(array: { titulo: string; itens: FormularioInterface[] }[]) : Promise<Boolean> {
         let tudoCerto = true
 
-        array.forEach(a => {
-            a.itens.forEach(obj => {
-                obj.erro = ''
+        for (const a of array) {
+            for (const obj of a.itens) {
+                obj.erro = '';
     
-                if(obj.obrigatorio && !obj.value.length) obj.erro = "Campo Obrigatorio!"
+                if (obj.obrigatorio && !obj.value.length) {
+                    obj.erro = "Campo Obrigatório!";
+                }
     
-                if(obj.validacao) obj.erro =  obj.validacao(obj.value)
+                if (obj.validacao) {
+                    obj.erro = await obj.validacao(obj.value);
+                }
     
-                if(obj.erro.length > 0) tudoCerto = false
-            })
-        })
-        
-        if(tudoCerto) {
-            console.log('parabens formulario enviado!')
+                if (obj.erro.length > 0) {
+                    tudoCerto = false;
+                }
+            }
         }
-
+    
         return tudoCerto
     }
 }

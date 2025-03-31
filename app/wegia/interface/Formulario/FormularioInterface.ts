@@ -11,10 +11,13 @@ export interface FormularioInterface {
     regex?: RegExp 
     value: string
     erro: string 
+    blur?: Function
     validacao?: Function
     formatarParaAdicionarNoForm?: Function
     formatarParaEnviar?: Array<string | RegExp>
     obrigatorio?: boolean
+    max?: number
+    desabilitado?: boolean
 }
 
 interface Opcoes {

@@ -14,6 +14,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       BASE_URL_API_WEGIA: process.env.BASE_URL_API_WEGIA, 
+      BASE_URL_API_CEP: process.env.BASE_URL_API_CEP, 
     },
 
   },

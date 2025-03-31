@@ -8,6 +8,9 @@
                 :class="styleInput" 
                 :value="modelValue"
                 @input="handleInput"
+                @blur="perdeuFoco"
+                :disabled="bloqueado || desabilitado" 
+                :maxlength="max"
             />
         </div>
         <span class="icon" v-if="icon">
@@ -33,6 +36,16 @@ const props = defineProps({
         type: String,
         default: ''
     },
+    bloqueado: {
+        type: Boolean,
+        default: false
+    },
+    desabilitado: {
+        type: Boolean,
+        default: false
+    },
+    max: Number,
+    blur: Function,
     obrigatorio: Boolean,
     icon: String,
     label: String,
@@ -40,13 +53,24 @@ const props = defineProps({
     regex: RegExp
 })  
 
-const emit = defineEmits(['update:modelValue']);
+const emit = defineEmits(['update:modelValue', 'update:erro']);
+
+const perdeuFoco = async () => {
+    if(props.blur) {
+        const erro = await props.blur(props.modelValue)
+        emit('update:erro', erro)
+    }
+}
 
 const styleInput = computed(() => {
     let classe = '';
     if(props.icon) {
         classe = "espacamentoNaEsquerda "; 
     } 
+    
+    if(props.bloqueado || props.desabilitado) {
+        classe = classe + "bloqueado "
+    }
 
     return classe
 })
@@ -104,7 +128,7 @@ const aplicarMascara = (value: string, mask: string): string => {
         
         label {
             color: $color-octonary;
-            min-width: 120px;
+            width: 136px;
 
             span {
                 color: $color-error;
@@ -129,6 +153,10 @@ const aplicarMascara = (value: string, mask: string): string => {
                 box-shadow: 0 0 6px rgba($color-primary, 0.4);
                 outline: none;
             }
+        }
+
+        input.bloqueado {
+            cursor:not-allowed;
         }
     }
 

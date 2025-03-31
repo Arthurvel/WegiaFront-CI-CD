@@ -3,13 +3,16 @@
       :is="inputComponent" 
       v-bind="$props" 
       @update:modelValue="$emit('update:modelValue', $event)"
+      @update:erro="$emit('update:erro', $event)" 
     />
   </template>
   
 <script setup lang="ts">
+import InputCheckBox from './InputCheckBox.vue';
 import InputRadioButton from './InputRadioButton.vue';
 import InputSelect from './InputSelect.vue';
 import InputText from './InputText.vue';
+import InputTime from './InputTime.vue';
   
 const props = defineProps({
     modelValue: [String, Boolean, Number],
@@ -29,6 +32,11 @@ const props = defineProps({
         type: String,
         default: ''
     },
+    bloqueado: {
+      type: Boolean,
+      default: false
+    },
+    desabilitado: Boolean,
     obrigatorio: Boolean,
     icon: String,
     mask: String,
@@ -42,6 +50,10 @@ const inputComponent = computed(() => {
         return InputRadioButton;
       case 'select':
         return InputSelect
+      case 'time':
+        return InputTime
+      case 'checkbox':
+        return InputCheckBox
       default:
         return InputText;
     }

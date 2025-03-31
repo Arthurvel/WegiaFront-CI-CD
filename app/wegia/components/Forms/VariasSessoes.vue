@@ -14,10 +14,14 @@
             :label="item.label"
             :opcoes="item.opcoes"
             :storeOpcoes="item.storeOpcoes"
+            :desabilitado="item.desabilitado"
             :obrigatorio="item.obrigatorio"
             v-model="item.value"
         />
     </section>
+    <template #botao>
+        <slot name="botao" />
+    </template>
 </SectionSimplesForm>
 
 </template>

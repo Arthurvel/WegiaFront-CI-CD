@@ -9,12 +9,15 @@
             <label 
                 v-for="o in opcoes" 
                 :key="o.value" 
-                class="radio-option"
+                class="radio-label"
+                :class="{'bloqueado': bloqueado || desabilitado}"
             >
                 <input 
                     type="radio" 
                     :value="o.value" 
                     :checked="o.value === modelValue" 
+                    :disabled="bloqueado || desabilitado" 
+                    :class="{'bloqueado': bloqueado || desabilitado}"
                     @change="handleChange(o.value)" 
                 />
                 
@@ -37,6 +40,11 @@ const props = defineProps({
     label: String,
     obrigatorio: Boolean,
     erro: String,
+    desabilitado: Boolean,
+    bloqueado: {
+        type: Boolean,
+        required: false
+    },
     opcoes: {
         type: Array as () => { value: string, texto?: string, icon?: string }[],
         required: true
@@ -74,11 +82,16 @@ const handleChange = (value: string) => {
         gap: 8px;
     }
 
-    .radio-option {
-        display: flex;
+    .radio-label {
         align-items: center;
-        gap: 8px;
         cursor: pointer;
+        display: flex;
+        gap: 8px;
+    }
+
+    input[type="radio"].bloqueado,
+    .radio-label.bloqueado {
+        cursor:not-allowed;
     }
 
     input[type="radio"] {
