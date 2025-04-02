@@ -107,7 +107,6 @@ onMounted(async () => {
         !dependenteStore.getDependentes.items?.length ||
         (dependenteStore.getDependentes.items?.[0] && dependenteStore.getDependentes.items[0].id_funcionario !== props.id_funcionario)
     ) {
-        console.log('aqui')
         await buscarDependentes()
     }
 })

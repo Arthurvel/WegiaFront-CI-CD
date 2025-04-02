@@ -11,8 +11,6 @@
   
 <script setup lang="ts">
 
-import { computed } from 'vue';
-
 const alertStore = useAlertStore()
 
 const mensagem = computed(() => alertStore.getMensagem)

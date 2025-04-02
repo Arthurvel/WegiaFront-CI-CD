@@ -27,6 +27,7 @@ export const useSituacaoStore = defineStore('situacao', {
           this.situacao = data
         } catch (e) {
           console.log(e)
+          throw e;
         }
       },
       async fetchCadastrarSituacao(situacao: object) {
@@ -35,6 +36,7 @@ export const useSituacaoStore = defineStore('situacao', {
           this.situacao.push(data)
         } catch (e) {
           console.log(e)
+          throw e;
         }
       },
       setModalAberto() {

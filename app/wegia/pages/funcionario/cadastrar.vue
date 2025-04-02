@@ -41,16 +41,13 @@
 
 <script setup lang="ts">
 
-import { cadastrarFuncionario, cadastrarFuncionarioCpf } from '~/forms/Funcionario/cadastrarFuncionario';
+import { cadastrarFuncionario, cadastrarFuncionarioCpf, enviarCadastroFuncionario, enviarCadastroFuncionarioCPF } from '~/forms/Funcionario/cadastrarFuncionario';
 import { criarFormData } from '~/utils/FormDataTransform';
 
 const router = useRouter();
 const menuSectionStore = useMenuSectionStore()
 const situacaoStore = useSituacaoStore()
 const cargoStore = useCargoStore()
-const pessoaStore = usePessoaStore()
-const alertStore = useAlertStore()
-const funcionarioStore = useFuncionarioStore()
 
 menuSectionStore.setTitulo("Cadastrar Funcionario")
 menuSectionStore.setComplemento("Digite seu CPF")
@@ -70,54 +67,27 @@ const segundoForm = reactive(cadastrarFuncionario)
 const imagemForm = reactive({ value: null, erro: '', mimeType: 'png|jpg|jpeg'})
 
 const enviarPrimeiroFormulario = async () => {
-    const validacao = await ValidateForm.validate(primeiroForm)
-
-    if(!validacao) return
-
-    const formData = criarFormData(primeiroForm)
-    const cpf = formData.get("cpf") as string
-    await pessoaStore.fetchPorCpf(cpf).then(() => {
-        const pessoa = pessoaStore.getPessoaPorCpf
-        
-        if(pessoa && Object.keys(pessoa).length > 0) {
-            preencherFormulario(pessoa, segundoForm)
-            alertStore.mostrarAlerta('info', 'Pessoa ja existe no sistema, cadastre as informações que faltam')
-        } else {
-            const formData = criarFormData(primeiroForm)
-            const json = formDataParaJson(formData)
-
-            preencherFormulario(json, segundoForm)
-            alertStore.mostrarAlerta('info', 'Cadastre as informações que faltam')
-        }
-    })
-
-    etapaAtual.value++
+    const data = await enviarCadastroFuncionarioCPF(primeiroForm)
+    
+    if(
+        data.status === 200 ||
+        data.status === 404
+    ) {
+        limparCampos(segundoForm)
+        preencherFormulario(data.json, segundoForm)
+        etapaAtual.value++
+    }
 }
 
 const enviarSegundoFormulario = async () => {
-    const validacao1 = await ValidateForm.validate(segundoForm)
-    imagemForm.erro = ValidateForm.arquivoValidacao(imagemForm.value, imagemForm.mimeType)
+    const data = await enviarCadastroFuncionario(segundoForm, imagemForm)
 
-    if(!validacao1 && imagemForm.erro.length > 0) return
-    
-    const formData = criarFormData(segundoForm)
-    if (imagemForm.value) {
-        formData.append('imagem', imagemForm.value);
-    }
-
-    const json = formDataParaJson(formData);
-
-    await funcionarioStore.fetchCadastrarFuncionario(json).then((response) => {
-        alertStore.mostrarAlerta('success', 'Funcionario cadastrado com sucesso!')
+    if(data.status === 200) {
         limparCampos(primeiroForm)
         limparCampos(segundoForm)
         imagemForm.value = null
         router.push('/')
-    }).catch(e => {
-        console.log(segundoForm)
-        console.log(e)
-        alertStore.mostrarAlerta('error', 'Erro ao realizar o cadastro!')
-    })
+    }
 }
 
 const handleStepChange = (index: number) => {

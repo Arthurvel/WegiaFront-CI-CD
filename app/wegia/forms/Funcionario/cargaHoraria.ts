@@ -1,6 +1,5 @@
 import type { FormularioInterface } from "~/interface/Formulario/FormularioInterface";
 import { useCargaHorariaStore } from "~/stores/Funcionario/CargaHoraria";
-import FormatarString from "~/utils/FormatarString";
 import { criarFormData } from '~/utils/FormDataTransform';
 
 export const cargaHorariaForm = [
@@ -12,7 +11,7 @@ export const cargaHorariaForm = [
                 label: "Escala",
                 type: 'select',
                 storeOpcoes: {
-                    store: useFuncionarioStore,
+                    store: useCargaHorariaStore,
                     action: 'fetchEscala',
                     stateProp: 'getEscalaParaSelect'
                 },
@@ -27,9 +26,9 @@ export const cargaHorariaForm = [
                 label: "Tipo",
                 type: 'select',
                 storeOpcoes: {
-                    store: useFuncionarioStore,
+                    store: useCargaHorariaStore,
                     action: 'fetchHorarioTipo',
-                    stateProp: 'getHorarioTipoParaSelect'
+                    stateProp: 'getHorarioTipoParaSelect',
                 },
                 opcoes: [],
                 value: '',
@@ -143,8 +142,10 @@ export const enviarCargaHoraria = async (formulario: { titulo: string; itens: Fo
     const formData = criarFormData(formulario)
     const json = formDataParaJson(formData);
 
-    json.total = "00:00"
-    json.carga_horaria = "00:00"
+    const hora = calcularCargaHorariaSemanal(json)
+
+    json.total = hora.totalSemanal
+    json.carga_horaria = hora.totalDiario
 
     await cargaHorariaStore.fetchCadastrarCargaHoraria(json, id_funcionario).then(() => {
         alertStore.mostrarAlerta('success', 'Documentação atualizada com sucesso')
@@ -153,3 +154,34 @@ export const enviarCargaHoraria = async (formulario: { titulo: string; itens: Fo
         alertStore.mostrarAlerta('error', 'Erro ao atualizar!')
     })
 }
+
+const calcularCargaHorariaSemanal = (json) => {
+    const tempo1 = diferencaDeHora(json.entrada1, json.saida1);
+    const tempo2 = diferencaDeHora(json.entrada2, json.saida2);
+
+    const minutosTrabalhados = tempo1 + tempo2;
+    const horas = Math.floor(minutosTrabalhados / 60);
+    const minutos = minutosTrabalhados % 60;
+    const diaria = `${horas.toString().padStart(2, '0')}:${minutos.toString().padStart(2, '0')}`; 
+
+    const diasTrabalhados = json.dias_trabalhados ? json.dias_trabalhados.split(',').length : 0;
+    const cargaSemanalMin = minutosTrabalhados * diasTrabalhados;
+    const cargaSemanalHoras = Math.floor(cargaSemanalMin / 60);
+    const cargaSemanalMinutos = cargaSemanalMin % 60;
+
+    return {
+        totalDiario: diaria,
+        totalSemanal: `${cargaSemanalHoras.toString().padStart(2, '0')}:${cargaSemanalMinutos.toString().padStart(2, '0')}`
+    };
+};
+
+const diferencaDeHora = (horaInicio: string, horaFim: string) => {
+    let inicio = new Date(`1970-01-01T${horaInicio}:00`);
+    let fim = new Date(`1970-01-01T${horaFim}:00`);
+
+    if (fim < inicio) {
+        fim.setDate(fim.getDate() + 1);
+    }
+
+    return (fim.getTime() - inicio.getTime()) / (1000 * 60);
+};

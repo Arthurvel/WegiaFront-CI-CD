@@ -31,7 +31,7 @@ export const useDocumentoStore = defineStore('documento', {
         getModalTipoAberto: (state) => state.modalTipoAberto
     },
     actions: {
-      async fetchDocumentos(id_funcionario: number, params: { [key: string]: string } = {}) {
+      async fetchDocumentos(id_funcionario: number, params: { [key: string]: string | number } = {}) {
         try {
           const queryString = new URLSearchParams(params).toString();
 
@@ -39,6 +39,7 @@ export const useDocumentoStore = defineStore('documento', {
           this.documentos = data
         } catch (e) {
           console.log(e)
+          throw e;
         }
       },
 
@@ -48,6 +49,7 @@ export const useDocumentoStore = defineStore('documento', {
           this.documento = data
         } catch (e) {
           console.log(e)
+          throw e;
         }
       },
 
@@ -57,6 +59,7 @@ export const useDocumentoStore = defineStore('documento', {
           return data
         } catch (e) {
           console.log(e)
+          throw e;
         }
       },
 
@@ -66,6 +69,7 @@ export const useDocumentoStore = defineStore('documento', {
           this.tipoDocumentos = data
         } catch (e) {
           console.log(e)
+          throw e;
         }
       },
 
@@ -75,6 +79,7 @@ export const useDocumentoStore = defineStore('documento', {
           this.tipoDocumentos.push(data)
         } catch (e) {
           console.log(e)
+          throw e;
         }
       },
 
