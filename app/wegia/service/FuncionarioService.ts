@@ -5,7 +5,7 @@ class FuncionarioService {
     async cadastrarFuncionario(body: object) {
         return await useHttp(`${this.baseRoute}`, {
             method: 'Post',
-            body: JSON.stringify(body)
+            body: body
         });
     }
 
@@ -77,6 +77,10 @@ class FuncionarioService {
         return await useHttp(`${this.baseRoute}/remuneracao/${id_remuneracao}`, {
             method: 'Delete'
         });
+    }
+
+    async buscarRemuneracaoTotal(id_funcionario: number) {
+        return await useHttp(`${this.baseRoute}/${id_funcionario}/remuneracao/total`);
     }
 
     async buscarTipoRemuneracao() {

@@ -31,7 +31,7 @@ export const useDependenteStore = defineStore('dependente', {
           this.dependentes = data
         } catch (e) {
           console.log(e)
-          throw new Error('Erro ao buscar dependentes');
+          throw e;
         }
       },
 
@@ -42,7 +42,7 @@ export const useDependenteStore = defineStore('dependente', {
           return data
         } catch (e) {
           console.log(e)
-          throw new Error('Erro ao cadastrar dependentes');
+          throw e;
         }
       },
 
@@ -52,7 +52,7 @@ export const useDependenteStore = defineStore('dependente', {
           return data
         } catch (e) {
           console.log(e)
-          throw new Error('Erro ao deletar dependentes');
+          throw e;
         }
       },
 
@@ -62,7 +62,7 @@ export const useDependenteStore = defineStore('dependente', {
           this.tiposDependentes = data
         } catch (e) {
           console.log(e)
-          throw new Error('Erro ao buscar tipos de dependentes');
+          throw e;
         }
       },
 
@@ -72,7 +72,7 @@ export const useDependenteStore = defineStore('dependente', {
           this.tiposDependentes.push(data)
         } catch (e) {
           console.log(e)
-          throw new Error('Erro ao cadastrar tipo de dependentes');
+          throw e;
         }
       },
 

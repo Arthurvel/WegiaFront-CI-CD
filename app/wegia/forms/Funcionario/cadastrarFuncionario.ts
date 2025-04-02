@@ -1,3 +1,5 @@
+import type { FormularioInterface } from "~/interface/Formulario/FormularioInterface";
+
 export const cadastrarFuncionarioCpf = [
     {
         titulo: '',
@@ -188,10 +190,10 @@ export const cadastrarFuncionario = [
                 label: "Escala",
                 type: 'select',
                 storeOpcoes: {
-                    store: useFuncionarioStore,
+                    store: useCargaHorariaStore,
                     action: 'fetchEscala',
                     stateProp: 'getEscalaParaSelect',
-                    abrirModal: 'setModalAberto'
+                    abrirModal: 'setModalEscalaAberto'
                 },
                 opcoes: [],
                 value: '',
@@ -204,10 +206,10 @@ export const cadastrarFuncionario = [
                 label: "Tipo",
                 type: 'select',
                 storeOpcoes: {
-                    store: useFuncionarioStore,
+                    store: useCargaHorariaStore,
                     action: 'fetchHorarioTipo',
                     stateProp: 'getHorarioTipoParaSelect',
-                    abrirModal: 'setModalAberto'
+                    abrirModal: 'setModalHorarioTipoAberto'
                 },
                 opcoes: [],
                 value: '',
@@ -219,3 +221,56 @@ export const cadastrarFuncionario = [
     }
         
 ];
+
+export const enviarCadastroFuncionarioCPF = async (formulario: { titulo: string; itens: FormularioInterface[] }[]) => {
+    const pessoaStore = usePessoaStore()
+    const alertStore = useAlertStore()
+
+    const validacao = await ValidateForm.validate(formulario)
+
+    if(!validacao) return {status: 422, json: {}}
+
+    const formData = criarFormData(formulario)
+    const cpf = formData.get("cpf") as string
+    return await pessoaStore.fetchPorCpf(cpf).then(() => {     
+        const pessoa = pessoaStore.getPessoaPorCpf   
+
+        alertStore.mostrarAlerta('info', 'Pessoa ja existe! Cadastre as informações que faltam')
+        return {status: 200, json: pessoa}
+    }).catch(e => {
+        if(e.statusCode === 404) {
+            
+            alertStore.mostrarAlerta('info', 'Cadastre as informações que faltam')
+            return {status: 404, json: {cpf: cpf}}
+        } else {
+            alertStore.mostrarAlerta('error', 'Erro ao cadastrar CPF')
+            return {status: 500, json: {}}
+        }
+    })
+}
+
+export const enviarCadastroFuncionario = async (
+    formulario: { titulo: string; itens: FormularioInterface[] }[], 
+    imagem: {value: File | null, erro: string, mimeType: string}
+) => {
+    const funcionarioStore = useFuncionarioStore()
+    const alertStore = useAlertStore()
+
+    const validacao = await ValidateForm.validate(formulario)
+    imagem.erro = ValidateForm.arquivoValidacao(imagem.value, imagem.mimeType)
+
+    if(!validacao && imagem.erro.length > 0) return {status: 422}
+    
+    const formData = criarFormData(formulario)
+    if (imagem.value) {
+        formData.append('imagem', imagem.value);
+    }
+
+    return await funcionarioStore.fetchCadastrarFuncionario(formData).then((response) => {
+        alertStore.mostrarAlerta('success', 'Funcionario cadastrado com sucesso!')
+        return {status: 200}
+    }).catch(e => {
+        alertStore.mostrarAlerta('error', 'Erro ao realizar o cadastro!')
+        return {status: 500}
+    })
+}

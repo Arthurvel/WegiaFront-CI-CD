@@ -3,8 +3,8 @@
 
         <template #antesFormulario>
             <div class="carga-horaria">
-                <span>Carga horária diária: Sem informação</span>
-                <span>Carga horária mensal: Sem informação</span>
+                <span>Carga horária diária: {{ cargaHoraria.carga_horaria }}</span>
+                <span>Carga horária semanal: {{ cargaHoraria.total }}</span>
             </div>
             
         </template>
@@ -27,6 +27,8 @@ const cargaHorariaStore = useCargaHorariaStore()
 
 const formulario = ref(cargaHorariaForm)
 
+const cargaHoraria = computed(() => cargaHorariaStore.getCargaHoraria)
+ 
 const enviar = async () => {
     await enviarCargaHoraria(formulario.value, props.id_funcionario)
 }

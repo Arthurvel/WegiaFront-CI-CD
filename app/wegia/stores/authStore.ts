@@ -31,6 +31,7 @@ export const useAuthStore = defineStore('auth', {
             const alertStore = useAlertStore()
             alertStore.mostrarAlerta('error', 'Usuário ou senha inválidos!')
             console.log(error)
+            throw error;
         }
 
       }

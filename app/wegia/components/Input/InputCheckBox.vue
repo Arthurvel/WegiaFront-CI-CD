@@ -27,10 +27,7 @@
   
 <script setup lang="ts">
 const props = defineProps({
-    modelValue: {
-      type: Array as () => (string | number)[],
-      default: () => []
-    },
+    modelValue: String,
     label: String,
     obrigatorio: Boolean,
     erro: String,
@@ -47,19 +44,18 @@ const props = defineProps({
 const emit = defineEmits(['update:modelValue']);
   
 const onCheckboxChange = (value: string | number) => {
-    let newValues = [...props.modelValue];
-  
-    if (newValues.includes(value)) {
+  let novoValor = props.modelValue ? props.modelValue.split(',') : [];
 
-      newValues = newValues.filter(item => item !== value);
-    } else {
+  if (novoValor.includes(value.toString())) {
+      novoValor = novoValor.filter(item => item !== value.toString());
+  } else {
+      novoValor.push(value.toString());
+  }
 
-      newValues.push(value);
-    }
-  
+  emit('update:modelValue', novoValor.join(','));
+  };
 
-    emit('update:modelValue', newValues);
-};
+
 </script>
   
 <style scoped lang="scss">

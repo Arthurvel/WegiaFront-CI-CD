@@ -30,3 +30,19 @@ export const baixarImagem = (blob: string, extensao: string, nome_arquivo: strin
     link.click();
     document.body.removeChild(link);
 }
+
+export const base64ParaArquivo = (base64: string, nome: string) => {
+    const byteCharacters = atob(base64);
+    const bytes = [];
+
+
+    for (let offset = 0; offset < byteCharacters.length; offset++) {
+        bytes.push(byteCharacters.charCodeAt(offset));
+    }
+
+    const blob = new Blob([new Uint8Array(bytes)]);
+
+    const file = new File([blob], nome);
+    
+    return file;
+}

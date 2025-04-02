@@ -23,6 +23,13 @@ class PessoaService {
             body: body
         });
     }
-}
 
+    async atualizarImagemPessoa(body, id: number) {
+        return await useHttp(`${this.baseRoute}/${id}/imagem`, {
+            method: 'Post',
+            body: body
+        });
+    }
+
+}
 export default new PessoaService()

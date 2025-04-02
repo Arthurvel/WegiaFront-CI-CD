@@ -27,6 +27,7 @@
 
 <ModalCadastrarRemuneracao
     v-if="modalRemuneracao"
+    @cadastrado=buscarRemuneracoes
 />
 
 </template>
@@ -47,7 +48,7 @@ const remuneracao = computed(() => remuneracaoStore.getRemuneracao)
 const remuneracoes = computed(() => {
     const items = remuneracaoStore.remuneracoes.items
 
-    if (!items) return {}
+    if (!items) return []
 
     return items.map(r => {
         return {
@@ -100,7 +101,11 @@ watch([buscar, itensPorPagina, paginaAtual, orderBy, remuneracao], async () => {
 })
 
 onMounted(async () => {
-    await buscarRemuneracoes()
+    if(
+        (remuneracaoStore.getRemuneracoes.items && !remuneracaoStore.getRemuneracoes.items.length) ||
+        remuneracaoStore.getRemuneracoes.paginaAtual != 1 ||
+        remuneracaoStore.getRemuneracoes.items[0].funcionario_id_funcionario != props.id_funcionario
+    ) await buscarRemuneracoes()
 })
 
 </script>

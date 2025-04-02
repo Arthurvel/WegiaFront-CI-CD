@@ -32,10 +32,10 @@ export const useCargoStore = defineStore('cargo', {
       async fetchCadastrarCargo(body: object) {
         try {
           const {data} = await CargoService.postCargo(body) as { data: CargoInterface };
-          console.log(data)
           this.cargo.push(data)
         } catch (e) {
           console.log(e)
+          throw e;
         }
       },
       setModalAberto() {
