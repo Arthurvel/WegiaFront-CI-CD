@@ -108,10 +108,7 @@ onMounted(async () => {
     outrasInfosStore.fetchOutrasInfos({}, id)
     documentoStore.fetchDocumentos(id_funcionario)
     const pessoaLocal = funcionarioStore.getFuncionario.pessoa
-    if(pessoaLocal.imagem) {
-        const file = base64ParaArquivo(pessoaLocal.imagem, 'logo de perfil')
-        imagemForm.value.value = file
-    }
+    imagemForm.value.value = pessoaLocal.imagem
     isLoading.value = false
 })
 
