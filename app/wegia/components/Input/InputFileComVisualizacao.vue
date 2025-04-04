@@ -1,7 +1,7 @@
 <template>
     <div class="input-file-com-visualizacao">
       <div class="preview">
-        <img v-if="previewUrl" :src=previewUrl alt="Imagem escolhida">
+        <img v-if="modelValue" :src=modelValue alt="Imagem escolhida">
         <img v-else src='@/assets/img/sem_foto.png' alt="Imagem escolhida">
       </div>
   
@@ -34,12 +34,6 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['update:modelValue'])
-
-const previewUrl = computed(() => {
-    if(!props.modelValue) return ''
-
-    return URL.createObjectURL(props.modelValue);
-})
 
 const mimeTypes = computed(() => {
     return props.mimeType.split('|').map(type => `image/${type}`).join(',')

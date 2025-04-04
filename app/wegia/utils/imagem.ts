@@ -1,34 +1,17 @@
-const verificarPrefixoBase64 = (extensao: string) => {
-    switch (extensao.toLowerCase()) {
-        case 'pdf':
-            return 'data:application/pdf;base64,';
-        case 'png':
-            return 'data:image/png;base64,';
-        case 'jpeg':
-        case 'jpg':
-            return 'data:image/jpeg;base64,';
-        case 'gif':
-            return 'data:image/gif;base64,';
-        case 'bmp':
-            return 'data:image/bmp;base64,';
-        case 'webp':
-            return 'data:image/webp;base64,';
-        case 'tiff':
-            return 'data:image/tiff;base64,';
-        default:
-            return null;
-    }
-};
+export const baixarImagem = async (url: string, extensao: string, nome_arquivo: string) => {
+    const response = await fetch(url);
 
-export const baixarImagem = (blob: string, extensao: string, nome_arquivo: string) => {
-    const url = verificarPrefixoBase64(extensao)
+    const blob = await response.blob();
+    const blobUrl = URL.createObjectURL(blob);
 
     const link = document.createElement("a");
-    link.href = url + blob;
+    link.href = blobUrl;
     link.download = nome_arquivo;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+
+    URL.revokeObjectURL(blobUrl);
 }
 
 export const base64ParaArquivo = (base64: string, nome: string) => {
