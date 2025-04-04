@@ -19,7 +19,7 @@ export const usePessoaStore = defineStore('pessoa', {
           this.pessoa = data
         } catch (e) {
           console.log(e)
-          throw new Error('Erro no cadastro de Pessoa');
+          throw e;
         }
       },
       async fetchMe() {
@@ -28,27 +28,33 @@ export const usePessoaStore = defineStore('pessoa', {
           this.pessoa = data
         } catch (e) {
           console.log(e)
-          throw new Error('Erro ao buscar pessoa logada');
+          throw e;
         }
       },
       async fetchPorCpf(cpf: string) {
         try {
           const { data } = await PessoaService.getPessoaPorCpf(cpf) as { data: PessoaInterface };
           this.pessoaPorCpf = data
-        } catch (e) {
-          console.log(e)
-          throw new Error('Erro ao buscar pessoa por cpf');
+        } catch (e: any) {
+          throw e;
         }
       },
       async fetchAtualizarPessoa(body, id_pessoa: number) {
         try {
-          const { data } = await PessoaService.putPessoa(body, id_pessoa) as { data: PessoaInterface };
-          console.log(data)
+          const { data } = await PessoaService.putPessoa(body, id_pessoa) as { data: PessoaInterface }; 
         } catch (e) {
           console.log(e)
-          throw new Error('Erro ao atualizar pessoa');
+          throw e;
         }
       },
+      async fetchAtualizarImagemPessoa(body, id_pessoa: number) {
+        try {
+          const { data } = await PessoaService.atualizarImagemPessoa(body, id_pessoa) as { data: PessoaInterface }; 
+        } catch (e) {
+          console.log(e)
+          throw e;
+        }
+      }, 
       setPessoa(pessoa: PessoaInterface) {
         this.pessoa = pessoa
       },

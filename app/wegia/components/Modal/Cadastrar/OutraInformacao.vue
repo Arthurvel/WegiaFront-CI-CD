@@ -1,5 +1,5 @@
 <template>
-    <Modal @fechar-modal="fecharModal" >
+    <Modal @fechar-modal="outrasInfosStore.setModalOutrasInfosAberto()" >
         <p>Adicionar informação adicional</p>
 
         <div>
@@ -9,7 +9,7 @@
                 :erro="selectValue.erro" 
                 :opcoes="select" 
                 :storeOpcoes="{
-                    store: useFuncionarioStore,
+                    store: useOutrasInfosStore,
                     abrirModal: 'setModalOutrasListaInfosAberto'
                 }"
             />
@@ -22,7 +22,7 @@
 
         </div>
         <div class="butoes">
-            <Butao texto="Cancelar" :class="'erro'" @click-botao="fecharModal" />
+            <Butao texto="Cancelar" :class="'erro'" @click-botao="outrasInfosStore.setModalOutrasInfosAberto()" />
             <Butao texto="Ok" @click-botao="enviar" />
         </div>
     </Modal>
@@ -35,11 +35,12 @@
 import { ModalCadastrarOutraListaInformacao } from '#components'
 
 const funcionarioStore = useFuncionarioStore()
+const outrasInfosStore = useOutrasInfosStore()
 const alertStore = useAlertStore()
-const modalListaAberto = computed(() => funcionarioStore.getModalOutraListaInfos)
+const modalListaAberto = computed(() => outrasInfosStore.getModalOutraListaInfos)
 
 const select = computed(() => {
-    return funcionarioStore.getListaInfos.map(f => {
+    return outrasInfosStore.getListaInfos.map(f => {
         return {
             value: f.idfuncionario_listainfo,
             texto: f.descricao
@@ -76,22 +77,18 @@ const enviar = async () => {
     }
 
     const id_funcionario = funcionarioStore.getFuncionario.id_funcionario
-    funcionarioStore.fetchCadastrarFuncionarioOutrasInfos(id_funcionario, selectValue.value, json).then(() => {
+    outrasInfosStore.fetchCadastrarOutrasInfos(id_funcionario, selectValue.value, json).then(() => {
         alertStore.mostrarAlerta('success', "Informações adicionais cadastradas com sucesso!")
-        fecharModal()
+        outrasInfosStore.setModalOutrasInfosAberto()
     }).catch(() => {
         alertStore.mostrarAlerta('error', "Não foi realizar o cadastro")
     })
 }
 
-const fecharModal = () => {
-    funcionarioStore.setModalOutrasInfosAberto()
-} 
-
 const fetchSelect = async () => {
 
-    if(funcionarioStore.getListaInfos.length == 0) {
-        await funcionarioStore.fetchFuncionarioOutraListaInfos()
+    if(outrasInfosStore.getListaInfos.length == 0) {
+        await outrasInfosStore.fetchOutraListaInfos()
     }
 
 }

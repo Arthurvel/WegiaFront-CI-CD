@@ -26,8 +26,6 @@
 </template>
 
 <script setup lang="ts">
-import { ref, defineProps } from 'vue';
-
 const props = defineProps({
    icone: String,
    texto: String,

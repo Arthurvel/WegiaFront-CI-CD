@@ -17,6 +17,7 @@ export const useCepStore = defineStore('cep', {
           this.endereco = data
         } catch (e) {
           console.log(e)
+          throw e;
         }
       }
     },

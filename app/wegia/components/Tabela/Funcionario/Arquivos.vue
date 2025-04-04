@@ -45,7 +45,7 @@ const modalAberto = computed(() => documentoStore.getModalAberto)
 const documentos = computed(() => {
     const items = documentoStore.getDocumentos.items
 
-    if (!items) return {}
+    if (!items) return []
 
     return items
 })
@@ -106,7 +106,14 @@ watch([buscar, itensPorPagina, paginaAtual, orderBy], async () => {
 })
 
 onMounted(async () => {
-    await buscarDocumentos()
+    
+    if(
+        !documentoStore.getDocumentos.items ||
+        documentoStore.getDocumentos.items[0].id_funcionario !== props.id_funcionario ||
+        documentoStore.getDocumentos.paginaAtual !== 1
+    ) {
+        await buscarDocumentos()
+    } 
 })
 
 </script>

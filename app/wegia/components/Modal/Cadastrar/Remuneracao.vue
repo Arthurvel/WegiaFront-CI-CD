@@ -55,6 +55,8 @@
 
 <script setup lang="ts">
 
+const emit = defineEmits(['cadastrado'])
+
 const remuneracaoStore = useRemuneracaoStore()
 const funcionarioStore = useFuncionarioStore()
 const alertStore = useAlertStore()
@@ -121,6 +123,7 @@ const enviar = () => {
 
     remuneracaoStore.fetchCadastrarRemuneracao(json).then(() => {
         alertStore.mostrarAlerta('success', 'Remuneracao cadastrada com sucesso!')
+        emit('cadastrado')
         fecharModal()
     }).catch(() => {
         alertStore.mostrarAlerta('error', 'Ocorreu um erro no envio!')

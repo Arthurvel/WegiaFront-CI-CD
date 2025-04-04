@@ -1,7 +1,7 @@
 <template>
     <div class="input-file-com-visualizacao">
       <div class="preview">
-        <img v-if="previewUrl" :src=previewUrl alt="Imagem escolhida">
+        <img v-if="modelValue" :src=modelValue alt="Imagem escolhida">
         <img v-else src='@/assets/img/sem_foto.png' alt="Imagem escolhida">
       </div>
   
@@ -17,13 +17,15 @@
       <p class="erro" v-if="erro">{{ erro }}</p>
 
       <label for="fileInput">Escolher Foto</label>
+
+      <slot name="embaixoImagem" ></slot>
     </div>
 </template>
   
 <script setup lang="ts">
 
 const props = defineProps({
-    modelValue: String, 
+    modelValue: File, 
     erro: String,
     mimeType: {
         type: String,
@@ -33,8 +35,6 @@ const props = defineProps({
 
 const emit = defineEmits(['update:modelValue'])
 
-const previewUrl = ref('')
-
 const mimeTypes = computed(() => {
     return props.mimeType.split('|').map(type => `image/${type}`).join(',')
 })
@@ -42,7 +42,6 @@ const mimeTypes = computed(() => {
 const previewImage = (event: Event) => {
     const file = (event.target as HTMLInputElement).files?.[0]
     if (file) {
-        previewUrl.value = URL.createObjectURL(file);
         emit('update:modelValue', file)
     }
 }

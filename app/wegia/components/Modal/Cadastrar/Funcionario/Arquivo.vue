@@ -14,7 +14,7 @@
             />
 
             <p>Arquivo</p>
-            <InputFile v-model="arquivoValue.value" :erro="arquivoValue.erro"  />
+            <InputFile v-model="arquivoValue.value" :erro="arquivoValue.erro" :accept="arquivoValue.mimeType" />
         </div>
         <div class="butoes">
             <Butao texto="Cancelar" :class="'erro'" @click-botao="fecharModal" />
@@ -50,7 +50,8 @@ const selectValue = reactive({
 
 const arquivoValue = reactive({
     value: null,
-    erro: ''
+    erro: '',
+    mimeType: 'png|jpg|jpeg|pdf'
 })
 
 const enviarTipoDocumento = async (texto: string) => {
@@ -65,17 +66,17 @@ const enviarTipoDocumento = async (texto: string) => {
     }).catch(() => {
         alertStore.mostrarAlerta('error', "Não foi possivel cadastrar o tipo de documento.")
     })
-}
+} 
 
 const enviar = () => {
     selectValue.erro =  ""
     arquivoValue.erro =  ""
 
     if(selectValue.value == 0) selectValue.erro = "Campo Obrigatorio!"
-
+    
     if(arquivoValue.value == null) arquivoValue.erro = "Campo Obrigatorio!"
 
-    console.log(arquivoValue)
+    arquivoValue.erro = ValidateForm.arquivoValidacao(arquivoValue.value, arquivoValue.mimeType, true)
 
     if(selectValue.erro || arquivoValue.erro) return
 

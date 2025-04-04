@@ -24,7 +24,6 @@
   </template>
   
 <script setup lang="ts">
-import { ref } from 'vue';
   
 const props = defineProps({
     modelValue: String,
@@ -75,7 +74,6 @@ const inserindoTempo = () => {
 };
   
 onMounted(() => {
-    console.log(props.modelValue)
     if (props.modelValue) {
         tempoFormatado.value = props.modelValue;
     }

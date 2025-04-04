@@ -17,7 +17,6 @@
 </template>
 
 <script setup lang="ts">
-import { defineProps, defineEmits } from 'vue';
 
 const props = defineProps({
     steps: Array as () => { label: string; icon: string }[],

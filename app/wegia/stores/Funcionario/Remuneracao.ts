@@ -9,6 +9,7 @@ export const useRemuneracaoStore = defineStore('remuneracao', {
         return {
             remuneracoes: {} as FuncionarioRemuneracaoPaginacaoInterface,
             remuneracao: {} as FuncionarioRemuneracaoInterface,
+            remuneracaoTotal: 0 as Number,
             tipoRemuneracao: [] as FuncionarioRemuneracaoTipoInterface[],
             modalAberto: false as Boolean,
             modalTipoAberto: false as Boolean,
@@ -17,6 +18,7 @@ export const useRemuneracaoStore = defineStore('remuneracao', {
     getters: {
         getRemuneracoes: (state) => state.remuneracoes,
         getRemuneracao: (state) => state.remuneracao,
+        getRemuneracaoTotal: (state) => state.remuneracaoTotal,
         getTipoRemunracao: (state) => state.tipoRemuneracao,
         getTipoRemuneracaoParaSelect: (state) => {
           return state.tipoRemuneracao.map(r => {
@@ -35,50 +37,61 @@ export const useRemuneracaoStore = defineStore('remuneracao', {
           const queryString = new URLSearchParams(params).toString();
 
           const {data} = await FuncionarioService.buscarRemuneracao(id_funcionario, queryString) as { data: FuncionarioRemuneracaoPaginacaoInterface };
-          console.log(data)
           this.remuneracoes = data
         } catch (e) {
           console.log(e)
+          throw e;
         }
       },
 
       async fetchCadastrarRemuneracao(body) {
         try {
-          const {data} = await FuncionarioService.cadastrarRemuneracao(body) as { data: FuncionarioRemuneracaoTipoInterface };
-          console.log(data)
+          const {data} = await FuncionarioService.cadastrarRemuneracao(body) as { data: FuncionarioRemuneracaoInterface };
+          this.remuneracaoTotal = Number(this.remuneracaoTotal) + Number(data.valor)
         } catch (e) {
           console.log(e)
-          throw new Error("Erro no cadastro de remuneracao")
+          throw e;
         }
       },
 
       async fetchDeletarRemuneracao(id_remuneracao: number) {
         try {
           const {data} = await FuncionarioService.deletarRemuneracao(id_remuneracao) as { data: Boolean };
-          console.log(data)
         } catch (e) {
           console.log(e)
-          throw new Error("Erro ao deletar remuneracao")
+          throw e;
+        }
+      },
+
+      async fetchBuscarRemuneracaoTotal(id_funcionario: number) {
+        try {
+          const {data} = await FuncionarioService.buscarRemuneracaoTotal(id_funcionario) as { data: Number };
+          this.remuneracaoTotal = data
+          return data
+        } catch (e) {
+          console.log(e)
+          throw e;
         }
       },
 
       async fetchBuscarTipoRemuneracao() {
         try {
           const {data} = await FuncionarioService.buscarTipoRemuneracao() as { data: FuncionarioRemuneracaoTipoInterface[] };
-          console.log(data)
           this.tipoRemuneracao = data
           return data
         } catch (e) {
           console.log(e)
+          throw e;
         }
       },
 
       async fetchCadastrarTipoRemuneracao(body: {descricao: String}) {
         try {
-          const {data} = await FuncionarioService.cadastrarTipoRemuneracao(body) as { data: FuncionarioRemuneracaoTipoInterface[] };
+          const {data} = await FuncionarioService.cadastrarTipoRemuneracao(body) as { data: FuncionarioRemuneracaoTipoInterface };
           this.tipoRemuneracao.push(data)
         } catch (e) {
           console.log(e)
+          throw e;
         }
       },
 

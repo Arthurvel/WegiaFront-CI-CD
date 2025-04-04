@@ -11,14 +11,14 @@
 
 <script setup lang="ts">
 
-const store = useFuncionarioStore()
+const store = useOutrasInfosStore()
 const alertStore = useAlertStore()
 
 const texto = ref('')
 
 const enviar = async () => {
     try {
-        await store.fetchCadastrarFuncionarioOutraListaInfos({descricao: texto.value});
+        await store.fetchCadastrarOutraListaInfos({descricao: texto.value});
     
         alertStore.mostrarAlerta('success', 'Cadastro realizado com sucesso!')
         fecharModal()
