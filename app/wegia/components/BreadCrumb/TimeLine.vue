@@ -39,16 +39,20 @@ const navigate = (index: number) => {
     display: flex;
     justify-content: center;
     margin: 20px 0;
+    overflow-x: auto;
+    padding: 0 10px;
 
     .breadcrumb {
         display: flex;
         cursor: pointer;
+        flex-wrap: nowrap;
         padding: 0;
 
         li {
             align-items: center;
             cursor:not-allowed;
             display: flex;
+            flex-shrink: 0;
             position: relative;
 
             &::after {

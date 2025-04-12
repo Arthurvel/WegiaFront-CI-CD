@@ -63,8 +63,13 @@ const handleChange = (value: string) => {
 
 .input-radio {
     display: flex;
-    gap: 24px;
+    flex-direction: column;
     margin-bottom: 16px;
+
+    @include md {
+        flex-direction: row;
+        gap: 24px;
+    }
 
     .input-radio-label {
         color: $color-octonary;

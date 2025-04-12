@@ -48,8 +48,13 @@ const complemento = computed(() => menuSectionStore.getComplemento)
         background: $color-tenth;
         border-radius: 24px;
         height: fit-content;
+        margin-left: 64px;
         min-height: 100%;
-        width: 100%;
+        width: -webkit-fill-available;
+
+        @include md {
+            margin-left: 0;
+        }
 
         .titulo-sessao {
             align-items: center;
@@ -68,9 +73,13 @@ const complemento = computed(() => menuSectionStore.getComplemento)
 
             div {
                 align-items: center;
-                display: flex;
+                display: none;
                 gap: 8px;
                 font-size: 16px;
+
+                @include md {
+                    display: flex;
+                }
 
                 i {
                     font-size: 16px;

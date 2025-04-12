@@ -109,7 +109,6 @@ onMounted(async () => {
         gap: 16px;
         
         button {
-            width: 15%;
             height: 40px;
         }
     }
