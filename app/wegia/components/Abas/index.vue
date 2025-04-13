@@ -39,6 +39,7 @@
     .abas {
         border-bottom: 2px solid $color-secondary;
         display: flex;
+        flex-wrap: wrap;
 
         button {
             background: none;

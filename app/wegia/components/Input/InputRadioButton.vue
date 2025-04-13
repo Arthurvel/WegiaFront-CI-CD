@@ -84,6 +84,7 @@ const handleChange = (value: string) => {
 
     .radio-opcoes{
         display: flex;
+        flex-wrap: wrap;
         gap: 8px;
     }
 

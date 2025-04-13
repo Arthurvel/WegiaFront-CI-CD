@@ -135,7 +135,10 @@ const aplicarMascara = (value: string, mask: string): string => {
         label {
             color: $color-octonary;
             padding-left: 4px;
-            width: 136px;
+            
+            @include md {
+              width: 136px;
+            }
 
             @include md {
                 padding-left: 0px;
