@@ -102,7 +102,10 @@ watch(
             color: $color-octonary;
             display: block;
             margin-bottom: 8px;
-            width: 136px;
+            
+            @include md {
+              width: 136px;
+            }
     
             span {
             color: $color-error;

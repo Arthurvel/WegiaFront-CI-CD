@@ -71,7 +71,10 @@ const onCheckboxChange = (value: string | number) => {
         .input-checkbox-label {
             color: $color-octonary;
             display: block;
-            width: 136px;
+            
+            @include md {
+              width: 136px;
+            }
     
             span {
                 color: $color-error;

@@ -82,7 +82,10 @@ const styleInput = computed(() => {
 
         label {
             color: $color-octonary;
-            width: 136px;
+            
+            @include md {
+              width: 136px;
+            }
 
             span {
                 color: $color-error;

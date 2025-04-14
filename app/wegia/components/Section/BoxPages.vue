@@ -86,7 +86,13 @@ const voltarLista = () => {
 
     .section-box {
         display: flex;
+        flex-wrap: wrap;
         gap: 24px;
+        justify-content: center;
+
+        @include sm {
+            justify-content: inherit;
+        }
     }
 }
 </style>

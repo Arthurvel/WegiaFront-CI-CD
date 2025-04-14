@@ -13,7 +13,7 @@
         :paginaAtual="opcoesPaginaAtual"
         :ultimaPagina="opcoesUltimaPagina"
         :totalItens="opcoesTotalItens"
-        textoBotao="Adicionar Informações"
+        :textoBotao="textoBotao"
         @click-botao="outrasInfosStore.setModalOutrasInfosAberto"
         @excluir="excluirOpcao"
         @update:pagina-atual="opcoesPaginaAtual = $event"
@@ -59,6 +59,10 @@ const opcoesUltimaPagina = ref(1)
 const opcoesTotalItens = ref(1)
 const opcoesBuscar = ref('')
 const opcoesOrderBy = ref({orderBy: "descricao", tipoOrderBy: 'ASC'})
+
+const textoBotao = computed(() => {
+    return window.document.documentElement.clientWidth < 768 ? '+' : 'Adicionar Informações'
+})
 
 const excluirOpcao = async (opcao: {id: number, descricao: string, dados: string}) => {
     const deletar = await outrasInfosStore.fetchDeletarOutrasInfos(opcao.id);

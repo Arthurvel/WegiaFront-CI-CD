@@ -1,27 +1,30 @@
 <template>
-    <SectionTabelaFiltroPaginacao 
-    :cabecalhos="[
-        { nome: 'Arquivo', chave: 'nome_docfuncional' },
-        { nome: 'Data', chave: 'data' },
-        { nome: 'Ação', chave: 'acao' },
-    ]" 
-    :linhas="documentos"
-    :acao="['deletar', 'baixar']"
-    :orderBy="orderBy"
-    :buscar="buscar"
-    :itensPorPagina="itensPorPagina"
-    :paginaAtual="paginaAtual"
-    :ultimaPagina="ultimaPagina"
-    :totalItens="totalItens"
-    textoBotao="Adicionar Arquivo"
-    @click-botao="documentoStore.setModal"
-    @baixar="baixar"
-    @excluir="excluir"
-    @update:pagina-atual="paginaAtual = $event"
-    @update:buscar="buscar = $event"
-    @update:itens-por-pagina="itensPorPagina = $event"
-    @update:order-by="orderBy = $event"
+
+<SectionTabelaFiltroPaginacao 
+        :cabecalhos="[
+            { nome: 'Arquivo', chave: 'nome_docfuncional' },
+            { nome: 'Data', chave: 'data' },
+            { nome: 'Ação', chave: 'acao' },
+        ]" 
+        :linhas="documentos"
+        :acao="['deletar', 'baixar']"
+        :orderBy="orderBy"
+        :buscar="buscar"
+        :itensPorPagina="itensPorPagina"
+        :paginaAtual="paginaAtual"
+        :ultimaPagina="ultimaPagina"
+        :totalItens="totalItens"
+        :textoBotao="textoBotao"
+        @click-botao="documentoStore.setModal"
+        @baixar="baixar"
+        @excluir="excluir"
+        @update:pagina-atual="paginaAtual = $event"
+        @update:buscar="buscar = $event"
+        @update:itens-por-pagina="itensPorPagina = $event"
+        @update:order-by="orderBy = $event"
+        @atualizar-todos-filtros="atualizarTodosFiltros"
 />
+
 
 <ModalCadastrarFuncionarioArquivo v-if="modalAberto" @enviar-modal="enviarArquivo" @fechar-modal="documentoStore.setModal" />
 </template>
@@ -56,6 +59,10 @@ const itensPorPagina = ref(10)
 const paginaAtual = ref(1)
 const ultimaPagina = ref(1)
 const totalItens = ref(10)
+
+const textoBotao = computed(() => {
+    return window.document.documentElement.clientWidth < 768 ? '+' : 'Adicionar Arquivo'
+})
 
 const baixar = (dados: any) => {
     baixarImagem(dados.arquivo, dados.extensao_arquivo, dados.nome_arquivo)
@@ -99,6 +106,15 @@ const buscarDocumentos = async () => {
         ultimaPagina.value = docLocal.totalPaginas
         totalItens.value = docLocal.totalItens
     })
+}
+
+const atualizarTodosFiltros = async (filtros: any) => {
+    buscar.value = filtros.busca
+    itensPorPagina.value = filtros.itensPorPagina
+    orderBy.value = {
+        orderBy: filtros.orderBy,
+        tipoOrderBy: filtros.tipoOrderBy
+    }
 }
 
 watch([buscar, itensPorPagina, paginaAtual, orderBy], async () => {

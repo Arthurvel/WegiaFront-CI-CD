@@ -3,8 +3,11 @@
         <img src="@/assets/img/logo_wegia.png" alt="Logo do wegia" class="logo">
 
         <div class="dados">
-            <div>
-                <span>Intercorrências</span>
+            <div class="notificacoes">
+                <span class="intercorrencias">
+                    Intercorrências
+                </span>
+                <i class="fa fa-bell"></i>
             </div>
 
             <div class="perfil">
@@ -39,8 +42,13 @@ header {
     width: 100%;
 
     .logo {
-        height: 50px;
-        width: 72px;
+        height: 35px;
+        width: 52px;
+
+        @include sm {
+            height: 50px;
+            width: 72px;
+        }
     }
 
     .dados {
@@ -48,6 +56,21 @@ header {
         display: flex;
         gap: 36px;
 
+        .notificacoes {
+            align-items: center;
+            color: $color-primary;
+            display: flex;
+            gap: 8px;
+
+            .intercorrencias {
+                display: none;
+                
+                @include md {
+                    display: block;
+                }
+            }
+            
+        }
         .perfil {
             align-items: center;
             display: flex;
@@ -59,7 +82,11 @@ header {
             }
             
             &>div {
-                margin-right: 42px;
+
+                @include sm {
+                    margin-right: 42px;
+                }
+                
 
                 .nome {
                     font-size: 13px;
@@ -75,6 +102,14 @@ header {
                     font-size: 11px;
                 }
 
+            }
+
+            i {
+                display: none;
+
+                @include sm {
+                    display: block;
+                }
             }
 
 
