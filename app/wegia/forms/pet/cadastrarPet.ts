@@ -17,7 +17,7 @@ export const cadastrarPet = [
             {
                 nome: 'cor',
                 label: "Cor",
-                type: 'text',
+                type: 'select',
                 value: '',
                 erro: '',
                 validacao: ValidateForm.obrigatorio,
@@ -26,7 +26,7 @@ export const cadastrarPet = [
             {
                 nome: 'especie',
                 label: "Espécie",
-                type: 'text',
+                type: 'select',
                 value: '',
                 erro: '',
                 validacao: ValidateForm.obrigatorio,
@@ -35,7 +35,7 @@ export const cadastrarPet = [
             {
                 nome: 'raca',
                 label: "Raça",
-                type: 'text',
+                type: 'select',
                 value: '',
                 erro: '',
                 validacao: ValidateForm.obrigatorio,

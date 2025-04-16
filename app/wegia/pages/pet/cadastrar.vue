@@ -1,10 +1,5 @@
 <template>
     <div class="cadastrar-pet">
-        <BreadCrumbTimeLine 
-            :steps="etapas"
-            :currentStep="etapaAtual"
-            @navigate="handleStepChange"
-        />
 
         <div class="form-container">
 
@@ -12,7 +7,7 @@
                 v-model="imagemForm.value" 
                 :erro="imagemForm.erro"
                 :mimeType="imagemForm.mimeType"
-                v-if="etapaAtual == 2"
+                v-if="etapaAtual == 1"
             />
 
             <div class="formularios">
@@ -38,7 +33,8 @@
 
 <script setup lang="ts">
 
-import { cadastrarPet, cadastrarPetIdentificacao, enviarCadastroPet, enviarCadastroPetIdentificacao } from '~/forms/Pet/cadastrarPet';
+import { cadastrarPet} from '~/forms/pet/cadastrarPet';
+//import { cadastrarPet, cadastrarPetIdentificacao, enviarCadastroPet, enviarCadastroPetIdentificacao } from '~/forms/pet/cadastrarPet';
 import { criarFormData } from '~/utils/FormDataTransform';
 
 const router = useRouter();
@@ -54,7 +50,7 @@ const etapas = [
 const etapaAtual = ref(1);
 const titulo = computed(() => etapas[etapaAtual.value - 1].label)
 
-const primeiroForm = reactive(cadastrarPetIdentificacao)
+const primeiroForm = reactive(cadastrarPet)
 const segundoForm = reactive(cadastrarPet)
 const imagemForm = reactive({ value: null, erro: '', mimeType: 'png|jpg|jpeg' })
 

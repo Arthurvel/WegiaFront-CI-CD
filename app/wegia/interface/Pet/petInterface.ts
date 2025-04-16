@@ -1,4 +1,6 @@
+import type { PetPaginacaoInterface } from '~/interface/Pet/petPaginacaoInterface';
 export interface PetInterface {
+    items: PetPaginacaoInterface[];
     nome: String;
     cor: String;
     especie: String;

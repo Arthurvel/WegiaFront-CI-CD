@@ -28,6 +28,12 @@ class PetService {
             method: 'Delete'
         });
     }
-}
 
-export default new PetService()
+    async getPetComPaginacao(params: any) {
+        return await useHttp(`${this.baseRoute}?${params}`, {
+            method: 'Get',
+        });
+    }
+    
+}
+export default new PetService();

@@ -70,7 +70,8 @@
 
 <script setup lang="ts">
 
-import type { PetInterface } from '~/interface/Pet/PetInterface';
+import type { PetInterface } from '~/interface/Pet/petInterface';
+
 
 const router = useRouter();
 const menuSectionStore = useMenuSectionStore()
