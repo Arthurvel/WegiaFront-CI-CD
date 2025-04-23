@@ -1,4 +1,4 @@
-import { PetInterface } from "~/interface/Pet/petInterface";
+//import { PetInterface } from "~/interface/Pet/petInterface";
 import type { FormularioInterface } from "~/interface/Formulario/FormularioInterface";
 
 export const cadastrarPet = [
