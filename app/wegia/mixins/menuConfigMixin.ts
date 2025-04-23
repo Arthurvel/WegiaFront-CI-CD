@@ -28,6 +28,9 @@ export const menuConfigMixin = ref([
         ],
     },
     { 
-        nome: 'Pet', icone: 'fas fa-dog', link: '', submenu: [] 
+        nome: 'Pet', icone: 'fas fa-dog', link: '', submenu: [
+            {nome: 'Cadastrar Pet', icone: 'fas fa-dog', link: '/pet/cadastrar', submenu: []},
+            {nome: 'Lista Pet', icone: 'fa-regular fa-file', link: '/pet/', submenu: []}
+        ] 
     },
 ]);

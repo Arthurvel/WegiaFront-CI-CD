@@ -2,7 +2,6 @@ import type { PetInterface } from "~/interface/Pet/petInterface";
 import type { PetPaginacaoInterface } from "~/interface/Pet/petPaginacaoInterface";
 import PetService from "~/service/PetService";
 
-
 export const usePetStore = defineStore('pet', {
     state: () => {
         return {
@@ -13,9 +12,9 @@ export const usePetStore = defineStore('pet', {
     },
 
     getters: {
-        getPet: (state) => state.pet,
-        getListaPets: (state) => state.listaPets,
-        getPetPaginacao: (state) => state.petPaginacao,
+        getPet: (state): PetInterface => state.pet,
+        getListaPets: (state): PetInterface[] => state.listaPets,
+        getPetPaginacao: (state): PetPaginacaoInterface => state.petPaginacao,
     },
 
     actions: {
