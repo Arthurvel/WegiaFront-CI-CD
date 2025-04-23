@@ -28,9 +28,28 @@ export const menuConfigMixin = ref([
         ],
     },
     { 
-        nome: 'Pet', icone: 'fas fa-dog', link: '', submenu: [
-            {nome: 'Cadastrar Pet', icone: 'fas fa-dog', link: '/pet/cadastrar', submenu: []},
-            {nome: 'Lista Pet', icone: 'fa-regular fa-file', link: '/pet/', submenu: []}
+        nome: 'Pet', icone: 'fa-solid fa-paw', link: '', submenu: [
+            { nome: 'Cadastrar Pet', icone: 'fa-solid fa-paw', link: '/pet/cadastrar', submenu: [] },
+            { nome: 'Lista Pet', icone: 'fa-regular fa-file', link: '/pet/', submenu: [] },
+            { 
+                nome: 'Saúde Pets',
+                icone: 'fa-solid fa-truck-medical',
+                link: '',
+                submenu: [
+                    { nome: 'Cadastrar Ficha Médica', icone: '', link: '/pet/cadastrarFichaPet', submenu: [] },
+                    { nome: 'Informações Pet', icone: '', link: '/pet/FichaPet', submenu: [] }
+                ]
+            },
+            {
+                nome: 'Medicamentos Pets',
+                icone: 'fa-solid fa-pump-medical',
+                link: '',
+                submenu: [
+                    { nome: 'Cadastrar Medicamentos', icone: '', link: '', submenu: [] },
+                    { nome: 'Informações Medicamentos', icone: '', link: '', submenu: [] }
+                ]
+            }
         ] 
-    },
+    }
+    
 ]);
