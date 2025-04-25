@@ -36,7 +36,7 @@ export const menuConfigMixin = ref([
                 icone: 'fa-solid fa-truck-medical',
                 link: '',
                 submenu: [
-                    { nome: 'Cadastrar Ficha Médica', icone: '', link: '/pet/cadastrarFichaPet', submenu: [] },
+                    { nome: 'Cadastrar Ficha Médica', icone: '', link: '/pet/cadastrarFicha', submenu: [] },
                     { nome: 'Informações Pet', icone: '', link: '/pet/FichaPet', submenu: [] }
                 ]
             },
