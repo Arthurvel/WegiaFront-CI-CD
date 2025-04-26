@@ -1,4 +1,5 @@
 import type { FichaMedicaInterface } from '~/interface/Pet/FichaMedicaPetInterface';
+import type { PetPaginacaoInterface } from '~/interface/Pet/petPaginacaoInterface';
 import FichaMedicaService from '~/service/FichaMedicaService';
 
 export const useFichaMedicaStore = defineStore('fichaMedica', {
@@ -6,12 +7,14 @@ export const useFichaMedicaStore = defineStore('fichaMedica', {
     return {
       fichaMedica: {} as FichaMedicaInterface,
       listaFichasMedicas: [] as FichaMedicaInterface[],
+      petPaginacao: {} as PetPaginacaoInterface,
     };
   },
 
   getters: {
     getFichaMedica: (state): FichaMedicaInterface => state.fichaMedica,
     getListaFichasMedicas: (state): FichaMedicaInterface[] => state.listaFichasMedicas,
+    getPetPaginacao: (state): PetPaginacaoInterface => state.petPaginacao,
   },
 
   actions: {
