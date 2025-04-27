@@ -1,28 +1,70 @@
 <template>
-    <div class="fichas-container" v-if="fichas.length">
-      <h2 class="titulo-fichas">Fichas médicas do pet</h2>
+    <section class="fichaPet">
+        
+        <ListaDeDados 
+            titulo="Pets"
+            class="lista-de-ficha-pet"
+        >
+            <div class="filtros">
+                
 
-      <Loading v-if="isLoading" />
+                <div class="filtro-busca">
+                    <InputText 
+                        v-model="buscar"
+                        placeholder="Search" 
+                    />
+                    <Butao texto="Filtrar" @click-botao="buscarFichaPets" />
+                </div>
+            </div>
 
-      <Tabela
-        :cabecalhos="[
-          { nome: 'Data', chave: 'data' },
-          { nome: 'Castrado?', chave: 'castrado' },
-          { nome: 'Vermifugado?', chave: 'vermifugado' },
-          { nome: 'Vacinado?', chave: 'vacinado' },
-          { nome: 'Observações', chave: 'observacoes' }
-        ]"
-        :linhas="fichasFormatadas"
-        :orderBy="''"
-        :tipoOrderBy="''"
-      />
-    </div>
-  
-    <div v-else class="sem-fichas">
-      <p>Nenhuma ficha médica cadastrada para este pet.</p>
-    </div>
-  </template>
-  
+            <Loading v-if="isLoading" />
+
+            <Tabela
+                v-else
+                :cabecalhos="[
+                { nome: 'Data', chave: 'data' },
+                { nome: 'Castrado?', chave: 'castrado' },
+                { nome: 'Vermifugado?', chave: 'vermifugado' },
+                { nome: 'Vacinado?', chave: 'vacinado' },
+                { nome: 'Observações', chave: 'observacoes' },
+                {nome: 'Ação', chave: 'acao'}
+                    ]"
+                :acao="['editar', 'deletar']" 
+                :linhas="fichasPets"
+                :orderBy="orderBy"
+                :tipoOrderBy="tipoOrderBy"
+                @atualizar-orderBy="atualizarOrderBy"
+            />
+
+            <div class="paginacao">
+                <p>{{ paginacaoTexto }}</p>
+
+                <div class="paginador">
+                    <Paginador 
+                        :paginaAtual="paginaAtual"
+                        :ultimaPagina="ultimaPagina"
+                        @atualizar-pagina="atualizarPaginaAtual"
+                    />
+                </div>
+
+                <div class="select-itens">
+                    <InputSelect 
+                        @select-change="buscarFichaPets"
+                        v-model="itensPorPagina"
+                        :opcoes="[
+                            {texto: '10', value: 10},
+                            {texto: '25', value: 25},
+                            {texto: '50', value: 50},
+                            {texto: '100', value: 100},
+                        ]"
+                    />
+                    <span>Itens Por Página</span>
+                </div>
+            </div>
+        </ListaDeDados>
+
+    </section>
+</template>
   
   <script setup lang="ts">
   const router = useRouter();
@@ -51,6 +93,29 @@ import type { PetInterface } from '~/interface/Pet/petInterface';
     observacoes: string
   }
 
+  const situacoes = computed(() => situacaoStore.getSituacaoParaSelect)
+
+const pets = computed(() => {
+    const p = fichaMedicaStore.getPetPaginacao
+
+    if (!p?.items?.length || isLoading.value) return []
+
+    return p.items.map(pet => ({
+        id_pet: pet.id_pet,
+        nome: pet.nome,
+        cor: pet.cor,
+        raca: pet.raca
+    }))
+})
+
+menuSectionStore.setTitulo("FichaPets")
+menuSectionStore.setComplemento("Gerencie seus pets cadastrados")
+
+onMounted(async () => {
+    await buscarFichaPets()
+    await situacaoStore.fetchSituacao()
+})
+
   const atualizarPaginadorCompleto = (p: PetInterface) => {
     paginaAtual.value = p.paginaAtual
     itensPorPagina.value = p.itensPorPagina
@@ -65,7 +130,7 @@ import type { PetInterface } from '~/interface/Pet/petInterface';
   
   const fichas = ref<Ficha[]>([])
   
-  const fichasFormatadas = computed(() => {
+  const fichasPets = computed(() => {
     return fichas.value.map(ficha => ({
       ...ficha,
       data: new Date(ficha.data).toLocaleDateString(),
@@ -94,6 +159,26 @@ import type { PetInterface } from '~/interface/Pet/petInterface';
         isLoading.value = false
     })
 }
+const paginacaoTexto = computed(() => {
+    const total = totalItens.value || 0
+    const inicio = (paginaAtual.value - 1) * itensPorPagina.value + 1
+    const fim = Math.min(paginaAtual.value * itensPorPagina.value, total)
+    return `Showing ${inicio} to ${fim} of ${total} entries`
+})
+
+const atualizarOrderBy = async (value : {orderBy: string, tipoOrderBy: string}) => {
+    orderBy.value = value.orderBy
+    tipoOrderBy.value = value.tipoOrderBy
+    await buscarFichaPets()
+}
+
+const atualizarPaginaAtual = async (novaPagina: number) => {
+    if (novaPagina !== paginaAtual.value) {
+        paginaAtual.value = novaPagina
+        await buscarFichaPets()
+    }
+}
+
   
   onMounted(() => {
     if (props.idPet) buscarFichaPets()
