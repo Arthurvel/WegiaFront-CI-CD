@@ -1,4 +1,4 @@
-import type { MedicamentoPetInterface } from "~/interface/Pet/MedicamentoPetInterface";
+import type { MedicamentoPetInterface } from "~/interface/Pet/medicamentoPetInterface";
 import type { PetPaginacaoInterface } from "~/interface/Pet/petPaginacaoInterface";
 import MedicamentoPetService from "~/service/MedicamentoPetService";
 
