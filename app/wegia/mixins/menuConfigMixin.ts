@@ -45,8 +45,8 @@ export const menuConfigMixin = ref([
                 icone: 'fa-solid fa-pump-medical',
                 link: '',
                 submenu: [
-                    { nome: 'Cadastrar Medicamentos', icone: '', link: '', submenu: [] },
-                    { nome: 'Informações Medicamentos', icone: '', link: '', submenu: [] }
+                    { nome: 'Cadastrar Medicamentos', icone: '', link: '/pet/cadastrarMedicamento', submenu: [] },
+                    { nome: 'Informações Medicamentos', icone: '', link: '/pet/listaMedicamento', submenu: [] }
                 ]
             },
             {
