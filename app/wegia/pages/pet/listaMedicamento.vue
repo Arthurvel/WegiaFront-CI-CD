@@ -1,9 +1,9 @@
 <template>
-    <section class="medicamentoPet">
+    <section class="fichaPet">
         
         <ListaDeDados 
             titulo="Medicamentos"
-            class="lista-de-medicamento-pet"
+            class="lista-de-ficha-pet"
         >
             <div class="filtros">
                 <div class="filtro-busca">
@@ -11,7 +11,7 @@
                         v-model="buscar"
                         placeholder="Search" 
                     />
-                    <Butao texto="Filtrar" @click-botao="buscarMedicamentosPet" />
+                    <Butao texto="Filtrar" @click-botao="buscarMedicamentoPets" />
                 </div>
             </div>
 
@@ -20,14 +20,15 @@
             <Tabela
                 v-else
                 :cabecalhos="[
+                    { nome: 'Data', chave: 'data' },
                     { nome: 'Nome do Medicamento', chave: 'nome' },
-                    { nome: 'Aplicação', chave: 'aplicacao' },
+                    { nome: 'Dosagem', chave: 'dosagem' },
+                    { nome: 'Frequência', chave: 'frequencia' },
                     { nome: 'Observações', chave: 'observacoes' },
-                    { nome: 'Pet', chave: 'petAtendido.nome' },
                     { nome: 'Ação', chave: 'acao' }
                 ]"
                 :acao="['editar', 'deletar']" 
-                :linhas="medicamentosPetFormatados"
+                :linhas="medicamentosPets"
                 :orderBy="orderBy"
                 :tipoOrderBy="tipoOrderBy"
                 @atualizar-orderBy="atualizarOrderBy"
@@ -46,13 +47,13 @@
 
                 <div class="select-itens">
                     <InputSelect 
-                        @select-change="buscarMedicamentosPet"
+                        @select-change="buscarMedicamentoPets"
                         v-model="itensPorPagina"
                         :opcoes="[
-                            {texto: '10', value: 10},
-                            {texto: '25', value: 25},
-                            {texto: '50', value: 50},
-                            {texto: '100', value: 100},
+                            { texto: '10', value: 10 },
+                            { texto: '25', value: 25 },
+                            { texto: '50', value: 50 },
+                            { texto: '100', value: 100 }
                         ]"
                     />
                     <span>Itens Por Página</span>
@@ -64,139 +65,168 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref, computed, watch } from 'vue';
-import { useMedicamentoPetStore } from '~/stores/medicamentoPet';
-import { useSituacaoStore } from '~/stores/situacaoStore';
+import { onMounted, ref, computed, watch } from 'vue'
+import type { MedicamentoPetInterface } from '~/interface/Pet/MedicamentoPetInterface'
 
-const router = useRouter();
-const medicamentoPetStore = useMedicamentoPetStore();
-const menuSectionStore = useSituacaoStore();
+const router = useRouter()
+const menuSectionStore = useMenuSectionStore()
+const fichaMedicaStore = useFichaMedicaStore()
+const situacaoStore = useSituacaoStore()
 
-const itensPorPagina = ref(10);
-const paginaAtual = ref(1);
-const ultimaPagina = ref(1);
-const totalItens = ref(0);
-const buscar = ref('');
-const orderBy = ref('');
-const tipoOrderBy = ref('');
-const isLoading = ref(true);
+const itensPorPagina = ref(10)
+const situacao = ref(1)
+const paginaAtual = ref(1)
+const ultimaPagina = ref(1)
+const totalItens = ref(0)
+const buscar = ref('')
+const orderBy = ref('')
+const tipoOrderBy = ref('')
+const isLoading = ref(true)
 
-menuSectionStore.setTitulo("Medicamentos");
-menuSectionStore.setComplemento("Gerencie seus medicamentos cadastrados");
+interface Medicamento {
+  nome: string
+  aplicacao: string
+  observacoes: string
+}
 
-const medicamentosPetFormatados = computed(() => {
-    const paginacao = medicamentoPetStore.getMedicamentoPetPaginacao;
-    if (!paginacao?.items?.length || isLoading.value) return [];
+const situacoes = computed(() => situacaoStore.getSituacaoParaSelect)
 
-    return paginacao.items.map(medicamento => ({
-        ...medicamento,
-        nome: medicamento.nome,
-        aplicacao: medicamento.aplicacao,
-        observacoes: medicamento.observacoes || '-',
-        petAtendido: medicamento.petAtendido?.nome || '-'
-    }));
-});
+const pets = computed(() => {
+  const p = fichaMedicaStore.getPetPaginacao
 
-const buscarMedicamentosPet = async () => {
-    isLoading.value = true;
-    try {
-        await medicamentoPetStore.fetchMedicamentosPet({
-            buscar: buscar.value,
-            itensPorPagina: itensPorPagina.value,
-            pagina: paginaAtual.value,
-            ordenacao: orderBy.value,
-            tipoOrdenacao: tipoOrderBy.value
-        });
+  if (!p?.items?.length || isLoading.value) return []
 
-        const paginacao = medicamentoPetStore.getMedicamentoPetPaginacao;
-        atualizarPaginadorCompleto(paginacao);
-    } catch (error) {
-        console.error(error);
-    } finally {
-        isLoading.value = false;
-    }
-};
+  return p.items.map(pet => ({
+    id_pet: pet.id_pet,
+    nome: pet.nome,
+    cor: pet.cor,
+    raca: pet.raca
+  }))
+})
 
-const atualizarPaginadorCompleto = (paginacao: any) => {
-    paginaAtual.value = paginacao.paginaAtual || 1;
-    itensPorPagina.value = paginacao.itensPorPagina || 10;
-    ultimaPagina.value = paginacao.totalPaginas || 1;
-    totalItens.value = paginacao.totalItens || 0;
-};
-
-const paginacaoTexto = computed(() => {
-    const total = totalItens.value || 0;
-    const inicio = (paginaAtual.value - 1) * itensPorPagina.value + 1;
-    const fim = Math.min(paginaAtual.value * itensPorPagina.value, total);
-    return `Showing ${inicio} to ${fim} of ${total} entries`;
-});
-
-const atualizarOrderBy = async (value: { orderBy: string, tipoOrderBy: string }) => {
-    orderBy.value = value.orderBy;
-    tipoOrderBy.value = value.tipoOrderBy;
-    await buscarMedicamentosPet();
-};
-
-const atualizarPaginaAtual = async (novaPagina: number) => {
-    if (novaPagina !== paginaAtual.value) {
-        paginaAtual.value = novaPagina;
-        await buscarMedicamentosPet();
-    }
-};
+menuSectionStore.setTitulo("Medicamentos")
+menuSectionStore.setComplemento("Gerencie os medicamentos dos seus pets")
 
 onMounted(async () => {
-    await buscarMedicamentosPet();
-});
+  await buscarMedicamentoPets()
+  await situacaoStore.fetchSituacao()
+})
+
+const atualizarPaginadorCompleto = (p: MedicamentoPetInterface) => {
+  paginaAtual.value = p.paginaAtual
+  itensPorPagina.value = p.itensPorPagina
+  ultimaPagina.value = p.totalPaginas
+  totalItens.value = p.totalItens
+}
+
+const props = defineProps<{
+  idPet: number
+}>()
+
+const medicamentos = ref<Medicamento[]>([])
+
+const medicamentosPets = computed(() => {
+  return medicamentos.value.map(medicamento => ({
+    ...medicamento,
+    nome: medicamento.nome || '-',
+    dosagem: medicamento.aplicacao || '-',
+    observacoes: medicamento.observacoes || '-'
+  }))
+})
+
+const buscarMedicamentoPets = async () => {
+  isLoading.value = true
+
+  await fichaMedicaStore.fetchMedicamentosPetsComPaginacao({
+    id_situacao: situacao.value,
+    buscar: buscar.value,
+    itensPorPagina: itensPorPagina.value,
+    pagina: paginaAtual.value,
+    ordenacao: orderBy.value,
+    tipoOrdenacao: tipoOrderBy.value,
+    idPet: props.idPet
+  }).then(response => {
+    const p = fichaMedicaStore.getPetPaginacao
+    atualizarPaginadorCompleto(p)
+    isLoading.value = false
+    medicamentos.value = response.items || []
+  }).catch(error => {
+    isLoading.value = false
+  })
+}
+
+const paginacaoTexto = computed(() => {
+  const total = totalItens.value || 0
+  const inicio = (paginaAtual.value - 1) * itensPorPagina.value + 1
+  const fim = Math.min(paginaAtual.value * itensPorPagina.value, total)
+  return `Showing ${inicio} to ${fim} of ${total} entries`
+})
+
+const atualizarOrderBy = async (value: { orderBy: string, tipoOrderBy: string }) => {
+  orderBy.value = value.orderBy
+  tipoOrderBy.value = value.tipoOrderBy
+  await buscarMedicamentoPets()
+}
+
+const atualizarPaginaAtual = async (novaPagina: number) => {
+  if (novaPagina !== paginaAtual.value) {
+    paginaAtual.value = novaPagina
+    await buscarMedicamentoPets()
+  }
+}
+
+onMounted(() => {
+  if (props.idPet) buscarMedicamentoPets()
+})
+
+watch(() => props.idPet, async (novoId, antigoId) => {
+  if (novoId && novoId !== antigoId) await buscarMedicamentoPets()
+})
 </script>
 
 <style scoped lang="scss">
-.medicamentoPet {
-    padding: 48px;
+.fichaPet {
+  padding: 48px;
 
-    .lista-de-medicamento-pet {
+  .lista-de-ficha-pet {
+    .filtros {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
 
-        .filtros {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 8px;
+      .filtro-busca {
+        align-items: center;
+        display: flex;
+        gap: 8px;
 
-            .filtro-busca {
-                align-items: center;
-                display: flex;
-                gap: 8px;
-
-                button {
-                    width: 90px;
-                    height: 48px;
-                }
-            }
-
-            .input {
-                margin-bottom: 0px;
-            }
-
-            .input-select {
-                margin-bottom: 0px;
-            }
-
-            input {
-                width: 25%;
-            }
+        button {
+          width: 90px;
+          height: 48px;
         }
+      }
 
-        .paginacao {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            margin-top: 24px;
+      .input, .input-select {
+        margin-bottom: 0px;
+      }
 
-            .paginador {
-                margin: 0 auto;
-            }
-
-            .select-itens {
-                justify-self: end;
-            }
-        }
+      input {
+        width: 25%;
+      }
     }
+
+    .paginacao {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      margin-top: 24px;
+
+      .paginador {
+        margin: 0 auto;
+      }
+
+      .select-itens {
+        justify-self: end;
+      }
+    }
+  }
 }
 </style>
