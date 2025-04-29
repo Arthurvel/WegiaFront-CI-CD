@@ -54,8 +54,8 @@ export const menuConfigMixin = ref([
                 icone: 'fa-solid fa-person',
                 link: '',
                 submenu: [
-                    { nome: 'Cadastrar Adotante', icone: '', link: '/pet/cadastrarAdotante', submenu: [] },
-                    { nome: 'Informações Adotante', icone: '', link: '/pet/listarAdotantes', submenu: [] }
+                    { nome: 'Cadastrar Adotantes', icone: '', link: '/pet/cadastrarAdotante'},
+                    { nome: 'Listar Adotantes', icone: '', link: '/pet/listarAdotantes'}
                 ]
             }
         ] 

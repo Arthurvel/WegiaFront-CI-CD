@@ -37,7 +37,7 @@ const titulo = computed(() => etapas[etapaAtual.value - 1].label);
 const formulario = reactive(cadastrarAdotante);
 
 const enviarFormulario = async () => {
-  const formData = criarFormData(formulario);
+  const formData =  await criarFormData(formulario);
 
   try {
     await adotanteStore.fetchCriarAdotante(formData);
