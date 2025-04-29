@@ -20,8 +20,8 @@ export const cadastrarFichaMedicaPet = [
         value: '',
         erro: '',
         opcoes: [
-          { value: true, label: 'Sim' },
-          { value: false, label: 'Não' }
+          { value: true, texto: 'Sim' },
+          { value: false, texto: 'Não' }
         ],
         validacao: ValidateForm.obrigatorio,
         obrigatorio: true
@@ -33,8 +33,8 @@ export const cadastrarFichaMedicaPet = [
         value: '',
         erro: '',
         opcoes: [
-          { value: true, label: 'Sim' },
-          { value: false, label: 'Não' }
+          { value: true, texto: 'Sim' },
+          { value: false, texto: 'Não' }
         ],
         validacao: ValidateForm.obrigatorio,
         obrigatorio: true
@@ -46,8 +46,8 @@ export const cadastrarFichaMedicaPet = [
         value: '',
         erro: '',
         opcoes: [
-          { value: true, label: 'Sim' },
-          { value: false, label: 'Não' }
+          { value: true, texto: 'Sim' },
+          { value: false, texto: 'Não' }
         ],
         validacao: ValidateForm.obrigatorio,
         obrigatorio: true

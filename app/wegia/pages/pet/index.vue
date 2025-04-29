@@ -7,11 +7,6 @@
         >
             <div class="filtros">
                 
-                <InputSelect 
-                    v-model="situacao"
-                    :opcoes="situacoes"
-                    @select-change="buscarPets"
-                />
 
                 <div class="filtro-busca">
                     <InputText 
@@ -28,9 +23,11 @@
                 v-else
                 :cabecalhos="[
                     {nome: 'Nome', chave: 'nome'},
-                    {nome: 'Espécie', chave: 'especie'},
-                    {nome: 'Raça', chave: 'raca'}
-                ]"
+                    {nome: 'Cor', chave: 'cor'},
+                    {nome: 'Raça', chave: 'raca'},
+                    {nome: 'Ação', chave: 'acao'}
+                    ]"
+                :acao="['editar', 'deletar']" 
                 :linhas="pets"
                 :orderBy="orderBy"
                 :tipoOrderBy="tipoOrderBy"
@@ -98,7 +95,7 @@ const pets = computed(() => {
     return p.items.map(pet => ({
         id_pet: pet.id_pet,
         nome: pet.nome,
-        especie: pet.especie,
+        cor: pet.cor,
         raca: pet.raca
     }))
 })
@@ -131,9 +128,10 @@ const buscarPets = async () => {
     }).then(response => {
         const p = petStore.getPetPaginacao
         atualizarPaginadorCompleto(p)
+        isLoading.value = false
+    }).catch(error => {
+        isLoading.value = false
     })
-
-    isLoading.value = false
 }
 
 const paginacaoTexto = computed(() => {

@@ -25,13 +25,13 @@ const titulo = 'Ficha Médica do Pet'
 const formulario = reactive(cadastrarFichaMedicaPet)
 
 const enviarFormulario = async () => {
-  const dadosFicha = extrairValoresFormulario(formulario)
-  const response = await enviarCadastroFichaMedica(criarFormData(dadosFicha))
+  // const dadosFicha = extrairValoresFormulario(formulario)
+  // const response = await enviarCadastroFichaMedica(criarFormData(dadosFicha))
 
-  if (response.status === 200) {
-    limparCampos(formulario)
-    router.push('/')
-  }
+  // if (response.status === 200) {
+  //   limparCampos(formulario);
+  //   router.push('/');
+  // }
 }
 </script>
 
