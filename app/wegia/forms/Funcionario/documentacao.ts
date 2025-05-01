@@ -3,7 +3,7 @@ import { criarFormData } from '~/utils/FormDataTransform';
 
 export const documentacao = [
     {
-        titulo: 'Endereço',
+        titulo: 'Documentação',
         itens: [
             {
                 nome: 'registro_geral',

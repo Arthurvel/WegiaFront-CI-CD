@@ -87,7 +87,7 @@ const orderByLocal = ref(props.orderBy)
 const orderByArrayLocal = computed(() => {
     if(!props.orderByArray?.length) return []
 
-    return props.orderByArray.map((item) => ({
+    return props.orderByArray.filter(o => o.chave !== 'acao').map((item) => ({
         texto: item.nome,
         value: item.chave
     }))

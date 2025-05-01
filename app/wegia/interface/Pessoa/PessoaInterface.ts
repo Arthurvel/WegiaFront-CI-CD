@@ -1,3 +1,5 @@
+import type { FuncionarioInterface } from "../Funcionario/FuncionarioInterface";
+
 export interface PessoaInterface {
     adm_configurado: number;
     bairro: string;
@@ -23,4 +25,5 @@ export interface PessoaInterface {
     sobrenome: string;
     telefone: string;
     tipo_sanguineo: string;
+    funcionario: FuncionarioInterface | null;
 }

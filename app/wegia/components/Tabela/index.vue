@@ -206,7 +206,7 @@ const ordernar = (chave: string) => {
         }
 
         @include sm {
-          align-items: inherit;
+          align-items: center;
           flex-direction: row;
         }
 

@@ -5,26 +5,28 @@ export const usePessoaStore = defineStore('pessoa', {
     state: () => {
         return {
             pessoa: {} as PessoaInterface,
-            pessoaPorCpf: {} as PessoaInterface
+            pessoaPorCpf: {} as PessoaInterface,
+            pessoaCadastrada: {} as PessoaInterface
         }
     },
     getters: {
       getPessoa: (state) => state.pessoa,
       getPessoaPorCpf: (state) => state.pessoaPorCpf,
+      getPessoaCadastrada: (state) => state.pessoaCadastrada,
     },
     actions: {
       async fetchPessoa(body) {
         try {
           const { data } = await PessoaService.criarPessoa(body) as { data: PessoaInterface };
-          this.pessoa = data
+          this.pessoaCadastrada = data
         } catch (e) {
           console.log(e)
           throw e;
         }
       },
-      async fetchMe() {
+      async fetchMe(withParam: String = '') {
         try {
-          const { data } = await PessoaService.getMe() as { data: PessoaInterface };
+          const { data } = await PessoaService.getMe(withParam) as { data: PessoaInterface };
           this.pessoa = data
         } catch (e) {
           console.log(e)
