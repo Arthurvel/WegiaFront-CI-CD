@@ -9,9 +9,11 @@
   
 <script setup lang="ts">
 import InputCheckBox from './InputCheckBox.vue';
+import InputFile from './InputFile.vue';
 import InputRadioButton from './InputRadioButton.vue';
 import InputSelect from './InputSelect.vue';
 import InputText from './InputText.vue';
+import InputTextArea from './InputTextArea.vue';
 import InputTime from './InputTime.vue';
   
 const props = defineProps({
@@ -54,6 +56,10 @@ const inputComponent = computed(() => {
         return InputTime
       case 'checkbox':
         return InputCheckBox
+      case 'file':
+        return InputFile
+      case 'textarea':
+        return InputTextArea
       default:
         return InputText;
     }

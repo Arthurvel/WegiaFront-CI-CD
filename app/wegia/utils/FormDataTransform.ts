@@ -48,10 +48,12 @@ export const preecherFormularioComCep = (endereco: CepInterface, formulario: { t
         f.itens.forEach(item => {
 
           if (endereco[item.nome] || item.nome == 'cidade') {
-              if (item.nome == 'cidade') {
+            if (item.nome == 'cidade') {
                 item.value = endereco.localidade;
 
-            } else if (endereco[item.nome]) {
+            } if (item.nome == 'estado') {
+                item.value = endereco.uf;
+            }else if (endereco[item.nome]) {
                 item.value = endereco[item.nome];
 
             }
