@@ -1,39 +1,26 @@
 class FichaMedicaService {
-    protected baseRoute = '/ficha-medica';
+[x: string]: any;
+    protected baseRoute = '/pet';
 
-    async criarFichaMedica(body) {
-        return await useHttp(`${this.baseRoute}`, {
+    async criarFichaMedica(idPet: number, body: any) {
+        return await useHttp(`/pet/${idPet}/ficha-medica`, {
             method: 'Post',
             body: body
         });
     }
 
     async getFichaMedicaPorId(id: number) {
-        return await useHttp(`${this.baseRoute}/${id}`);
+        return await useHttp(`${this.baseRoute}/${id}/ficha-medica`);
     }
 
-    async listarFichasMedicas() {
-        return await useHttp(`${this.baseRoute}`);
-    }
 
     async atualizarFichaMedica(body, id: number) {
-        return await useHttp(`${this.baseRoute}/${id}`, {
+        return await useHttp(`${this.baseRoute}/ficha-medica/${id}`, {
             method: 'Put',
             body: body
         });
     }
 
-    async deletarFichaMedica(id: number) {
-        return await useHttp(`${this.baseRoute}/${id}`, {
-            method: 'Delete'
-        });
-    }
-
-    async getFichasMedicasComPaginacao(params: any) {
-        return await useHttp(`${this.baseRoute}?${params}`, {
-            method: 'Get',
-        });
-    }
 }
 
 export default new FichaMedicaService();
