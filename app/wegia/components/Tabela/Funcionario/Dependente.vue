@@ -15,7 +15,7 @@
     :paginaAtual="paginaAtual"
     :ultimaPagina="ultimaPagina"
     :totalItens="totalItens"
-    textoBotao="Adicionar Dependente"
+    :textoBotao="textoBotao"
     @click-botao="dependenteStore.setModal"
     @excluir="excluir"
     @editar="editar"
@@ -67,6 +67,11 @@ const itensPorPagina = ref(10)
 const paginaAtual = ref(1)
 const ultimaPagina = ref(1)
 const totalItens = ref(10)
+
+const textoBotao = computed(() => {
+    return window.document.documentElement.clientWidth < 768 ? '+' : 'Adicionar Informações'
+})
+
 
 const excluir = async (dados : {id_dependente: number}) => {
     await dependenteStore.fetchDeletarDependente(dados.id_dependente).then(() => {

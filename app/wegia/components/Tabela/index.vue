@@ -23,18 +23,20 @@
 
     <div class="tabela-corpo" v-if="linhas.length">
       <div v-for="(linha, index) in linhas" :key="index" @click="clickLinha(linha)" class="tabela-corpo-linha">
-        <div v-for="cabecalho in cabecalhos" :key="cabecalho.chave" class="tabela-corpo-linha-coluna">
-
+        <div 
+          v-for="cabecalho in cabecalhos" 
+          :key="cabecalho.chave" 
+          class="tabela-corpo-linha-coluna"
+          :data-label="cabecalho.nome"
+        >
           <div v-if="cabecalho.chave === 'acao'" class="icones">
             <i v-if="acao?.includes('editar')" class="fas fa-edit" @click.stop="editar(linha)"></i>
             <i v-if="acao?.includes('baixar')" class="fas fa-download" @click.stop="baixar(linha)"></i>
             <i v-if="acao?.includes('deletar')" class="fas fa-trash" @click.stop="toggleModalExcluir(linha)"></i>
           </div>
-
           <span v-else>
             {{ linha[cabecalho.chave] }}
           </span>
-
         </div>
       </div>
     </div>
@@ -42,13 +44,13 @@
     <div class="sem-corpo" v-else>
         <p>Ainda não possui registros cadastrados.</p>
     </div>
-  </div>
 
-  <ModalConfirmarExclusao 
-    v-if="modalExcluirAberto"
-    @fechar-modal="toggleModalExcluir(null)"
-    @confirmar="excluir"
-  />
+    <ModalConfirmarExclusao 
+      v-if="modalExcluirAberto"
+      @fechar-modal="toggleModalExcluir(null)"
+      @confirmar="excluir"
+    />
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -103,97 +105,139 @@ const ordernar = (chave: string) => {
 <style scoped lang="scss">
 
 .tabela {
-  display: flex;
-  border-radius: 8px;
-  flex-direction: column;
-  overflow: hidden;
   width: 100%;
+  display: flex;
+  flex-direction: column;
 
   .table-cabecalho {
-    background-color: $color-primary;
-    color: $color-white;
-    display: flex;
-    font-weight: bold;
+    display: none;
 
-    .cabecalho {
-      align-items: center;
-      cursor: pointer;
+    @include md {
       display: flex;
+      background-color: $color-primary;
+      color: $color-white;
       font-weight: bold;
-      justify-content: space-between;
-      text-transform: capitalize;
 
-      .ordenador-icones {
+      .cabecalho {
+        flex: 1;
+        padding: 16px;
+        cursor: pointer;
         display: flex;
-        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
 
-        .seta {
-          color: #bbb;
-          font-size: 12px;
-          transition: color 0.3s;
-        }
+        .ordenador-icones {
+          display: flex;
+          flex-direction: column;
 
-        .seta.active {
-          color: $color-white;
-          font-weight: bold;
-        }
+          .seta {
+            color: #bbb;
+            font-size: 12px;
+            transition: color 0.3s;
 
-        .seta.hidden {
-          visibility: hidden;
+            &.active {
+              color: $color-white;
+            }
+
+            &.hidden {
+              visibility: hidden;
+            }
+          }
         }
       }
     }
-  }
-
-  .tabela-corpo-linha-coluna {
-    flex: 1;
-    padding: 16px;
-    text-align: left;
-    min-width: 100px;
-    position: relative;
-
-
-    .icones {
-      display: flex;
-      flex-direction: row;
-      gap: 8px;
-
-      .fa-download, .fa-edit {
-        background-color: $color-primary;
-        border-radius: 8px;
-        color: $color-white;
-        padding: 12px;
-      }
-
-      .fa-trash {
-        background-color: $color-error;
-        border-radius: 8px;
-        color: $color-white;
-        padding: 12px;
-      }
-
-    }
-    
   }
 
   .tabela-corpo {
     display: flex;
-    flex-direction: column;    
+    flex-direction: column;
+    gap: 16px;
+
+    @include md {
+      gap: 0px;
+    }
 
     .tabela-corpo-linha {
-      align-items: center;
       background-color: $color-white;
-      border-bottom: 1px solid #ddd;
-      cursor: pointer;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 16px;
       display: flex;
+      flex-direction: column;
+      gap: 12px;
       transition: background-color 0.2s;
- 
+      cursor: pointer;
+
       &:hover {
         background-color: $color-quinary;
         color: $color-white;
-        font-weight: bold;
       }
 
+      @include md {
+        flex-direction: row;
+        border-radius: 0;
+        border: none;
+        border-bottom: 1px solid #ddd;
+        padding: 0;
+      }
+
+      .tabela-corpo-linha-coluna {
+        align-items: center;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        position: relative;
+
+        &::before {
+          content: attr(data-label);
+          font-weight: bold;
+          text-transform: capitalize;
+        }
+
+        @include md {
+          flex: 1;
+          padding: 16px;
+          padding-left: 16px;
+
+          &::before {
+            content: none;
+          }
+        }
+
+        @include sm {
+          align-items: center;
+          flex-direction: row;
+        }
+
+        span {
+          text-align: center;
+
+          @include sm {
+            text-align:unset;
+          }
+        }
+
+        .icones {
+          display: flex;
+          gap: 8px;
+
+          .fa-download,
+          .fa-edit {
+            background-color: $color-primary;
+            border-radius: 8px;
+            color: $color-white;
+            padding: 12px;
+          }
+
+          .fa-trash {
+            background-color: $color-error;
+            border-radius: 8px;
+            color: $color-white;
+            padding: 12px;
+          }
+        }
+      }
     }
   }
 

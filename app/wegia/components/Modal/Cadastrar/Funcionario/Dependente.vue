@@ -46,7 +46,7 @@
 
 <script setup lang="ts">
 
-import { cadastrarDependenteParentesco, cadastrarDependenteCPF, cadastrarDependenteDocumento, enviarDependenteCPF, enviarDependenteDocumento, enviarDependente } from '~/forms/Funcionario/cadastrarDependente';
+import { cadastrarDependenteParentesco, cadastrarDependenteCPF, cadastrarDependenteDocumento, enviarDependenteCPF, enviarDependenteDocumento, enviarDependente } from '~/forms/Pessoa/cadastrarDependente';
 
 const props = defineProps({
     id_funcionario: {

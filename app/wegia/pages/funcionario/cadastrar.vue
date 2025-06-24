@@ -42,14 +42,13 @@
 <script setup lang="ts">
 
 import { cadastrarFuncionario, cadastrarFuncionarioCpf, enviarCadastroFuncionario, enviarCadastroFuncionarioCPF } from '~/forms/Funcionario/cadastrarFuncionario';
-import { criarFormData } from '~/utils/FormDataTransform';
 
 const router = useRouter();
 const menuSectionStore = useMenuSectionStore()
 const situacaoStore = useSituacaoStore()
 const cargoStore = useCargoStore()
 
-menuSectionStore.setTitulo("Cadastrar Funcionario")
+menuSectionStore.setTitulo("Cadastrar")
 menuSectionStore.setComplemento("Digite seu CPF")
 
 const modalSituacaoAberto = computed(() => situacaoStore.getModalAberto)
@@ -104,7 +103,20 @@ const handleStepChange = (index: number) => {
     .form-container {
         display: flex;
         gap: 24px;
-        padding: 48px;
+        flex-direction: column;
+
+        @include md {
+            flex-direction: row;
+            padding: 48px;
+        }
+
+        .input-file-com-visualizacao {
+            width: 100%;
+
+            @include md {
+                width: 250px;
+            }
+        }
 
         .formularios {
             width: 100%;

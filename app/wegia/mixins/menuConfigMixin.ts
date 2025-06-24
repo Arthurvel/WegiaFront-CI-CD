@@ -15,8 +15,8 @@ export const menuConfigMixin = ref([
             },
             { nome: 'Atendidos', icone: 'fa fa-user', link: '', submenu: 
                 [
-                    { nome: 'Cadastrar Atendido', icone: '', link: '', submenu: [] },
-                    { nome: 'Informações Atendidos', icone: '', link: '', submenu: [] }
+                    { nome: 'Cadastrar Atendido', icone: 'fa fa-address-book', link: '/atendido/cadastrar', submenu: [] },
+                    { nome: 'Informações Atendidos', icone: 'far fa-address-card', link: '/atendido', submenu: [] }
                 ]
             },
             { nome: 'Ocorrências', icone: 'fa fa-address-book', link: '', submenu: 

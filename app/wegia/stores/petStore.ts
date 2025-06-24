@@ -85,7 +85,7 @@ export const usePetStore = defineStore('pet', {
                 throw e;
             }
         },
-        
+
         setPet(pet: PetInterface) {
             this.pet = pet;
         },

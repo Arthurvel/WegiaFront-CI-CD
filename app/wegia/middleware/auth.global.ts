@@ -10,7 +10,7 @@ export default defineNuxtRouteMiddleware((to, from) => {
             }
         } else {
             if(pessoaStore.getPessoa) {
-                pessoaStore.fetchMe()
+                pessoaStore.fetchMe('funcionario')
             }
 
             if (to.path === '/login') {

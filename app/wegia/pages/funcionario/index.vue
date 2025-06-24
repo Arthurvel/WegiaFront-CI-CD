@@ -5,6 +5,19 @@
             titulo="Funcionarios"
             class="lista-de-funcionario"
         >
+            <FiltroFuncionario 
+                :itensPorPaginaArray="itensPorPaginaArray"
+                :itensPorPagina="itensPorPagina"
+                :busca="buscar"
+                :orderByArray="cabecalho"
+                :orderBy="orderBy"
+                :tipoOrderBy="tipoOrderBy"
+                :situacaoArray="situacoes"
+                :situacao="situacao"
+                @atualizar-filtros="atualizarFiltrosMobile"
+                class="filtro-mobile"
+            />
+
             <div class="filtros">
                 
                 <InputSelect 
@@ -26,11 +39,7 @@
 
             <Tabela
                 v-else
-                :cabecalhos="[
-                    {nome: 'Nome', chave: 'nome'},
-                    {nome: 'cpf', chave: 'cpf'},
-                    {nome: 'cargo', chave: 'cargo'}
-                ]"
+                :cabecalhos="cabecalho"
                 :linhas="funcionarios"
                 :orderBy="orderBy"
                 :tipoOrderBy="tipoOrderBy"
@@ -53,12 +62,7 @@
                     <InputSelect 
                         @select-change="buscarFuncionarios"
                         v-model="itensPorPagina"
-                        :opcoes="[
-                            {texto: '10', value: 10},
-                            {texto: '25', value: 25},
-                            {texto: '50', value: 50},
-                            {texto: '100', value: 100},
-                        ]"
+                        :opcoes="itensPorPaginaArray"
                     />
                     <span>Itens Por Página</span>
                 </div>
@@ -77,6 +81,19 @@ const router = useRouter();
 const menuSectionStore = useMenuSectionStore()
 const funcionarioStore = useFuncionarioStore()
 const situacaoStore = useSituacaoStore()
+
+const itensPorPaginaArray = ref([
+    {texto: '10', value: 10},
+    {texto: '25', value: 25},
+    {texto: '50', value: 50},
+    {texto: '100', value: 100},
+])
+
+const cabecalho = ref([
+    {nome: 'Nome', chave: 'nome'},
+    {nome: 'cpf', chave: 'cpf'},
+    {nome: 'cargo', chave: 'cargo'}
+])
 
 const itensPorPagina = ref(10)
 const situacao = ref(1)
@@ -173,6 +190,16 @@ const navegarParaFuncionario = (value : {id_funcionario: number}) => {
     router.push(`/funcionario/${value.id_funcionario}`)
 }
 
+const atualizarFiltrosMobile = async (filtros: any) => {
+    situacao.value = filtros.situacao
+    buscar.value = filtros.busca
+    itensPorPagina.value = filtros.itensPorPagina
+    orderBy.value = filtros.orderBy
+    tipoOrderBy.value = filtros.tipoOrderBy
+
+    await buscarFuncionarios()
+}
+
 </script>
 
 <style scoped lang="scss">
@@ -182,10 +209,24 @@ const navegarParaFuncionario = (value : {id_funcionario: number}) => {
 
     .lista-de-funcionario {
 
-        .filtros {
+        .filtro-mobile {
             display: flex;
+            justify-content: flex-end;
+            margin-bottom: 24px;
+            
+            @include md {
+                display: none;
+            }
+        }
+
+        .filtros {
+            display: none;
             justify-content: space-between;
             margin-bottom: 8px;
+
+            @include md {
+                display: flex;
+            }
 
             .filtro-busca {
                 align-items: center;
@@ -213,15 +254,31 @@ const navegarParaFuncionario = (value : {id_funcionario: number}) => {
         
         .paginacao {
             display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
             margin-top: 24px;
+
+            @include md {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+
+            p {
+                display: none;
+
+                @include md {
+                    display: block;
+                }  
+            }
 
             .paginador {
                 margin: 0 auto;
             }
 
             .select-itens {
+                display: none;
                 justify-self: end;
+
+                @include md {
+                    display: block;
+                }
             }
         }
     }

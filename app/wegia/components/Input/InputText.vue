@@ -122,13 +122,27 @@ const aplicarMascara = (value: string, mask: string): string => {
     position: relative;
     
     .input-text {
-        align-items: center;
         display: flex;
-        gap: 24px;
+        flex-direction: column;
+        gap: 8px;
+        
+        @include md {
+            align-items: center;
+            flex-direction: row;
+            gap: 24px;
+        }
         
         label {
             color: $color-octonary;
-            width: 136px;
+            padding-left: 4px;
+            
+            @include md {
+              width: 136px;
+            }
+
+            @include md {
+                padding-left: 0px;
+            }
 
             span {
                 color: $color-error;

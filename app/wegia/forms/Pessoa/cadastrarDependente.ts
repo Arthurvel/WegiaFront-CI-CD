@@ -150,15 +150,20 @@ export const cadastrarDependenteParentesco = [
         titulo: '',
         itens: [
             {
-                nome: 'id_parentesco',
+                nome: 'parentesco',
                 label: "Parentesco",
                 type: 'select',
-                storeOpcoes: {
-                    store: useDependenteStore,
-                    action: 'fetchTiposDependentes',
-                    stateProp: 'getTipoDependentesParaSelect',
-                    abrirModal: 'setModalTipoDependente'
-                },
+                opcoes: [
+                    { value: "Companheiro(a)", texto: "Companheiro(a)" },
+                    { value: "Cônjuge", texto: "Cônjuge" },
+                    { value: "Enteado(a)", texto: "Enteado(a)" },
+                    { value: "Ex-cônjuge", texto: "Ex-cônjuge" },
+                    { value: "Filho(a)", texto: "Filho(a)" },
+                    { value: "Irmão(ã)", texto: "Irmão(ã)" },
+                    { value: "Neto(a)", texto: "Neto(a)" },
+                    { value: "Pais", texto: "Pais" },
+                    { value: "Outra relação de dependência", texto: "Outra relação de dependência" }
+                ],
                 value: '',
                 erro: '',
                 validacao: ValidateForm.obrigatorio,
@@ -211,7 +216,7 @@ export const enviarDependenteDocumento = async (formulario: { titulo: string; it
     const json = formDataParaJson(formData);
     
     return await pessoaStore.fetchPessoa(json).then((response) => {
-        const pessoa = pessoaStore.getPessoa
+        const pessoa = pessoaStore.getPessoaCadastrada
         pessoaStore.setPessoaPorCpf(pessoa)
         alertStore.mostrarAlerta('success', 'Pessoa cadastrada continue com o cadastro do parentesco!')
         return {json: {}, enviado: true}
@@ -221,8 +226,8 @@ export const enviarDependenteDocumento = async (formulario: { titulo: string; it
     })
 }
 
-export const enviarDependente = async (formulario: { titulo: string; itens: FormularioInterface[] }[], id_pessoa: number, id_funcionario: number) => {
-    const dependenteStore = useDependenteStore()
+export const enviarDependente = async (formulario: { titulo: string; itens: FormularioInterface[] }[], id_pessoa_dependente: number, id_pessoa_titular: number) => {
+    const dependenteStore = usePessoaDependenteStore()
     const alertStore = useAlertStore()
 
     const validacao = await ValidateForm.validate(formulario)
@@ -232,10 +237,8 @@ export const enviarDependente = async (formulario: { titulo: string; itens: Form
     const formData = criarFormData(formulario)
 
     const json = formDataParaJson(formData);
-    json.id_pessoa = id_pessoa
-    json.id_funcionario = id_funcionario    
 
-    return await dependenteStore.fetchCadastrarDependentes(json).then((response) => {
+    return await dependenteStore.fetchCadastrarDependentes(id_pessoa_titular, id_pessoa_dependente, json).then((response) => {
         alertStore.mostrarAlerta('success', 'Dependente cadastrado com sucesso')
         return {json: {}, enviado: true}
     }).catch(e => {

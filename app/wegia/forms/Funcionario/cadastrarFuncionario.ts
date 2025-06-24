@@ -251,7 +251,7 @@ export const enviarCadastroFuncionarioCPF = async (formulario: { titulo: string;
 
 export const enviarCadastroFuncionario = async (
     formulario: { titulo: string; itens: FormularioInterface[] }[], 
-    imagem: {value: File | null, erro: string, mimeType: string}
+    imagem: {value: File | null, erro: string, mimeType: string} = {value: null, erro: '', mimeType: ''}
 ) => {
     const funcionarioStore = useFuncionarioStore()
     const alertStore = useAlertStore()
