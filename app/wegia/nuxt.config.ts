@@ -20,6 +20,12 @@ export default defineNuxtConfig({
   },
 
   vite: {
+    server: {
+      watch: {
+        usePolling: true,
+        interval: 500,
+      },
+    },
     css: {
       preprocessorOptions: {
         scss: {

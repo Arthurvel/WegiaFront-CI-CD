@@ -27,4 +27,38 @@ export const menuConfigMixin = ref([
             }
         ],
     },
+    { 
+        nome: 'Pet', icone: 'fa-solid fa-paw', link: '', submenu: [
+            { nome: 'Cadastrar Pet', icone: 'fa-solid fa-paw', link: '/pet/cadastrar', submenu: [] },
+            { nome: 'Lista Pet', icone: 'fa-regular fa-file', link: '/pet/', submenu: [] },
+            { 
+                nome: 'Saúde Pets',
+                icone: 'fa-solid fa-truck-medical',
+                link: '',
+                submenu: [
+                    { nome: 'Cadastrar Ficha Médica', icone: '', link: '/pet/cadastrarFicha', submenu: [] },
+                    { nome: 'Informações Pet', icone: '', link: '/pet/listarFichaPet', submenu: [] }
+                ]
+            },
+            {
+                nome: 'Medicamentos Pets',
+                icone: 'fa-solid fa-pump-medical',
+                link: '',
+                submenu: [
+                    { nome: 'Cadastrar Medicamentos', icone: '', link: '/pet/cadastrarMedicamento', submenu: [] },
+                    { nome: 'Informações Medicamentos', icone: '', link: '/pet/listaMedicamento', submenu: [] }
+                ]
+            },
+            {
+                nome: 'Adotantes',
+                icone: 'fa-solid fa-person',
+                link: '',
+                submenu: [
+                    { nome: 'Cadastrar Adotantes', icone: '', link: '/pet/cadastrarAdotante'},
+                    { nome: 'Listar Adotantes', icone: '', link: '/pet/listarAdotantes'}
+                ]
+            }
+        ] 
+    }
+    
 ]);
