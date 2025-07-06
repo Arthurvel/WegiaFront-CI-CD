@@ -5,17 +5,15 @@
             titulo="Pets"
             class="lista-de-ficha-pet"
         >
-            <div class="filtros">
-                
-
-                <div class="filtro-busca">
-                    <InputText 
-                        v-model="buscar"
-                        placeholder="Search" 
-                    />
-                    <Butao texto="Filtrar" @click-botao="buscarFichaPets" />
-                </div>
-            </div>
+        <div class="filtros">
+          <div class="filtro-busca">
+            <InputText 
+              v-model="buscar"
+              placeholder="Search" 
+            />
+            <Butao texto="Filtrar" @click-botao="buscarFichaPets" />
+          </div>
+        </div>
 
             <Loading v-if="isLoading" />
 
@@ -191,10 +189,10 @@ const atualizarPaginaAtual = async (novaPagina: number) => {
   
 <style scoped lang="scss">
 
-.pet {
-    padding: 48px;
+.fichaPet {
+  padding: 48px;
 
-    .lista-de-pet {
+  .lista-de-ficha-pet {
 
         .filtros {
             display: flex;
