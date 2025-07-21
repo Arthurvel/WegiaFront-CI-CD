@@ -5,15 +5,6 @@ export const cadastrarMedicamentoPet = [
     titulo: '',
     itens: [
       {
-        nome: 'id_pet',
-        label: 'Pet Atendido',
-        type: 'select',
-        value: '',
-        erro: '',
-        validacao: ValidateForm.obrigatorio,
-        obrigatorio: true
-      },
-      {
         nome: 'nome',
         label: 'Nome do Medicamento',
         type: 'text',
