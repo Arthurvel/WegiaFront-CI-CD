@@ -94,3 +94,4 @@ export const useFichaMedicaStore = defineStore('fichaMedica', {
     }
   },
 });
+	
