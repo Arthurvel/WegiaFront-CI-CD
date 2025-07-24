@@ -21,6 +21,17 @@
           v-else
           :cabecalhos="[
             { nome: 'Nome', chave: 'nome' },
+            { nome: 'Sobrenome', chave: 'sobrenome'},
+            { nome: 'Telefone', chave: 'telefone'},
+            { nome: 'Nascimento', chave: 'nascimento'},
+            { nome: 'CPF', chave: 'cpf'},
+            { nome: 'CEP', chave: 'cep'},
+            { nome: 'UF', chave: 'uf'},
+            { nome: 'Cidade', chave: 'cidade'},
+            { nome: 'Bairro', chave: 'bairro'},
+            { nome: 'Logadouro', chave: 'logadouro'},
+            { nome: 'Número Residencial', chave: 'numeroResidencial'},
+            { nome: 'Complemento', chave: 'complemento'},
             { nome: 'Ação', chave: 'acao' }
           ]"
           :acao="['editar', 'deletar']"
