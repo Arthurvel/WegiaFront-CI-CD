@@ -5,7 +5,7 @@
       @update:modelValue="$emit('update:modelValue', $event)"
       @update:erro="$emit('update:erro', $event)"
     />
-  </template>
+</template>
 
 <script setup lang="ts">
 import InputCheckBox from './InputCheckBox.vue';
