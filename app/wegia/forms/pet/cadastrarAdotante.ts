@@ -1,4 +1,3 @@
-import { ValidateForm } from '~/service/validateForm'
 import type { FormularioInterface } from "~/interface/Formulario/FormularioInterface";
 
 export const cadastrarAdotante= [
@@ -15,7 +14,7 @@ export const cadastrarAdotante= [
                 regex: /\D/g,
                 mask: '###.###.###-##',
                 formatarParaEnviar: [/(^\d{3})\.(\d{3})\.(\d{3})\-(\d{2})$/, '$1$2$3$4'],
-                validacao: ValidateForm.cpf,
+                validacao: ValidateForm.cpfValidacao,
                 obrigatorio: true
             }
         ]

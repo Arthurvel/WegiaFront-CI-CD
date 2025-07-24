@@ -1,25 +1,25 @@
 export const menuConfigMixin = ref([
-    { 
-        nome: 'Inicio', icone: 'fas fa-home', link: '', submenu: [] 
+    {
+        nome: 'Inicio', icone: 'fas fa-home', link: '', submenu: []
     },
     {
         nome: 'Pessoas',
         icone: 'far fa-address-book',
         link: '',
         submenu: [
-            { nome: 'Funcionários', icone: 'fa fa-briefcase', link: '', submenu: 
+            { nome: 'Funcionários', icone: 'fa fa-briefcase', link: '', submenu:
                 [
                     { nome: 'Cadastrar Funcionário', icone: '', link: '/funcionario/cadastrar', submenu: [] },
                     { nome: 'Informações Funcionários', icone: '', link: '/funcionario', submenu: [] }
                 ]
             },
-            { nome: 'Atendidos', icone: 'fa fa-user', link: '', submenu: 
+            { nome: 'Atendidos', icone: 'fa fa-user', link: '', submenu:
                 [
                     { nome: 'Cadastrar Atendido', icone: 'fa fa-address-book', link: '/atendido/cadastrar', submenu: [] },
                     { nome: 'Informações Atendidos', icone: 'far fa-address-card', link: '/atendido', submenu: [] }
                 ]
             },
-            { nome: 'Ocorrências', icone: 'fa fa-address-book', link: '', submenu: 
+            { nome: 'Ocorrências', icone: 'fa fa-address-book', link: '', submenu:
                 [
                     { nome: 'Cadastrar Ocorrências', icone: '', link: '', submenu: [] },
                     { nome: 'Ocorrências Ativas', icone: '', link: '', submenu: [] }
@@ -27,11 +27,11 @@ export const menuConfigMixin = ref([
             }
         ],
     },
-    { 
+    {
         nome: 'Pet', icone: 'fa-solid fa-paw', link: '', submenu: [
-            { nome: 'Cadastrar Pet', icone: 'fa-solid fa-paw', link: '/pet/cadastrar/cadastrar', submenu: [] },
+            { nome: 'Cadastrar Pet', icone: 'fa-solid fa-paw', link: '/pet/cadastrar', submenu: [] },
             { nome: 'Informações Pet', icone: 'fa-regular fa-file', link: '/pet/', submenu: [] },
-            { 
+            {
                 nome: 'Saúde Pets',
                 icone: 'fa-solid fa-truck-medical',
                 link: '',
@@ -58,7 +58,7 @@ export const menuConfigMixin = ref([
                     { nome: 'Listar Adotantes', icone: '', link: '/pet/lista/adotantes'}
                 ]
             }
-        ] 
+        ]
     }
-    
+
 ]);
