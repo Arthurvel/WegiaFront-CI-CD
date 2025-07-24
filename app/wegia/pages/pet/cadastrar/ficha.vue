@@ -2,7 +2,7 @@
   <div class="cadastrar-ficha-medica">
     <div class="form-container">
       <div class="formularios">
-        <FormsVariasSessoes 
+        <FormsVariasSessoes
           :titulo="titulo"
           :formulario="formulario"
           @enviarFormulario="enviarFormulario"
