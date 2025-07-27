@@ -59,6 +59,14 @@ export const menuConfigMixin = ref([
                 ]
             }
         ]
+    },
+    {
+        nome: 'Configuração',
+        icone: 'fa-solid fa-gear',
+        link: '',
+        submenu: [
+            {  nome: 'Permissoes', icone: 'fa-solid fa-user-shield', link: '/configuracao/permissao' }
+        ]
     }
 
 ]);

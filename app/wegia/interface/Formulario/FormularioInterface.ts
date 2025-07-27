@@ -7,10 +7,10 @@ export interface FormularioInterface {
     opcoes?: Opcoes[]
     storeOpcoes?: StoreOpcoes
     type?: string
-    mask?: string 
-    regex?: RegExp 
+    mask?: string
+    regex?: RegExp
     value: string
-    erro: string 
+    erro: string
     blur?: Function
     validacao?: Function
     formatarParaAdicionarNoForm?: Function
