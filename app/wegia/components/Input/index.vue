@@ -15,6 +15,8 @@ import InputSelect from './InputSelect.vue';
 import InputText from './InputText.vue';
 import InputTextArea from './InputTextArea.vue';
 import InputTime from './InputTime.vue';
+import InputAutoComplete from './InputAutoComplete.vue'
+import InputMultipleFile from './InputMultipleFile.vue'
 
 const props = defineProps({
     modelValue: [String, Boolean, Number],
@@ -60,6 +62,10 @@ const inputComponent = computed(() => {
         return InputFile
       case 'textarea':
         return InputTextArea
+      case 'autoComplete':
+        return InputAutoComplete
+      case 'multipleFile':
+        return InputMultipleFile
       default:
         return InputText;
     }

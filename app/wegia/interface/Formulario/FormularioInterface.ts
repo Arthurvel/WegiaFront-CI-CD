@@ -9,7 +9,7 @@ export interface FormularioInterface {
     type?: string
     mask?: string
     regex?: RegExp
-    value: string
+    value: string | Array<any>
     erro: string
     blur?: Function
     validacao?: Function
@@ -28,7 +28,7 @@ interface Opcoes {
 
 export interface StoreOpcoes {
     store: Store<any, any, any, any>,
-    action: string
-    stateProp: string
+    action?: string
+    stateProp?: string
     abrirModal?: string
 }

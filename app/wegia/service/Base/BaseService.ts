@@ -6,10 +6,12 @@ export default class BaseService<TCriar, TAtualizar, TParams> {
   }
 
   async criar(body: TCriar) {
-      return await useHttp(`${this.baseRoute}`, {
-          method: 'POST',
-          body: JSON.stringify(body)
-      });
+        const ehFormData = body instanceof FormData
+
+        return await useHttp(`${this.baseRoute}`, {
+            method: 'POST',
+            body: ehFormData ? body : JSON.stringify(body)
+        });
   }
 
   async listar(params?: TParams) {

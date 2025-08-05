@@ -1,20 +1,20 @@
 <template>
   <div class="tabela">
     <div class="table-cabecalho">
-      <div 
-        v-for="cabecalho in cabecalhos" 
-        :key="cabecalho.chave" 
+      <div
+        v-for="cabecalho in cabecalhos"
+        :key="cabecalho.chave"
         class="tabela-corpo-linha-coluna cabecalho"
         @click="ordernar(cabecalho.chave)"
       >
         {{ cabecalho.nome }}
         <span class="ordenador-icones" v-if="cabecalho.chave !== 'acao'">
-          <span 
-            class="seta up" 
+          <span
+            class="seta up"
             :class="{ active: orderBy === cabecalho.chave && tipoOrderBy === 'ASC', hidden: orderBy === cabecalho.chave && tipoOrderBy !== 'ASC' }"
           >▲</span>
-          <span 
-            class="seta down" 
+          <span
+            class="seta down"
             :class="{ active: orderBy === cabecalho.chave && tipoOrderBy === 'DESC', hidden: orderBy === cabecalho.chave && tipoOrderBy !== 'DESC' }"
           >▼</span>
         </span>
@@ -23,20 +23,23 @@
 
     <div class="tabela-corpo" v-if="linhas.length">
       <div v-for="(linha, index) in linhas" :key="index" @click="clickLinha(linha)" class="tabela-corpo-linha">
-        <div 
-          v-for="cabecalho in cabecalhos" 
-          :key="cabecalho.chave" 
+        <div
+          v-for="cabecalho in cabecalhos"
+          :key="cabecalho.chave"
           class="tabela-corpo-linha-coluna"
           :data-label="cabecalho.nome"
         >
           <div v-if="cabecalho.chave === 'acao'" class="icones">
+            <slot name="acao" :linha="linha" />
             <i v-if="acao?.includes('editar')" class="fas fa-edit" @click.stop="editar(linha)"></i>
             <i v-if="acao?.includes('baixar')" class="fas fa-download" @click.stop="baixar(linha)"></i>
             <i v-if="acao?.includes('deletar')" class="fas fa-trash" @click.stop="toggleModalExcluir(linha)"></i>
           </div>
-          <span v-else>
-            {{ linha[cabecalho.chave] }}
-          </span>
+          <template v-else>
+            <slot :name="cabecalho.chave" :linha="linha">
+              <span :class="cabecalho.chave">{{ linha[cabecalho.chave] }}</span>
+            </slot>
+          </template>
         </div>
       </div>
     </div>
@@ -45,7 +48,7 @@
         <p>Ainda não possui registros cadastrados.</p>
     </div>
 
-    <ModalConfirmarExclusao 
+    <ModalConfirmarExclusao
       v-if="modalExcluirAberto"
       @fechar-modal="toggleModalExcluir(null)"
       @confirmar="excluir"
@@ -96,7 +99,7 @@ const ordernar = (chave: string) => {
     const tipo = props.tipoOrderBy === 'ASC' ? 'DESC' : 'ASC'
     emit('atualizar-orderBy', { orderBy: chave, tipoOrderBy: tipo })
     return
-  } 
+  }
 
   emit('atualizar-orderBy', { orderBy: chave, tipoOrderBy: 'ASC' })
 }
