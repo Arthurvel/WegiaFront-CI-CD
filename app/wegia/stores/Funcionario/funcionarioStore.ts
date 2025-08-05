@@ -1,16 +1,24 @@
 import type { FuncionarioInterface } from "~/interface/Funcionario/FuncionarioInterface";
 import type { FuncionarioPaginacaoInterface } from "~/interface/Funcionario/FuncionarioPaginacaoInterface";
+import type { FuncionarioBuscarTodosParamsInterface } from "~/interface/Funcionario/FuncionarioBuscarTodosParamsInterface";
 import FuncionarioService from "~/service/FuncionarioService";
 
 export const useFuncionarioStore = defineStore('funcionario', {
     state: () => {
         return {
+            funcionarios: [] as FuncionarioInterface[],
             funcionariosPaginacao: {} as FuncionarioPaginacaoInterface,
             funcionario: {} as FuncionarioInterface,
             modalAberto: false,
         }
     },
     getters: {
+        getFuncionariosAutoComplete: (state) => {
+          return state.funcionarios.map(f => ({
+            texto: f.pessoa.nome,
+            value: f.pessoa.id_pessoa
+          }))
+        },
         getFuncionarioPaginacao: (state) => state.funcionariosPaginacao,
         getFuncionario: (state) => state.funcionario,
         getModalAberto: (state) => state.modalAberto,
@@ -21,6 +29,16 @@ export const useFuncionarioStore = defineStore('funcionario', {
           const {data, status} = await FuncionarioService.cadastrarFuncionario(body) as { data: {}, status: string };
         } catch (e) {
           console.log("error => ", e)
+          throw e;
+        }
+      },
+      async fetchTodosFuncionarios(params: FuncionarioBuscarTodosParamsInterface = {}) {
+        try {
+          const queryString = new URLSearchParams(params).toString();
+
+          const {data} = await FuncionarioService.buscarTodosFuncionarios(queryString) as {data: FuncionarioInterface[] };
+          this.funcionarios = data
+        } catch (e) {
           throw e;
         }
       },

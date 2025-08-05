@@ -1,5 +1,9 @@
 <template>
-    <li class="item" :class="{'sub-item': ehSubMenu, 'sub-item-azul': subMenu?.length && ehSubMenu }" @click="mudarSubmenu">
+    <li
+        class="item"
+        :class="{'sub-item': ehSubMenu, 'sub-item-azul': subMenu?.length && ehSubMenu }"
+        @click="mudarSubmenuOuNavegar"
+    >
         <div class="item-container">
             <i :class="icone"></i>
             <span>{{ texto }}</span>
@@ -8,43 +12,53 @@
         <div class="seta" v-if="subMenu?.length">
             <i class="fas fa-chevron-down" :class="{ aberto: abrirOpcoes }"></i>
         </div>
-
     </li>
+
     <transition name="slide-fade">
         <ul v-if="abrirOpcoes && subMenu?.length" class="submenu">
-            <MenuItens 
+            <MenuItens
                 v-for="(item, index) in subMenu"
                 :key="index"
                 :texto="item?.nome"
                 :icone="item?.icone"
                 :link="item?.link"
-                :subMenu="item?.submenu",
-                :ehSubMenu=true
+                :subMenu="item?.submenu"
+                :ehSubMenu="true"
             />
         </ul>
     </transition>
 </template>
 
 <script setup lang="ts">
+import { useRouter } from 'vue-router';
+
 const props = defineProps({
    icone: String,
    texto: String,
    subMenu: Array,
+   link: String,
    ehSubMenu: {
         type: Boolean,
         default: false
    }
 });
 
+const router = useRouter();
 const abrirOpcoes = ref(false);
-const mudarSubmenu = () => {
-    abrirOpcoes.value = !abrirOpcoes.value;
+
+const mudarSubmenuOuNavegar = () => {
+    if (props.subMenu?.length) {
+        abrirOpcoes.value = !abrirOpcoes.value;
+    } else if (props.link) {
+        router.push(props.link);
+    }
 };
 </script>
 
+
 <style scoped lang="scss">
 
-.slide-fade-enter-active, 
+.slide-fade-enter-active,
 .slide-fade-leave-active {
     transition: all 0.3s ease-in-out;
     overflow: hidden;
@@ -52,11 +66,11 @@ const mudarSubmenu = () => {
     opacity: 1;
 }
 
-.slide-fade-enter-from, 
+.slide-fade-enter-from,
 .slide-fade-leave-to {
     max-height: 0;
     opacity: 0;
-} 
+}
 
 .item.sub-item.sub-item-azul {
     color: $color-primary;
@@ -72,7 +86,7 @@ const mudarSubmenu = () => {
     .item-container {
         padding-left: 16px;
     }
-    
+
 }
 
 .item {

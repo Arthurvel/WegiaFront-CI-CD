@@ -9,7 +9,7 @@
         @atualizar-filtros="atualizarFiltros"
     >
         <template #ordenacao>
-            <InputSelect 
+            <InputSelect
                 v-model="situacaoLocal"
                 :opcoes="situacaoArray"
             />
@@ -27,7 +27,7 @@ const props = defineProps({
     orderByArray: Array<{ nome: string, chave: string }>,
     orderBy: String,
     tipoOrderBy: String,
-    situacaoArray: Array<{ texto: string, value: number }>,
+    situacaoArray: Array<{ texto: string, value: number | string }>,
     situacao: Number
 })
 

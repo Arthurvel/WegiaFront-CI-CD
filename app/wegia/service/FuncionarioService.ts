@@ -9,6 +9,10 @@ class FuncionarioService {
         });
     }
 
+    async buscarTodosFuncionarios(queryString = {}) {
+        return await useHttp(`${this.baseRoute}/todos?${queryString}`);
+    }
+
     async buscarFuncionarios(queryString = {}) {
         return await useHttp(`${this.baseRoute}?${queryString}`);
     }
@@ -18,7 +22,7 @@ class FuncionarioService {
     }
 
     async atualizarFuncionario(body: JSON, id_funcionario:number) {
-        return await useHttp(`${this.baseRoute}/${id_funcionario}`, { 
+        return await useHttp(`${this.baseRoute}/${id_funcionario}`, {
             method: 'Put',
             body: body
         });

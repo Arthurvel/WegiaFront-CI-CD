@@ -61,6 +61,16 @@ export const menuConfigMixin = ref([
         ]
     },
     {
+        nome: 'Memorando',
+        icone: 'fa-solid fa-file-lines',
+        link: '',
+        submenu: [
+            { nome: 'Cadastrar Memorando', icone: '', link: '/memorando/cadastrar', submenu: [] },
+            { nome: 'Entrada de Memorando', icone: '', link: '/memorando', submenu: [] },
+            { nome: 'Despacho de Memorando', icone: '', link: '/memorando/despacho', submenu: [] }
+        ]
+    },
+    {
         nome: 'Configuração',
         icone: 'fa-solid fa-gear',
         link: '',
@@ -68,5 +78,4 @@ export const menuConfigMixin = ref([
             {  nome: 'Permissoes', icone: 'fa-solid fa-user-shield', link: '/configuracao/permissao' }
         ]
     }
-
 ]);
