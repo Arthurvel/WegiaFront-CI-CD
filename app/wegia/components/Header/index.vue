@@ -3,11 +3,45 @@
         <img src="@/assets/img/logo_wegia.png" alt="Logo do wegia" class="logo">
 
         <div class="dados">
-            <div class="notificacoes">
-                <span class="intercorrencias">
-                    Intercorrências
-                </span>
-                <i class="fa fa-bell"></i>
+            <div class="notificacoes" >
+                <div class="notificacoes-botao" @click="toggleDropdown">
+                    <span class="intercorrencias" >
+                        Intercorrências
+                    </span>
+                    <i class="fa fa-bell"></i>
+
+                    <span v-if="pessoa.avisos && pessoa?.avisos?.length > 0" class="quantiade" >{{ pessoa?.avisos?.length <= 9 ? pessoa?.avisos?.length : '+9' }}</span>
+                </div>
+
+                <div class="dropdown" v-if="mostrarDropdown">
+
+                    <transition-group name="fade-slide" tag="div" class="avisos-lista" v-if="pessoa?.avisos && pessoa?.avisos.length > 0">
+                        <NuxtLink
+                            v-for="(aviso, index) in pessoa.avisos"
+                            @click="toggleDropdown"
+                            :key="aviso.id_aviso"
+                            :class="aviso.nivel"
+                            :to="`/aviso/${aviso.id_aviso}`"
+                            class="aviso"
+                        >
+                            <button class="fechar-aviso" @click.stop="removerAviso(aviso)">×</button>
+                            <span class="titulo">
+                                {{ aviso.titulo.length > 20 ? aviso.titulo.slice(0, 20) + '...' : aviso.titulo }}
+                            </span>
+                            <span class="descricao">
+                                {{ aviso.descricao.length > 35 ? aviso.descricao.slice(0, 35) + '...' : aviso.descricao }}
+                            </span>
+                        </NuxtLink>
+                    </transition-group>
+
+                    <span class="sem-notificacao" v-else>Você não possui notificação</span>
+
+                    <div class="mostrar-todos">
+                        <NuxtLink @click="toggleDropdown"  to="/aviso">Mostrar todos</NuxtLink>
+                    </div>
+                </div>
+
+
             </div>
 
             <div class="perfil">
@@ -19,19 +53,49 @@
                 <i class="fas fa-chevron-down"></i>
             </div>
         </div>
-        
+
     </header>
 </template>
 
 <script setup lang="ts">
 
+import type { AvisoInterface } from '@/interface/Pessoa/Aviso/AvisoInterface'
+
 const pessoaStore = usePessoaStore()
+const avisoStore = useAvisoStore()
+const alertStore = useAlertStore()
 
 const pessoa = computed(() => pessoaStore.getPessoa)
+
+const mostrarDropdown = ref(false)
+
+const toggleDropdown = () => {
+  mostrarDropdown.value = !mostrarDropdown.value
+}
+
+const removerAviso = async (aviso: AvisoInterface) => {
+    try {
+        await avisoStore.fetchAtualizar(aviso.id_aviso)
+        pessoaStore.removerAviso(aviso.id_aviso)
+        alertStore.mostrarAlerta('info', "Aviso Ocultado!")
+    } catch (e) {
+        console.log(e)
+    }
+}
 
 </script>
 
 <style scoped lang="scss">
+
+.fade-slide-enter-active,
+.fade-slide-leave-active {
+  transition: all 0.3s ease;
+}
+
+.fade-slide-leave-to {
+  opacity: 0;
+  transform: translateX(100px);
+}
 
 header {
     align-items: center;
@@ -59,34 +123,58 @@ header {
         .notificacoes {
             align-items: center;
             color: $color-primary;
+            cursor: pointer;
             display: flex;
             gap: 8px;
+            position: relative;
+
+            .notificacoes-botao {
+                align-items: center;
+                display: flex;
+                gap: 8px;
+
+                .quantiade {
+                    align-items: center;
+                    background: rgba($color-warning, 0.8);
+                    border-radius: 50%;
+                    color: $color-white;
+                    display: flex;
+                    font-size: 0.75rem;
+                    height: 16px;
+                    justify-content: center;
+                    position: absolute;
+                    right: -10px;
+                    top: 12px;
+                    width: 16px;
+                }
+            }
 
             .intercorrencias {
                 display: none;
-                
+
                 @include md {
                     display: block;
                 }
             }
-            
+
         }
+
         .perfil {
             align-items: center;
             display: flex;
-    
+
             img {
                 height: 46px;
                 width: 46px;
                 margin-right: 8px;
             }
-            
+
             &>div {
 
                 @include sm {
                     margin-right: 42px;
                 }
-                
+
 
                 .nome {
                     font-size: 13px;
@@ -116,6 +204,102 @@ header {
         }
     }
 
+    .dropdown {
+        background: $color-white;
+        border: 1px solid $color-secondary;
+        border-radius: 6px;
+        display: flex;
+        flex-direction: column;
+        max-height: 400px;
+        overflow: hidden;
+        position: absolute;
+        top: 60px;
+        right: -140px;
+        width: 300px;
+        z-index: 999;
+
+        @include sm {
+            right: 0;
+        }
+
+        .avisos-lista {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+
+
+            .aviso {
+                border-bottom: 1px solid $color-secondary;
+                cursor: pointer;
+                display: block;
+                padding: 12px;
+                position: relative;
+                text-decoration: none;
+                width: 100%;
+
+                &:hover {
+                    background: $color-tertiary;
+                }
+
+                .fechar-aviso {
+                    background: transparent;
+                    border: none;
+                    color: $color-senary;
+                    cursor: pointer;
+                    font-size: 14px;
+                    position: absolute;
+                    right: 10px;
+                    top: 8px;
+
+                    &:hover {
+                        color: $color-black;
+                    }
+                }
+
+                .titulo {
+                    display: block;
+                    font-weight: bold;
+                    margin-bottom: 4px;
+                }
+
+                .descricao {
+                    color: $color-octonary;
+                    font-size: 12px;
+                }
+            }
+
+            .info {
+                border-left: 5px solid $color-intercurrences;
+            }
+
+            .erro {
+                border-left: 5px solid $color-error;
+            }
+
+            .alerta {
+                border-left: 5px solid $color-warning;
+            }
+        }
+
+        .mostrar-todos {
+            background-color: $color-tenth;
+            border-top: 1px solid $color-secondary;
+            flex-shrink: 0;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .mostrar-todos a {
+            color: $color-primary;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .sem-notificacao {
+            text-align: center;
+            padding: 4px 0px;
+        }
+    }
 }
 
 </style>
