@@ -5,10 +5,10 @@
         v-for="cabecalho in cabecalhos"
         :key="cabecalho.chave"
         class="tabela-corpo-linha-coluna cabecalho"
-        @click="ordernar(cabecalho.chave)"
+        @click="(cabecalho.ordenavel ?? true) && cabecalho.chave !== 'acao' && ordernar(cabecalho.chave)"
       >
         {{ cabecalho.nome }}
-        <span class="ordenador-icones" v-if="cabecalho.chave !== 'acao'">
+        <span class="ordenador-icones" v-if="(cabecalho.ordenavel ?? true) && cabecalho.chave !== 'acao'">
           <span
             class="seta up"
             :class="{ active: orderBy === cabecalho.chave && tipoOrderBy === 'ASC', hidden: orderBy === cabecalho.chave && tipoOrderBy !== 'ASC' }"
@@ -58,7 +58,7 @@
 
 <script setup lang="ts">
 const props = defineProps({
-  cabecalhos: Array as PropType<{ nome: string, chave: string }[]>,
+  cabecalhos: Array as PropType<{ nome: string, chave: string, ordenavel: boolean }[]>,
   linhas: Array,
   orderBy: String,
   tipoOrderBy: String,

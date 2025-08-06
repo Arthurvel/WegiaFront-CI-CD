@@ -43,7 +43,7 @@ export const usePessoaStore = defineStore('pessoa', {
       },
       async fetchAtualizarPessoa(body, id_pessoa: number) {
         try {
-          const { data } = await PessoaService.putPessoa(body, id_pessoa) as { data: PessoaInterface }; 
+          const { data } = await PessoaService.putPessoa(body, id_pessoa) as { data: PessoaInterface };
         } catch (e) {
           console.log(e)
           throw e;
@@ -51,12 +51,18 @@ export const usePessoaStore = defineStore('pessoa', {
       },
       async fetchAtualizarImagemPessoa(body, id_pessoa: number) {
         try {
-          const { data } = await PessoaService.atualizarImagemPessoa(body, id_pessoa) as { data: PessoaInterface }; 
+          const { data } = await PessoaService.atualizarImagemPessoa(body, id_pessoa) as { data: PessoaInterface };
         } catch (e) {
           console.log(e)
           throw e;
         }
-      }, 
+      },
+      removerAviso(id_aviso: number) {
+        if(this.pessoa.avisos) {
+          this.pessoa.avisos = this.pessoa.avisos.filter(aviso => aviso.id_aviso !== id_aviso);
+        }
+
+      },
       setPessoa(pessoa: PessoaInterface) {
         this.pessoa = pessoa
       },

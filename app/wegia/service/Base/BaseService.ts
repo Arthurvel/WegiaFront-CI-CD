@@ -14,7 +14,7 @@ export default class BaseService<TCriar, TAtualizar, TParams> {
         });
   }
 
-  async listar(params?: TParams) {
+  async listar(params?: Partial<TParams>) {
       const query = params ? `?${new URLSearchParams(params).toString()}` : '';
       return await useHttp(`${this.baseRoute}${query}`);
   }
