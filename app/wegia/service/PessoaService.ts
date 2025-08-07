@@ -1,3 +1,5 @@
+import type { PessoaAtualizarSenhaInterface } from "~/interface/Pessoa/PessoaAtualizarSenhaInterface"
+
 class PessoaService {
 
     protected baseRoute = '/pessoa'
@@ -27,6 +29,13 @@ class PessoaService {
     async atualizarImagemPessoa(body, id: number) {
         return await useHttp(`${this.baseRoute}/${id}/imagem`, {
             method: 'Post',
+            body: body
+        });
+    }
+
+    async atualizarPropriaSenha(body: PessoaAtualizarSenhaInterface) {
+        return await useHttp(`${this.baseRoute}/senha`, {
+            method: 'Put',
             body: body
         });
     }
