@@ -34,6 +34,26 @@ export const useAuthStore = defineStore('auth', {
             throw error;
         }
 
+      },
+      async fetchSair() {
+        const alertStore = useAlertStore()
+
+        try {
+          await AuthService.logout()
+
+          const pessoaStore = usePessoaStore()
+          const router = useRouter();
+
+          removerTokenCookie()
+
+          pessoaStore.setPessoa(null)
+
+          router.push('/login')
+          alertStore.mostrarAlerta('success', 'Usuário Deslogado!')
+      } catch (error) {
+          alertStore.mostrarAlerta('error', 'Usuário ou senha inválidos!')
+          throw error;
+      }
       }
     },
   })

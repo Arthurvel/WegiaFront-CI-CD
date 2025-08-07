@@ -1,10 +1,11 @@
 import type { PessoaInterface } from "~/interface/Pessoa/PessoaInterface"
+import type { PessoaAtualizarSenhaInterface } from "~/interface/Pessoa/PessoaAtualizarSenhaInterface"
 import PessoaService from "~/service/PessoaService"
 
 export const usePessoaStore = defineStore('pessoa', {
     state: () => {
         return {
-            pessoa: {} as PessoaInterface,
+            pessoa: {} as PessoaInterface | null,
             pessoaPorCpf: {} as PessoaInterface,
             pessoaCadastrada: {} as PessoaInterface
         }
@@ -49,6 +50,13 @@ export const usePessoaStore = defineStore('pessoa', {
           throw e;
         }
       },
+      async fetchAtualizarPropriaSenha(body: PessoaAtualizarSenhaInterface) {
+        try {
+          await PessoaService.atualizarPropriaSenha(body);
+        } catch (e) {
+          throw e;
+        }
+      },
       async fetchAtualizarImagemPessoa(body, id_pessoa: number) {
         try {
           const { data } = await PessoaService.atualizarImagemPessoa(body, id_pessoa) as { data: PessoaInterface };
@@ -58,12 +66,12 @@ export const usePessoaStore = defineStore('pessoa', {
         }
       },
       removerAviso(id_aviso: number) {
-        if(this.pessoa.avisos) {
+        if(this.pessoa?.avisos) {
           this.pessoa.avisos = this.pessoa.avisos.filter(aviso => aviso.id_aviso !== id_aviso);
         }
 
       },
-      setPessoa(pessoa: PessoaInterface) {
+      setPessoa(pessoa: PessoaInterface | null) {
         this.pessoa = pessoa
       },
       setPessoaPorCpf(pessoa: PessoaInterface = {} as PessoaInterface) {

@@ -12,6 +12,12 @@ function salvarTokenCookie(data: AuthTokenInterface) {
     authCookie.value = JSON.stringify(data);
 }
 
+function removerTokenCookie() {
+  const authCookie = useCookie('auth')
+  authCookie.value = null
+}
+
+
 function buscarTokenCookie() : {value: AuthTokenInterface} | null {
     return useCookie('auth');
 }
@@ -19,11 +25,12 @@ function buscarTokenCookie() : {value: AuthTokenInterface} | null {
 function gerandoExpiraEmSegundos(expira_em: string) {
     const expiraEm = new Date(expira_em).getTime() / 1000;
     const agora = Math.floor(Date.now() / 1000);
-    
+
     return expiraEm - agora;
 }
 
 export {
   salvarTokenCookie,
-  buscarTokenCookie
+  buscarTokenCookie,
+  removerTokenCookie
 }
