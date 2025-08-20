@@ -7,10 +7,10 @@ export interface FormularioInterface {
     opcoes?: Opcoes[]
     storeOpcoes?: StoreOpcoes
     type?: string
-    mask?: string 
-    regex?: RegExp 
-    value: string
-    erro: string 
+    mask?: string
+    regex?: RegExp
+    value: string | Array<any>
+    erro: string
     blur?: Function
     validacao?: Function
     formatarParaAdicionarNoForm?: Function
@@ -28,7 +28,7 @@ interface Opcoes {
 
 export interface StoreOpcoes {
     store: Store<any, any, any, any>,
-    action: string
-    stateProp: string
+    action?: string
+    stateProp?: string
     abrirModal?: string
 }

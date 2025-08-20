@@ -1,19 +1,23 @@
 <template>
-    <component 
-      :is="inputComponent" 
-      v-bind="$props" 
+    <component
+      :is="inputComponent"
+      v-bind="$props"
       @update:modelValue="$emit('update:modelValue', $event)"
-      @update:erro="$emit('update:erro', $event)" 
+      @update:erro="$emit('update:erro', $event)"
     />
-  </template>
-  
+</template>
+
 <script setup lang="ts">
 import InputCheckBox from './InputCheckBox.vue';
+import InputFile from './InputFile.vue';
 import InputRadioButton from './InputRadioButton.vue';
 import InputSelect from './InputSelect.vue';
 import InputText from './InputText.vue';
+import InputTextArea from './InputTextArea.vue';
 import InputTime from './InputTime.vue';
-  
+import InputAutoComplete from './InputAutoComplete.vue'
+import InputMultipleFile from './InputMultipleFile.vue'
+
 const props = defineProps({
     modelValue: [String, Boolean, Number],
     type: {
@@ -42,8 +46,8 @@ const props = defineProps({
     mask: String,
     regex: RegExp,
     opcoes: Array as () => { value: string, texto?: string, icon?: string }[]
-});    
-  
+});
+
 const inputComponent = computed(() => {
     switch (props.type) {
       case 'radio':
@@ -54,9 +58,16 @@ const inputComponent = computed(() => {
         return InputTime
       case 'checkbox':
         return InputCheckBox
+      case 'file':
+        return InputFile
+      case 'textarea':
+        return InputTextArea
+      case 'autoComplete':
+        return InputAutoComplete
+      case 'multipleFile':
+        return InputMultipleFile
       default:
         return InputText;
     }
 });
 </script>
-  

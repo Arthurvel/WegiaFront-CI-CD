@@ -18,9 +18,9 @@
                     </option>
                 </select>
                 <i class="fas fa-chevron-down dropdown-icon"></i>
+                <i v-if="storeOpcoes?.abrirModal && storeOpcoes?.abrirModal?.length" class="fas fa-plus add-icon" @click="abrirModal"></i>
             </div>
     
-            <i v-if="storeOpcoes?.abrirModal && storeOpcoes?.abrirModal?.length" class="fas fa-plus add-icon" @click="abrirModal"></i>
         </div>
         <p v-if="erro" class="erro">{{ erro }}</p>
     </div>
@@ -90,15 +90,24 @@ const abrirModal = () => {
     margin-bottom: 16px;
 
     .input-container {
-        align-items: center;
+        align-items: flex-start;
         display: flex;
-        gap: 24px;
+        flex-direction: column;
+        
+        @include md {
+            align-items: center;
+            flex-direction: row;
+            gap: 24px;
+        }
 
         .input-select-label {
             color: $color-octonary;
             display: block;
             margin-bottom: 8px;
-            width: 136px;
+            
+            @include md {
+              width: 136px;
+            }
 
             span {
                 color: $color-error;
@@ -141,7 +150,7 @@ const abrirModal = () => {
                 color: $color-octonary;
                 pointer-events: none;
                 position: absolute;
-                right: 16px;
+                right: 32px;
                 transition: transform 0.2s;
             }
         }
@@ -150,6 +159,7 @@ const abrirModal = () => {
             color: $color-primary;
             cursor: pointer;
             font-size: 16px;
+            padding-left: 8px;
             transition: color 0.2s, transform 0.2s;
 
             &:hover {

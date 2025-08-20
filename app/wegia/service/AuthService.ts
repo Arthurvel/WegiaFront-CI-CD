@@ -11,6 +11,12 @@ class AuthService {
         });
     }
 
+    async logout() {
+        return await useHttp(`${this.baseRoute}/logout`, {
+            method: 'POST'
+        });
+    }
+
 }
 
 export default new AuthService()

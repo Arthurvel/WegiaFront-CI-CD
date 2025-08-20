@@ -2,16 +2,29 @@
 
     <div class="tabela-filtro-paginacao">
         <slot name="tabela-cima"/>
-        <div class="filtros">
-                
+        <div class="topo-tabela">
             <Butao :texto="textoBotao" class="botao-adicionar" @click-botao="clickBotao" />
 
-            <div class="filtro-busca">
-                <InputText 
-                    v-model="buscarLocal"
-                    placeholder="Search" 
-                />
-                <Butao texto="Filtrar" @click-botao="cliqueBuscar" />
+            <Filtro 
+                class="filtro-mobile" 
+                :itensPorPaginaArray="opcoes"
+                :itensPorPagina="itensPorPaginaLocal"
+                :busca="buscarLocal"
+                :orderByArray="cabecalhos"
+                :orderBy="orderBy.orderBy"
+                :tipoOrderBy="orderBy.tipoOrderBy"
+                @atualizar-filtros="atualizarFiltros"
+            />
+
+            <div class="filtros">
+    
+                <div class="filtro-busca">
+                    <InputText 
+                        v-model="buscarLocal"
+                        placeholder="Search" 
+                    />
+                    <Butao texto="Filtrar" @click-botao="cliqueBuscar" />
+                </div>
             </div>
         </div>
 
@@ -108,7 +121,8 @@ const itensPorPaginaLocal = ref(props.itensPorPagina);
 const emit = defineEmits([
     'click-botao', 'excluir', 'click-linha',
     'baixar', 'editar', 'update:pagina-atual', 
-    'update:buscar', 'update:order-by', 'update:itens-por-pagina'
+    'update:buscar', 'update:order-by', 'update:itens-por-pagina',
+    'atualizar-todos-filtros'
 ])
 
 const paginacaoTexto = computed(() => {
@@ -158,6 +172,10 @@ const atualizarPaginaAtual = (value: number) => {
     emit('update:pagina-atual', value)
 }
 
+const atualizarFiltros = (filtros: any) => {
+    emit('atualizar-todos-filtros', filtros)
+}
+
 </script>
 
 <style scoped lang="scss">
@@ -165,53 +183,88 @@ const atualizarPaginaAtual = (value: number) => {
 .tabela-filtro-paginacao {
     padding: 24px;
 
-    .filtros {
+    .topo-tabela {
         display: flex;
         justify-content: space-between;
         margin-bottom: 8px;
 
         .botao-adicionar {
             height: auto;
-            width: 250px;
+            min-height: 48px;
+            min-width: 60px;
+            padding: 0 24px;
+            width: auto;
         }
 
-        .filtro-busca {
-            justify-content: flex-end;
-            align-items: center;
-            display: flex;
-            gap: 8px;
-            width: 100%;
-
-            button {
-                width: 90px;
-                height: 48px;
+        .filtro-mobile {
+            
+            @include md {
+                display: none;
             }
         }
 
-        .input {
-            margin-bottom: 0px;
-        }
+        .filtros {
+            display: none;
+            
+            @include md {
+                display: flex;
+            }
+    
+            .filtro-busca {
+                justify-content: flex-end;
+                align-items: center;
+                display: flex;
+                gap: 8px;
+                width: 100%;
+    
+                button {
+                    width: 90px;
+                    height: 48px;
+                }
+            }
+    
+            .input {
+                margin-bottom: 0px;
+            }
+    
+            .input-select {
+                margin-bottom: 0px;
+            }
+    
+            input {
+                width: 25%;
+            }
+        }  
+    }
 
-        .input-select {
-            margin-bottom: 0px;
-        }
-
-        input {
-            width: 25%;
-        }
-    }  
 
     .paginacao {
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
         margin-top: 24px;
+
+        @include md {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+
+        p {
+            display: none;
+
+            @include md {
+                display: block;
+            }
+        }
 
         .paginador {
             margin: 0 auto;
         }
 
         .select-itens {
-            justify-self: end;
+            display: none;
+
+            @include md {
+                display: block;
+                justify-self: end;
+            }
         }
     }
 }

@@ -61,14 +61,15 @@ const handleClick = () => {
         padding: 24px;
 
         .botoes {
+            align-items: center;
             display: flex;
             flex-direction: row;
             gap: 8px;
             justify-content: flex-end;
+            margin-top: 24px;
 
-            .botao {
+            button {
                 align-self: flex-end;
-                margin-top: 24px;
                 font-weight: 700;
                 height: 40px;
                 text-transform: capitalize;

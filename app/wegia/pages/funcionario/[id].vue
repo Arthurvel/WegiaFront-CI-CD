@@ -33,7 +33,7 @@
                         <TabelaFuncionarioOutrosDocumentos :id_funcionario="id_funcionario" />
                     </div>
                 </template>
-                <template #5>
+                <!-- <template #5>
                     <div class="remuneracao">
                         <h2>Remuneração</h2>
 
@@ -41,12 +41,12 @@
                         
                         <TabelaFuncionarioRemuneracao :id_funcionario="id_funcionario" />
                     </div>
-                </template>
-                <template #6>
+                </template> -->
+                <template #5>
                     <FormsFuncionarioCargaHoraria :id_funcionario="id_funcionario" />
                 </template>
 
-                <template #7>
+                <template #6>
                     <TabelaFuncionarioDependente :id_funcionario="id_funcionario" />
                 </template>
             </Abas>
@@ -62,7 +62,7 @@ const funcionarioStore = useFuncionarioStore()
 const pessoaStore = usePessoaStore()
 const documentoStore = useDocumentoStore()
 const outrasInfosStore = useOutrasInfosStore()
-const remuneracaoStore = useRemuneracaoStore()
+// const remuneracaoStore = useRemuneracaoStore()
 const alertStore = useAlertStore()
 
 const id_funcionario: number = Number(router.currentRoute.value.params.id);
@@ -70,11 +70,11 @@ const id_funcionario: number = Number(router.currentRoute.value.params.id);
 menuSectionStore.setTitulo("Perfil")
 menuSectionStore.setComplemento("Página / Perfil")
 
-const remuneracaoTotal = computed(() => remuneracaoStore.getRemuneracaoTotal)
+// const remuneracaoTotal = computed(() => remuneracaoStore.getRemuneracaoTotal)
 
 const abas = ref([
     'Informações Pessoais', 'Endereço', 'Documentação', 
-    'Arquivos', 'Outros', 'Remuneração', 
+    'Arquivos', 'Outros', 
     'Carga Horária', 'Dependentes'
 ])
 
@@ -104,7 +104,7 @@ const isLoading = ref(true)
 onMounted(async () => {
     const id: number = Number(router.currentRoute.value.params.id);
     await funcionarioStore.fetchFuncionario(id)
-    await remuneracaoStore.fetchBuscarRemuneracaoTotal(id)
+    // await remuneracaoStore.fetchBuscarRemuneracaoTotal(id)
     outrasInfosStore.fetchOutrasInfos({}, id)
     documentoStore.fetchDocumentos(id_funcionario)
     const pessoaLocal = funcionarioStore.getFuncionario.pessoa
@@ -118,8 +118,20 @@ onMounted(async () => {
 
 .funcionario-id {
     display: flex;
+    flex-direction: column;
     gap: 24px;
-    padding: 48px;
+    
+    @include lg {
+        flex-direction: row;
+        padding: 48px;
+    }
+
+    .input-file-com-visualizacao {
+        width: 100%;
+        @include lg {
+            width: 250px;
+        }
+    }
 
     .botao-atualizar-imagem {
         background-color: $color-octonary;

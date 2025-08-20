@@ -15,7 +15,7 @@
 
 <script setup lang="ts">
 
-const menuFechado = ref(false);
+const menuFechado = ref(true);
 
 const toggleMenu = () => {
     menuFechado.value = !menuFechado.value;
@@ -25,8 +25,21 @@ const toggleMenu = () => {
 <style scoped lang="scss">
 
 .menu {
-    transition: width 0.3s ease; 
-    width: 460px;
+    background-color: $color-septenary;
+    height: 100%;
+    position: fixed;
+    transition: width 1s ease;
+    width: 100%;
+    z-index: 1000;
+    
+    @include sm {
+        width: 460px;
+    }
+
+    @include md {
+        background-color: none;
+        position: relative;
+    }
 }
 
 .menu-fechado {

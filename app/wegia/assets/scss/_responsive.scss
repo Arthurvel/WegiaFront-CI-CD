@@ -12,7 +12,7 @@
     }
 }
   
-// até 768px
+// até 1024px
 @mixin lg {
     @media (min-width: 1024px) {
       @content;
