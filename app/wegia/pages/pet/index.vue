@@ -1,17 +1,17 @@
 <template>
     <section class="pet">
-        
-        <ListaDeDados 
+
+        <ListaDeDados
             titulo="Pets"
             class="lista-de-pet"
         >
             <div class="filtros">
-                
+
 
                 <div class="filtro-busca">
-                    <InputText 
+                    <InputText
                         v-model="buscar"
-                        placeholder="Search" 
+                        placeholder="Search"
                     />
                     <Butao texto="Filtrar" @click-botao="buscarPets" />
                 </div>
@@ -22,24 +22,26 @@
             <Tabela
                 v-else
                 :cabecalhos="[
-                    {nome: 'Nome', chave: 'nome'},
-                    {nome: 'Cor', chave: 'cor'},
-                    {nome: 'Raça', chave: 'raca'},
-                    {nome: 'Ação', chave: 'acao'}
-                    ]"
-                :acao="['editar', 'deletar']" 
-                :linhas="pets"
+                    {nome: 'Nome', chave: 'nome', ordenavel: true},
+                    {nome: 'Cor', chave: 'cor', ordenavel: true},
+                    {nome: 'Data Nascimento', chave: 'data_nascimento', ordenavel: true},
+                    {nome: 'Data Acolhido', chave: 'data_acolhimento', ordenavel: true},
+                    {nome: 'Ação', chave: 'acao', ordenavel: false},
+                ]"
+                :acao="['editar', 'deletar']"
+                :linhas="pets.items"
                 :orderBy="orderBy"
                 :tipoOrderBy="tipoOrderBy"
                 @atualizar-orderBy="atualizarOrderBy"
-                @click-linha="navegarParaPet"
+                @editar="navegarParaPet"
+                @excluir="excluirPet"
             />
 
             <div class="paginacao">
                 <p>{{ paginacaoTexto }}</p>
 
                 <div class="paginador">
-                    <Paginador 
+                    <Paginador
                         :paginaAtual="paginaAtual"
                         :ultimaPagina="ultimaPagina"
                         @atualizar-pagina="atualizarPaginaAtual"
@@ -47,7 +49,7 @@
                 </div>
 
                 <div class="select-itens">
-                    <InputSelect 
+                    <InputSelect
                         @select-change="buscarPets"
                         v-model="itensPorPagina"
                         :opcoes="[
@@ -67,16 +69,13 @@
 
 <script setup lang="ts">
 
-import type { PetInterface } from '~/interface/Pet/petInterface';
-
-
 const router = useRouter();
 const menuSectionStore = useMenuSectionStore()
+const alertStore = useAlertStore()
 const petStore = usePetStore()
 const situacaoStore = useSituacaoStore()
 
 const itensPorPagina = ref(10)
-const situacao = ref(1)
 const paginaAtual = ref(1)
 const ultimaPagina = ref(1)
 const totalItens = ref(0)
@@ -85,30 +84,12 @@ const orderBy = ref('')
 const tipoOrderBy = ref('')
 const isLoading = ref(true)
 
-const situacoes = computed(() => situacaoStore.getSituacaoParaSelect)
-
-const pets = computed(() => {
-    const p = petStore.getPetPaginacao
-
-    if (!p?.items?.length || isLoading.value) return []
-
-    return p.items.map(pet => ({
-        id_pet: pet.id_pet,
-        nome: pet.nome,
-        cor: pet.cor,
-        raca: pet.raca
-    }))
-})
+const pets = computed(() => petStore.getPets)
 
 menuSectionStore.setTitulo("Pets")
 menuSectionStore.setComplemento("Gerencie seus pets cadastrados")
 
-onMounted(async () => {
-    await buscarPets()
-    await situacaoStore.fetchSituacao()
-})
-
-const atualizarPaginadorCompleto = (p: PetInterface) => {
+const atualizarPaginadorCompleto = (p: PetPaginacaoInterface) => {
     paginaAtual.value = p.paginaAtual
     itensPorPagina.value = p.itensPorPagina
     ultimaPagina.value = p.totalPaginas
@@ -117,19 +98,19 @@ const atualizarPaginadorCompleto = (p: PetInterface) => {
 
 const buscarPets = async () => {
     isLoading.value = true
+    const params: Partial<PetBuscarTodosParamsInterface> = {}
 
-    await petStore.fetchPets({
-        id_situacao: situacao.value,
-        buscar: buscar.value,
-        itensPorPagina: itensPorPagina.value,
-        pagina: paginaAtual.value,
-        ordenacao: orderBy.value,
-        tipoOrdenacao: tipoOrderBy.value
-    }).then(response => {
-        const p = petStore.getPetPaginacao
+    params.itensPorPagina                      = itensPorPagina.value
+    params.pagina                              = paginaAtual.value
+    if(buscar.value) params.buscar             = buscar.value
+    if(orderBy.value) params.ordenacao         = orderBy.value
+    if(tipoOrderBy.value) params.tipoOrdenacao = tipoOrderBy.value
+
+    await petStore.fetchPets(params).then(() => {
+        const p = petStore.getPets
         atualizarPaginadorCompleto(p)
         isLoading.value = false
-    }).catch(error => {
+    }).catch(() => {
         isLoading.value = false
     })
 }
@@ -154,14 +135,27 @@ const atualizarPaginaAtual = async (novaPagina: number) => {
     }
 }
 
-const navegarParaPet = (value : {id_pet: number}) => {
-    const pet = petStore.getPetPaginacao.items.find(p => p.id_pet === value.id_pet)
-
-    if (pet) {
-        petStore.setPet(pet)
+const excluirPet = async (pet: PetInterface) => {
+    try {
+        await petStore.fetchDeletarPet(pet.id_pet)
+        await buscarPets()
+        alertStore.mostrarAlerta('success', 'Pet deletado com sucesso!')
+    } catch (e) {
+        alertStore.mostrarAlerta('error', 'Erro ao deletar o pet!')
     }
+}
+
+const navegarParaPet = (value : {id_pet: number}) => {
+    const pet = petStore.getPets.items.find((p: PetInterface) => p.id_pet === value.id_pet)
+
     router.push(`/pet/${value.id_pet}`)
 }
+
+onMounted(async () => {
+    await buscarPets()
+    await situacaoStore.fetchSituacao()
+})
+
 
 </script>
 

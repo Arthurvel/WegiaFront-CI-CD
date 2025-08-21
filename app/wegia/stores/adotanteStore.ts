@@ -1,5 +1,5 @@
 import type { AdotanteInterface } from "~/interface/Pet/adotanteInterface";
-import type { PetPaginacaoInterface } from "~/interface/Pet/petPaginacaoInterface";
+import type { PetPaginacaoInterface } from "~/interface/Pet/PetPaginacaoInterface";
 import AdotanteService from "~/service/AdotanteService";
 
 export const useAdotanteStore = defineStore('adotante', {

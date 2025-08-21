@@ -10,11 +10,11 @@ export default defineNuxtConfig({
       ],
     },
   },
-  
+
   runtimeConfig: {
     public: {
-      BASE_URL_API_WEGIA: process.env.BASE_URL_API_WEGIA, 
-      BASE_URL_API_CEP: process.env.BASE_URL_API_CEP, 
+      BASE_URL_API_WEGIA: process.env.BASE_URL_API_WEGIA,
+      BASE_URL_API_CEP: process.env.BASE_URL_API_CEP,
     },
 
   },
@@ -44,14 +44,15 @@ export default defineNuxtConfig({
   imports: {
     dirs: [
       'stores',
-      'interface',
+      'interface/**/',
+      'service/**/'
     ]
   },
 
   pinia: {
     storesDirs: ['./stores/**'],
   },
-  
+
 
   compatibilityDate: '2024-11-01',
   devtools: { enabled: true }

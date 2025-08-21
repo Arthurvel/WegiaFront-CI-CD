@@ -1,5 +1,5 @@
 import type { FichaMedicaInterface } from '~/interface/Pet/FichaMedicaPetInterface';
-import type { PetPaginacaoInterface } from '~/interface/Pet/petPaginacaoInterface';
+import type { PetPaginacaoInterface } from '~/interface/Pet/PetPaginacaoInterface';
 import FichaMedicaService from '~/service/FichaMedicaService';
 
 export const useFichaMedicaStore = defineStore('fichaMedica', {
@@ -94,4 +94,3 @@ export const useFichaMedicaStore = defineStore('fichaMedica', {
     }
   },
 });
-	

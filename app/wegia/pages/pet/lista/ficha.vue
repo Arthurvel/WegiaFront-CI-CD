@@ -1,15 +1,15 @@
 <template>
     <section class="fichaPet">
-        
-        <ListaDeDados 
+
+        <ListaDeDados
             titulo="Pets"
             class="lista-de-ficha-pet"
         >
         <div class="filtros">
           <div class="filtro-busca">
-            <InputText 
+            <InputText
               v-model="buscar"
-              placeholder="Search" 
+              placeholder="Search"
             />
             <Butao texto="Filtrar" @click-botao="buscarFichaPets" />
           </div>
@@ -27,7 +27,7 @@
                 { nome: 'Observações', chave: 'observacoes' },
                 {nome: 'Ação', chave: 'acao'}
                     ]"
-                :acao="['editar', 'deletar']" 
+                :acao="['editar', 'deletar']"
                 :linhas="fichasPets"
                 :orderBy="orderBy"
                 :tipoOrderBy="tipoOrderBy"
@@ -38,7 +38,7 @@
                 <p>{{ paginacaoTexto }}</p>
 
                 <div class="paginador">
-                    <Paginador 
+                    <Paginador
                         :paginaAtual="paginaAtual"
                         :ultimaPagina="ultimaPagina"
                         @atualizar-pagina="atualizarPaginaAtual"
@@ -46,7 +46,7 @@
                 </div>
 
                 <div class="select-itens">
-                    <InputSelect 
+                    <InputSelect
                         @select-change="buscarFichaPets"
                         v-model="itensPorPagina"
                         :opcoes="[
@@ -63,7 +63,7 @@
 
     </section>
 </template>
-  
+
   <script setup lang="ts">
   const router = useRouter();
 const menuSectionStore = useMenuSectionStore()
@@ -81,8 +81,8 @@ const tipoOrderBy = ref('')
 const isLoading = ref(true)
 
   import { onMounted, ref, computed, watch } from 'vue'
-import type { PetInterface } from '~/interface/Pet/petInterface';
-  
+import type { PetInterface } from '~/interface/Pet/PetInterface';
+
   interface Ficha {
     data: string
     castrado: boolean
@@ -121,13 +121,13 @@ onMounted(async () => {
     totalItens.value = p.totalItens
 }
 
-  
+
   const props = defineProps<{
     idPet: number
   }>()
-  
+
   const fichas = ref<Ficha[]>([])
-  
+
   const fichasPets = computed(() => {
     return fichas.value.map(ficha => ({
       ...ficha,
@@ -138,7 +138,7 @@ onMounted(async () => {
       observacoes: ficha.observacoes || '-'
     }))
   })
-  
+
   const buscarFichaPets = async () => {
     isLoading.value = true
 
@@ -177,16 +177,16 @@ const atualizarPaginaAtual = async (novaPagina: number) => {
     }
 }
 
-  
+
   onMounted(() => {
     if (props.idPet) buscarFichaPets()
   })
-  
+
   watch(() => props.idPet, async (novoId, antigoId) => {
     if (novoId && novoId !== antigoId) await buscarFichaPets()
   })
   </script>
-  
+
 <style scoped lang="scss">
 
 .fichaPet {

@@ -81,7 +81,7 @@ const tipoOrderBy = ref('')
 const isLoading = ref(true)
 
 import { onMounted, ref, computed, watch } from 'vue'
-import type { PetInterface } from '~/interface/Pet/petInterface';
+import type { PetInterface } from '~/interface/Pet/PetInterface';
 
 interface Ficha {
   data: string

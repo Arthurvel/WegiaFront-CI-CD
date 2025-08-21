@@ -47,9 +47,6 @@ export const enviarCadastrarDespacho = async (formulario: { titulo: string; iten
   if(!validacao) return {status: 422, json: {}}
 
   const formData = criarFormData([formulario])
-  for (const [chave, valor] of formData.entries()) {
-    console.log(chave, valor);
-  }
 
   try {
     await despachoStore.fetchCadastrarDespacho(formData, id)

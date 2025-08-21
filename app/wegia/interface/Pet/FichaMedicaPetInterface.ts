@@ -1,4 +1,4 @@
-import type { PetPaginacaoInterface } from '~/interface/Pet/petPaginacaoInterface';
+import type { PetPaginacaoInterface } from '~/interface/Pet/PetPaginacaoInterface';
 
 export interface FichaMedicaInterface {
     petAtendido: PetPaginacaoInterface;
