@@ -6,5 +6,9 @@ class PetMedicamentoService  extends BaseService <PetMedicamentoCadastrarInterfa
     super('/medicamento')
   }
 
+
+  async listarParaFiltros() {
+    return await useHttp(`${this.baseRoute}/filtro`);
+  }
 }
 export default new PetMedicamentoService();

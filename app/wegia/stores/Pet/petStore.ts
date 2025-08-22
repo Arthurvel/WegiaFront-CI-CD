@@ -46,9 +46,25 @@ export const usePetStore = defineStore('pet', {
             }
         },
 
+        async fetchCriarAdocao(id: number, body: AdocaoCadastrarInterface) {
+            try {
+                await PetService.criarAdocao(id, body)
+            } catch (e) {
+                throw e;
+            }
+        },
+
         async fetchAtualizarPet(body: any, id_pet: number) {
             try {
                 await PetService.atualizarComFoto(id_pet, body)
+            } catch (e) {
+                throw e;
+            }
+        },
+
+        async fetchAtualizarAdocao(id: number, body: Partial<AdocaoCadastrarInterface>) {
+            try {
+                await PetService.atualizarAdocao(id, body)
             } catch (e) {
                 throw e;
             }

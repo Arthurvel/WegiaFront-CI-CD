@@ -12,6 +12,7 @@ import InputCheckBox from './InputCheckBox.vue';
 import InputFile from './InputFile.vue';
 import InputRadioButton from './InputRadioButton.vue';
 import InputSelect from './InputSelect.vue';
+import InputMultiSelect from './InputSelectMultiple.vue';
 import InputText from './InputText.vue';
 import InputTextArea from './InputTextArea.vue';
 import InputTime from './InputTime.vue';
@@ -54,6 +55,8 @@ const inputComponent = computed(() => {
         return InputRadioButton;
       case 'select':
         return InputSelect
+      case 'selectMultiple':
+        return InputMultiSelect
       case 'time':
         return InputTime
       case 'checkbox':

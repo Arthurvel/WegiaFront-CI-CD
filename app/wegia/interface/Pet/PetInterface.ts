@@ -13,4 +13,5 @@ export interface PetInterface {
     raca: RacaInterface | null
     foto: PetFotoInterface | null
     ficha_medica: FichaMedicaInterface | null
+    adocao: AdotanteInterface | null
 }

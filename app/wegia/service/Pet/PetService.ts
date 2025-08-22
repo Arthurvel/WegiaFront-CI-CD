@@ -31,5 +31,22 @@ class PetService  extends BaseService <FormData | any, any, any> {
         });
     }
 
+    // Adocao
+
+    async criarAdocao(id: number, body: AdocaoCadastrarInterface) {
+        return await useHttp(`${this.baseRoute}/${id}/adocao`, {
+            method: 'POST',
+            body: JSON.stringify(body)
+        });
+    }
+
+    async atualizarAdocao(id: number, body: Partial<AdocaoCadastrarInterface>) {
+        return await useHttp(`${this.baseRoute}/adocao/${id}`, {
+            method: 'PUT',
+            body: JSON.stringify(body)
+        });
+    }
+
+
 }
 export default new PetService();

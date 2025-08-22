@@ -3,4 +3,5 @@ export interface FichaMedicaInterface {
     id_pet: number
     castrado: string
     necessidades_especiais: string
+    atendimento: PetAtendimentoInterface[]
 }

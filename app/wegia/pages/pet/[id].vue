@@ -3,17 +3,34 @@
    <div class="pet-id">
         <Loading v-if="loading" class="loading" />
         <Abas v-model="abaAberta" :tabs="abas" v-else >
-            <template #Pet>
+            <template #pet>
                 <FormsPet
                   :pet="pet"
                   @enviar-form="atualizarPetLocal"
                 />
             </template>
 
-            <template #Ficha>
+            <template #ficha>
               <FormsPetFichaMedica
                 :ficha="pet.ficha_medica"
                 :id="pet.id_pet"
+                @atualizar-infos="buscarPet"
+              />
+            </template>
+
+            <template #atendimento>
+              <TabelaPetAtendimento
+                v-if="pet?.ficha_medica?.id_ficha_medica"
+                :id_ficha_medica="pet?.ficha_medica?.id_ficha_medica"
+              />
+
+              <h3 v-else>Cadastre uma ficha medica primeiro, na aba ficha </h3>
+            </template>
+
+            <template #adocao>
+              <FormsPetAdocao
+                :id="pet.id_pet"
+                :adotante="pet.adocao"
                 @atualizar-infos="buscarPet"
               />
             </template>
@@ -28,12 +45,13 @@ import { atualizarPet } from '~/forms/pet/cadastrarPet';
 
 const route = useRoute()
 const petStore = usePetStore()
+const pessoaStore = usePessoaStore()
 
 const id = Number(route.params.id)
 
 const pet = computed(() => petStore.getPet)
 
-const abas = ref(['Pet', 'Ficha'])
+const abas = ref(['Pet', 'Ficha', 'Atendimento', 'Adoção'])
 const abaAberta = ref('Pet')
 const loading = ref(true)
 
@@ -49,6 +67,7 @@ const buscarPet = async () => {
 
 onMounted(async () => {
   await buscarPet()
+  await pessoaStore.fetchParaFiltro()
 })
 
 </script>
@@ -56,7 +75,12 @@ onMounted(async () => {
 <style scoped lang="scss">
 
 .pet-id {
-  padding: 24px;
+
+  padding: 8px;
+
+  @include md {
+    padding: 24px;
+  }
 }
 
 </style>

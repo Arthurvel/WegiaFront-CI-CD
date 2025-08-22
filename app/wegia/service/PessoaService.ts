@@ -19,6 +19,10 @@ class PessoaService {
         return await useHttp(`${this.baseRoute}/${cpf}`);
     }
 
+    async getPessoaParaFiltro() {
+        return await useHttp(`${this.baseRoute}/filtro`);
+    }
+
     async putPessoa(body, id: number) {
         return await useHttp(`${this.baseRoute}/${id}`, {
             method: 'Put',

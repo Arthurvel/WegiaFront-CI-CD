@@ -1,4 +1,4 @@
-import type { AdotanteInterface } from "~/interface/Pet/adotanteInterface";
+import type { AdotanteInterface } from "~/interface/Pet/AdotanteInterface";
 import type { PetPaginacaoInterface } from "~/interface/Pet/PetPaginacaoInterface";
 import AdotanteService from "~/service/AdotanteService";
 

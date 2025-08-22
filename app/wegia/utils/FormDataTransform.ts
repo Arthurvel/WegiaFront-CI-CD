@@ -89,6 +89,29 @@ export const formDataParaJson = (formData: FormData) => {
     return obj;
 }
 
+export const formatFormToJson = (formulario: { titulo: string; itens: FormularioInterface[]}[]) => {
+  const json:any = {}
+
+  formulario.forEach(secao => {
+    secao.itens.forEach(campo => {
+        if(campo.formatarParaEnviar && campo.formatarParaEnviar.length === 2) {
+          const [regex, replace] = campo.formatarParaEnviar
+
+          if (typeof campo.value === 'string') {
+            json[campo.nome] = campo.value.replace(regex as RegExp, replace as string)
+          } else {
+            json[campo.nome] = campo.value
+          }
+
+        } else {
+          json[campo.nome] = campo.value
+        }
+    });
+  })
+
+  return json
+}
+
 export const desabilitarCampos = (formulario: { titulo: string; itens: FormularioInterface[]}[]) => {
     formulario.forEach(secao => {
         secao.itens.forEach(campo => {
