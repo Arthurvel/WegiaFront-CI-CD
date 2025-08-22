@@ -46,7 +46,7 @@ export const menuConfigMixin = ref([
                 link: '',
                 submenu: [
                     { nome: 'Cadastrar Medicamentos', icone: '', link: '/pet/cadastrar/medicamento', submenu: [] },
-                    { nome: 'Informações Medicamentos', icone: '', link: '/pet/lista/medicamento', submenu: [] }
+                    { nome: 'Informações Medicamentos', icone: '', link: '/pet/medicamento', submenu: [] }
                 ]
             },
             {

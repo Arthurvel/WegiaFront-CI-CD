@@ -1,4 +1,4 @@
-import type { FichaMedicaInterface } from '~/interface/Pet/FichaMedicaPetInterface';
+import type { FichaMedicaInterface } from '~/interface/Pet/FichaMedicaInterface';
 import type { PetPaginacaoInterface } from '~/interface/Pet/PetPaginacaoInterface';
 import FichaMedicaService from '~/service/FichaMedicaService';
 

@@ -12,4 +12,5 @@ export interface PetInterface {
     especie: EspecieInterface | null
     raca: RacaInterface | null
     foto: PetFotoInterface | null
+    ficha_medica: FichaMedicaInterface | null
 }

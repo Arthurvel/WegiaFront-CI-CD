@@ -146,8 +146,6 @@ const excluirPet = async (pet: PetInterface) => {
 }
 
 const navegarParaPet = (value : {id_pet: number}) => {
-    const pet = petStore.getPets.items.find((p: PetInterface) => p.id_pet === value.id_pet)
-
     router.push(`/pet/${value.id_pet}`)
 }
 

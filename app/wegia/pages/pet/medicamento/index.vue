@@ -1,17 +1,17 @@
 <template>
     <section class="fichaPet">
-        
-        <ListaDeDados 
+
+        <ListaDeDados
             titulo="Medicamentos"
             class="lista-de-ficha-pet"
         >
             <div class="filtros">
                 <div class="filtro-busca">
-                    <InputText 
+                    <InputText
                         v-model="buscar"
-                        placeholder="Search" 
+                        placeholder="Search"
                     />
-                    <Butao texto="Filtrar" @click-botao="buscarMedicamentoPets" />
+                    <Butao texto="Filtrar" @click-botao="buscarMedicamentos" />
                 </div>
             </div>
 
@@ -20,25 +20,22 @@
             <Tabela
                 v-else
                 :cabecalhos="[
-                    { nome: 'Data', chave: 'data' },
-                    { nome: 'Nome do Medicamento', chave: 'nome' },
-                    { nome: 'Dosagem', chave: 'dosagem' },
-                    { nome: 'Frequência', chave: 'frequencia' },
-                    { nome: 'Observações', chave: 'observacoes' },
-                    { nome: 'Ação', chave: 'acao' }
+                    { nome: 'Nome', chave: 'nome_medicamento', ordenavel: true },
+                    { nome: 'Acoes', chave: 'acao', ordenavel: false },
                 ]"
-                :acao="['editar', 'deletar']" 
-                :linhas="medicamentosPets"
+                :acao="['editar']"
+                :linhas="medicamentos.items"
                 :orderBy="orderBy"
                 :tipoOrderBy="tipoOrderBy"
                 @atualizar-orderBy="atualizarOrderBy"
+                @editar="navegarParaMedicamento"
             />
 
             <div class="paginacao">
                 <p>{{ paginacaoTexto }}</p>
 
                 <div class="paginador">
-                    <Paginador 
+                    <Paginador
                         :paginaAtual="paginaAtual"
                         :ultimaPagina="ultimaPagina"
                         @atualizar-pagina="atualizarPaginaAtual"
@@ -46,8 +43,8 @@
                 </div>
 
                 <div class="select-itens">
-                    <InputSelect 
-                        @select-change="buscarMedicamentoPets"
+                    <InputSelect
+                        @select-change="buscarMedicamentos"
                         v-model="itensPorPagina"
                         :opcoes="[
                             { texto: '10', value: 10 },
@@ -65,16 +62,12 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref, computed, watch } from 'vue'
-import type { MedicamentoPetInterface } from '~/interface/Pet/MedicamentoPetInterface'
 
 const router = useRouter()
 const menuSectionStore = useMenuSectionStore()
-const fichaMedicaStore = useFichaMedicaStore()
-const situacaoStore = useSituacaoStore()
+const medicamentoStore = usePetMedicamentoStore()
 
 const itensPorPagina = ref(10)
-const situacao = ref(1)
 const paginaAtual = ref(1)
 const ultimaPagina = ref(1)
 const totalItens = ref(0)
@@ -83,73 +76,32 @@ const orderBy = ref('')
 const tipoOrderBy = ref('')
 const isLoading = ref(true)
 
-interface Medicamento {
-  nome: string
-  aplicacao: string
-  observacoes: string
-}
-
-const situacoes = computed(() => situacaoStore.getSituacaoParaSelect)
-
-const pets = computed(() => {
-  const p = fichaMedicaStore.getPetPaginacao
-
-  if (!p?.items?.length || isLoading.value) return []
-
-  return p.items.map(pet => ({
-    id_pet: pet.id_pet,
-    nome: pet.nome,
-    cor: pet.cor,
-    raca: pet.raca
-  }))
-})
-
 menuSectionStore.setTitulo("Medicamentos")
 menuSectionStore.setComplemento("Gerencie os medicamentos dos seus pets")
 
-onMounted(async () => {
-  await buscarMedicamentoPets()
-  await situacaoStore.fetchSituacao()
-})
+const medicamentos = computed(() => medicamentoStore.getMedicamentos)
 
-const atualizarPaginadorCompleto = (p: MedicamentoPetInterface) => {
+const atualizarPaginadorCompleto = (p: PetMedicamentoPaginacaoInterface) => {
   paginaAtual.value = p.paginaAtual
   itensPorPagina.value = p.itensPorPagina
   ultimaPagina.value = p.totalPaginas
   totalItens.value = p.totalItens
 }
 
-const props = defineProps<{
-  idPet: number
-}>()
-
-const medicamentos = ref<Medicamento[]>([])
-
-const medicamentosPets = computed(() => {
-  return medicamentos.value.map(medicamento => ({
-    ...medicamento,
-    nome: medicamento.nome || '-',
-    dosagem: medicamento.aplicacao || '-',
-    observacoes: medicamento.observacoes || '-'
-  }))
-})
-
-const buscarMedicamentoPets = async () => {
+const buscarMedicamentos = async () => {
   isLoading.value = true
+  const params: Partial<PetMedicamentoBuscarTodosParamsInterface> = {}
 
-  await fichaMedicaStore.fetchMedicamentosPetsComPaginacao({
-    id_situacao: situacao.value,
-    buscar: buscar.value,
-    itensPorPagina: itensPorPagina.value,
-    pagina: paginaAtual.value,
-    ordenacao: orderBy.value,
-    tipoOrdenacao: tipoOrderBy.value,
-    idPet: props.idPet
-  }).then(response => {
-    const p = fichaMedicaStore.getPetPaginacao
+  params.itensPorPagina                      = itensPorPagina.value
+  params.pagina                              = paginaAtual.value
+  if(buscar.value) params.buscar             = buscar.value
+  if(orderBy.value) params.ordenacao         = orderBy.value
+  if(tipoOrderBy.value) params.tipoOrdenacao = tipoOrderBy.value
+
+  await medicamentoStore.fetchMedicamentos(params).then(response => {
+    const p = medicamentoStore.getMedicamentos
     atualizarPaginadorCompleto(p)
     isLoading.value = false
-    medicamentos.value = response.items || []
   }).catch(error => {
     isLoading.value = false
   })
@@ -165,22 +117,22 @@ const paginacaoTexto = computed(() => {
 const atualizarOrderBy = async (value: { orderBy: string, tipoOrderBy: string }) => {
   orderBy.value = value.orderBy
   tipoOrderBy.value = value.tipoOrderBy
-  await buscarMedicamentoPets()
+  await buscarMedicamentos()
 }
 
 const atualizarPaginaAtual = async (novaPagina: number) => {
   if (novaPagina !== paginaAtual.value) {
     paginaAtual.value = novaPagina
-    await buscarMedicamentoPets()
+    await buscarMedicamentos()
   }
 }
 
-onMounted(() => {
-  if (props.idPet) buscarMedicamentoPets()
-})
+const navegarParaMedicamento = (value : {id_medicamento: number}) => {
+    router.push(`/pet/medicamento/${value.id_medicamento}`)
+}
 
-watch(() => props.idPet, async (novoId, antigoId) => {
-  if (novoId && novoId !== antigoId) await buscarMedicamentoPets()
+onMounted(() => {
+  buscarMedicamentos()
 })
 </script>
 

@@ -57,7 +57,7 @@ const especieModal = computed(() => especieStore.getModalAberto)
 const racaModal = computed(() => racaStore.getModalAberto)
 
 const formulario = reactive(cadastrarPet)
-const imagemForm = reactive({ value: null, erro: '', mimeType: 'png|jpg|jpeg' })
+const imagemForm = reactive({ value: null, erro: '', mimeType: 'png|jpg|jpeg' }) as { value: string | File | null, erro: string, mimeType: string }
 
 const bloqueado = ref(false)
 const botaoEditar = ref('editar')

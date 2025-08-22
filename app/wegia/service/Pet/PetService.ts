@@ -15,5 +15,21 @@ class PetService  extends BaseService <FormData | any, any, any> {
         });
     }
 
+    // Ficha Medica
+
+    async criarFichaMedica(id: number, body: FichaMedicaCadastrarInterface) {
+        return await useHttp(`${this.baseRoute}/${id}/ficha-medica`, {
+            method: 'POST',
+            body: JSON.stringify(body)
+        });
+    }
+
+    async atualizarFichaMedica(id: number, body: Partial<FichaMedicaCadastrarInterface>) {
+        return await useHttp(`${this.baseRoute}/${id}/ficha-medica`, {
+            method: 'PUT',
+            body: JSON.stringify(body)
+        });
+    }
+
 }
 export default new PetService();

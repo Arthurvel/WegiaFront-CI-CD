@@ -54,7 +54,6 @@ export const usePetStore = defineStore('pet', {
             }
         },
 
-
         async fetchDeletarPet(id_pet: number) {
             try {
                 await PetService.deletar(id_pet);
