@@ -1,9 +1,9 @@
-<template>   
-    <div 
+<template>
+    <div
         titulo="Funcionarios"
         class="lista-de-atendidos"
     >
-            <FiltroFuncionario 
+            <FiltroFuncionario
                 :itensPorPaginaArray="itensPorPaginaArray"
                 :itensPorPagina="itensPorPagina"
                 :busca="buscar"
@@ -19,17 +19,17 @@
             <Butao :texto="textoBotao" class="nova-ocorrencia" @click="atendidoStore.toggleModal" />
 
             <div class="filtros">
-                
-                <InputSelect 
+
+                <InputSelect
                     v-model="tipo"
                     :opcoes="tipoOptions"
                     @select-change="buscarOcorrencias"
                 />
 
                 <div class="filtro-busca">
-                    <InputText 
+                    <InputText
                         v-model="buscar"
-                        placeholder="Search" 
+                        placeholder="Search"
                     />
                     <Butao texto="Filtrar" @click-botao="buscarOcorrencias" />
                 </div>
@@ -50,9 +50,9 @@
 
             <div class="paginacao">
                 <p>{{ paginacaoTexto }}</p>
-    
+
                 <div class="paginador">
-                    <Paginador 
+                    <Paginador
                         :paginaAtual=paginaAtual
                         :ultimaPagina=ultimaPagina
                         @atualizar-pagina="atualizarPaginaAtual"
@@ -60,7 +60,7 @@
                 </div>
 
                 <div class="select-itens">
-                    <InputSelect 
+                    <InputSelect
                         @select-change="buscarOcorrencias"
                         v-model="itensPorPagina"
                         :opcoes="itensPorPaginaArray"
@@ -72,7 +72,7 @@
 
     <ModalCadastrarAtendidoOcorrencia
         :id_atendido="atendido.idatendido"
-        v-if="modalAberto" 
+        v-if="modalAberto"
     />
 </template>
 
@@ -165,7 +165,7 @@ const buscarOcorrencias = async () => {
         const o = ocorrenciaStore.getOcorrencias
         atualiazarPaginadorCompleto(o)
     })
-    
+
     isLoading.value = false
 }
 
@@ -209,6 +209,8 @@ const editarAtendido = async (value: {id_atendido: number}) => {
 
 .lista-de-atendidos {
 
+    padding: 24px;
+
     .nova-ocorrencia {
         height: 48px;
         margin: 16px 0;
@@ -219,7 +221,7 @@ const editarAtendido = async (value: {id_atendido: number}) => {
             display: flex;
             justify-content: flex-end;
             padding: 24px;
-            
+
             @include md {
                 display: none;
             }
@@ -256,8 +258,8 @@ const editarAtendido = async (value: {id_atendido: number}) => {
             input {
                 width: 25%;
             }
-        }  
-        
+        }
+
         .paginacao {
             display: grid;
             margin-top: 24px;
@@ -271,7 +273,7 @@ const editarAtendido = async (value: {id_atendido: number}) => {
 
                 @include md {
                     display: block;
-                }  
+                }
             }
 
             .paginador {

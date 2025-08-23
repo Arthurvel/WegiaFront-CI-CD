@@ -9,8 +9,8 @@
         <button
           v-for="(tab, index) in tabs"
           :key="index"
-          @click="emit('update:modelValue', slugify(tab))"
-          :class="{ ativa: slugify(modelValue.toString()) === slugify(tab) }"
+          @click="emit('update:modelValue', FormatString.slugify(tab))"
+          :class="{ ativa: FormatString.slugify(String(modelValue)) === FormatString.slugify(tab) }"
         >
           {{ tab }}
         </button>
@@ -22,7 +22,7 @@
     </div>
 
     <div class="tab-content">
-      <slot :name="slugify(modelValue.toString())"></slot>
+      <slot :name="FormatString.slugify(String(modelValue))"></slot>
     </div>
   </div>
 </template>
@@ -34,6 +34,8 @@ const props = defineProps<{
   modelValue: string | number
   tabs: string[]
 }>()
+
+console.log(props.tabs)
 
 const emit = defineEmits<{
   (e: 'update:modelValue', value: string | number): void
@@ -49,17 +51,6 @@ const updateArrows = () => {
   showPrev.value = container.scrollLeft > 0
   showNext.value =
     container.scrollLeft + container.clientWidth < container.scrollWidth
-}
-
-const slugify = (text: string) => {
-  return text
-    .toString()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/ç/g, 'c')
-    .replace(/\s+/g, '-')
-    .replace(/[^\w-]+/g, '')
-    .toLowerCase()
 }
 
 const scrollTabs = (direction: number) => {
