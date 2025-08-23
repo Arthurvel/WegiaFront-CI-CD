@@ -1,6 +1,6 @@
 <template>
   <Modal @fechar-modal="fecharModal" >
-      <p >Nova Senha</p>
+      <p >{{ titulo }}</p>
       <InputText v-model="senha" placeholder="senha" />
       <InputText v-model="confirmarSenha" placeholder="Confirmar Senha" />
       <div class="butoes">
@@ -14,7 +14,11 @@
 
 defineProps({
   texto: String,
-  placeholder: String
+  placeholder: String,
+  titulo: {
+    type: String,
+    default: "Nova Senha"
+  }
 })
 
 const emit = defineEmits(['enviar-modal', 'fechar-modal'])

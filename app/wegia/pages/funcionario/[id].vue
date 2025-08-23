@@ -1,10 +1,14 @@
 <template>
     <div class="funcionario-id">
-        <InputFileComVisualizacao v-model="imagemForm.value" :mimeType="imagemForm.mimeType" :erro="imagemForm.erro" >
-            <template #embaixoImagem>
-                <Butao texto="Atualizar" class="botao-atualizar-imagem" @click-botao="salvarImagem"/>
-            </template>
-        </InputFileComVisualizacao>
+        <aside>
+            <InputFileComVisualizacao v-model="imagemForm.value" :mimeType="imagemForm.mimeType" :erro="imagemForm.erro" >
+                <template #embaixoImagem>
+                    <Butao texto="Atualizar" class="botao-atualizar-imagem" @click-botao="salvarImagem"/>
+                </template>
+            </InputFileComVisualizacao>
+
+            <Butao v-if="pessoaStore.possuiPermissao(Permissao.ATUALIZAR_SENHA_DE_OUTRAS_PESSOAS)" texto="Alterar senha" @click-botao="toggleModal" />
+        </aside>
 
         <div class="formularios">
             <Loading v-if="isLoading" class="loading" />
@@ -53,6 +57,8 @@
             </Abas>
         </div>
     </div>
+
+    <ModalAtualizarPessoaSenha titulo="Nova senha do funcionario" v-if="mostrarModal" @fechar-modal="toggleModal" @enviar-modal="trocarSenha" />
 </template>
 
 <script setup lang="ts">
@@ -79,12 +85,13 @@ const abas = ref([
     'Carga Horária', 'Dependentes'
 ])
 const abaSelecionada = ref<string>('informacoes-pessoais')
-
 const imagemForm = ref({
     value: null,
     erro: '',
     mimeType: 'png|jpg|jpeg'
 })
+const isLoading = ref(true)
+const mostrarModal = ref(false)
 
 const salvarImagem = async () => {
     imagemForm.value.erro = ValidateForm.arquivoValidacao(imagemForm.value.value, imagemForm.value.mimeType, true)
@@ -97,11 +104,26 @@ const salvarImagem = async () => {
     await pessoaStore.fetchAtualizarImagemPessoa(formData, funcionarioStore.getFuncionario.pessoa.id_pessoa).then(() => {
         alertStore.mostrarAlerta('success', 'Foto de perfil atualizada com sucesso')
     }).catch(() => {
-        alertStore.mostrarAlerta('success', 'Erro ao atualizar a foto de perfil')
+        alertStore.mostrarAlerta('error', 'Erro ao atualizar a foto de perfil')
     })
 }
 
-const isLoading = ref(true)
+const trocarSenha = async (body: PessoaAtualizarSenhaInterface) => {
+
+    const funcionario = funcionarioStore.getFuncionario
+
+    try {
+        await pessoaStore.fetchAtualizarSenhaDeOutraPessoa(funcionario.pessoa.id_pessoa, body)
+        toggleModal()
+        alertStore.mostrarAlerta('success', 'Senha do funcionario atualizada com sucesso!')
+    } catch (e) {
+        alertStore.mostrarAlerta('error', 'Erro ao atualizar a senha do usuario')
+    }
+}
+
+const toggleModal = () => {
+    mostrarModal.value = !mostrarModal.value
+}
 
 onMounted(async () => {
     const id: number = Number(router.currentRoute.value.params.id);
@@ -128,12 +150,21 @@ onMounted(async () => {
         padding: 48px;
     }
 
-    .input-file-com-visualizacao {
-        width: 100%;
-        @include lg {
-            width: 250px;
+    aside {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        .input-file-com-visualizacao {
+            height: auto;
+            width: 100%;
+            @include lg {
+                width: 250px;
+            }
         }
+
     }
+
 
     .botao-atualizar-imagem {
         background-color: $color-octonary;

@@ -44,6 +44,13 @@ class PessoaService {
         });
     }
 
+    async atualizarSenhaDeOutraPessoa(id: number, body: PessoaAtualizarSenhaInterface) {
+        return await useHttp(`${this.baseRoute}/${id}/senha`, {
+            method: 'Put',
+            body: body
+        });
+    }
+
     // Dependente
 
     async buscarDependentes(id_pessoa: number, params: string) {

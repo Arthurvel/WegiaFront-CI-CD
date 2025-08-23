@@ -1,11 +1,14 @@
 <template>
-    <FormsEditarBlock 
+    <FormsEditarBlock
         :formulario="formulario"
         @enviarFormulario="enviarFormulario"
     />
 
     <ModalCadastrarSituacao v-if="modalSituacaoAberto" />
-    <ModalCadastrarCargo v-if="modalCargoAberto" />
+    <ModalCadastrarFuncionarioPerfil
+        v-if="modalPerfil"
+        @fechar-modal="perfilStore.toggleModalNovoPerfil"
+    />
 </template>
 
 <script setup lang="ts">
@@ -18,12 +21,12 @@ const props = defineProps({
 
 const funcionarioStore = useFuncionarioStore()
 const situacaoStore = useSituacaoStore()
-const cargoStore = useCargoStore()
+const perfilStore = usePerfilStore()
 
 const funcionario = computed(() => funcionarioStore.getFuncionario)
 
 const modalSituacaoAberto = computed(() => situacaoStore.getModalAberto)
-const modalCargoAberto = computed(() => cargoStore.getModalAberto)
+const modalPerfil = computed(() => perfilStore.getModalNovoPerfil)
 
 const formulario = reactive(outros)
 
@@ -36,7 +39,7 @@ onMounted(async () => {
     if((!funcionarioLocal || funcionarioLocal.id_funcionario !== props.id_funcionario) && props.id_funcionario) {
         await funcionarioStore.fetchFuncionario(props.id_funcionario)
     }
-    
+
     preencherFormulario(funcionarioStore.getFuncionario, formulario)
 
 })

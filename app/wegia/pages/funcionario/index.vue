@@ -1,11 +1,11 @@
 <template>
     <section class="funcionario">
-        
-        <ListaDeDados 
+
+        <ListaDeDados
             titulo="Funcionarios"
             class="lista-de-funcionario"
         >
-            <FiltroFuncionario 
+            <FiltroFuncionario
                 :itensPorPaginaArray="itensPorPaginaArray"
                 :itensPorPagina="itensPorPagina"
                 :busca="buscar"
@@ -19,17 +19,17 @@
             />
 
             <div class="filtros">
-                
-                <InputSelect 
+
+                <InputSelect
                     v-model="situacao"
                     :opcoes="situacoes"
                     @select-change="buscarFuncionarios"
                 />
 
                 <div class="filtro-busca">
-                    <InputText 
+                    <InputText
                         v-model="buscar"
-                        placeholder="Search" 
+                        placeholder="Search"
                     />
                     <Butao texto="Filtrar" @click-botao="buscarFuncionarios" />
                 </div>
@@ -49,9 +49,9 @@
 
             <div class="paginacao">
                 <p>{{ paginacaoTexto }}</p>
-    
+
                 <div class="paginador">
-                    <Paginador 
+                    <Paginador
                         :paginaAtual=paginaAtual
                         :ultimaPagina=ultimaPagina
                         @atualizar-pagina="atualizarPaginaAtual"
@@ -59,7 +59,7 @@
                 </div>
 
                 <div class="select-itens">
-                    <InputSelect 
+                    <InputSelect
                         @select-change="buscarFuncionarios"
                         v-model="itensPorPagina"
                         :opcoes="itensPorPaginaArray"
@@ -90,9 +90,9 @@ const itensPorPaginaArray = ref([
 ])
 
 const cabecalho = ref([
-    {nome: 'Nome', chave: 'nome'},
-    {nome: 'cpf', chave: 'cpf'},
-    {nome: 'cargo', chave: 'cargo'}
+    {nome: 'Nome', chave: 'nome', ordenavel: true},
+    {nome: 'CPF', chave: 'cpf', ordenavel: true},
+    {nome: 'Cargo', chave: 'cargo', ordenavel: true}
 ])
 
 const itensPorPagina = ref(10)
@@ -117,7 +117,7 @@ const funcionarios = computed(() => {
             id_funcionario: funcionario.id_funcionario,
             cpf: funcionario.pessoa.cpf,
             nome: funcionario.pessoa.nome,
-            cargo: funcionario.cargo
+            cargo: funcionario?.perfil?.cargo
         }
     })
 })
@@ -155,7 +155,7 @@ const buscarFuncionarios = async () => {
         const f = funcionarioStore.getFuncionarioPaginacao
         atualiazarPaginadorCompleto(f)
     })
-    
+
     isLoading.value = false
 }
 
@@ -213,7 +213,7 @@ const atualizarFiltrosMobile = async (filtros: any) => {
             display: flex;
             justify-content: flex-end;
             margin-bottom: 24px;
-            
+
             @include md {
                 display: none;
             }
@@ -250,8 +250,8 @@ const atualizarFiltrosMobile = async (filtros: any) => {
             input {
                 width: 25%;
             }
-        }  
-        
+        }
+
         .paginacao {
             display: grid;
             margin-top: 24px;
@@ -265,7 +265,7 @@ const atualizarFiltrosMobile = async (filtros: any) => {
 
                 @include md {
                     display: block;
-                }  
+                }
             }
 
             .paginador {

@@ -1,6 +1,6 @@
 <template>
     <div class="cadastrar-funcionario">
-        <BreadCrumbTimeLine 
+        <BreadCrumbTimeLine
             :steps=etapas
             :currentStep="etapaAtual"
             @navigate="handleStepChange"
@@ -8,34 +8,37 @@
 
         <div class="form-container">
 
-            <InputFileComVisualizacao 
-                v-model="imagemForm.value" 
+            <InputFileComVisualizacao
+                v-model="imagemForm.value"
                 :erro="imagemForm.erro"
                 :mimeType="imagemForm.mimeType"
                 v-if="etapaAtual == 2"
             />
 
             <div class="formularios">
-                
-                <FormsVariasSessoes 
+
+                <FormsVariasSessoes
                     v-if="etapaAtual == 1"
                     :titulo="titulo"
                     :formulario="primeiroForm"
                     @enviarFormulario="enviarPrimeiroFormulario"
                 />
-    
-                <FormsVariasSessoes 
+
+                <FormsVariasSessoes
                     v-if="etapaAtual == 2"
                     :titulo="titulo"
                     :formulario="segundoForm"
                     @enviarFormulario="enviarSegundoFormulario"
                 />
             </div>
-            
+
         </div>
 
         <ModalCadastrarSituacao v-if="modalSituacaoAberto" />
-        <ModalCadastrarCargo v-if="modalCargoAberto" />
+        <ModalCadastrarFuncionarioPerfil
+            v-if="modalPerfil"
+            @fechar-modal="perfilStore.toggleModalNovoPerfil"
+        />
     </div>
 </template>
 
@@ -46,13 +49,13 @@ import { cadastrarFuncionario, cadastrarFuncionarioCpf, enviarCadastroFuncionari
 const router = useRouter();
 const menuSectionStore = useMenuSectionStore()
 const situacaoStore = useSituacaoStore()
-const cargoStore = useCargoStore()
+const perfilStore = usePerfilStore()
 
 menuSectionStore.setTitulo("Cadastrar")
 menuSectionStore.setComplemento("Digite seu CPF")
 
 const modalSituacaoAberto = computed(() => situacaoStore.getModalAberto)
-const modalCargoAberto = computed(() => cargoStore.getModalAberto)
+const modalPerfil = computed(() => perfilStore.getModalNovoPerfil)
 
 const etapas = [
     { label: 'Adicionar CPF', icon: 'fa-solid fa-id-card' },
@@ -67,7 +70,7 @@ const imagemForm = reactive({ value: null, erro: '', mimeType: 'png|jpg|jpeg'})
 
 const enviarPrimeiroFormulario = async () => {
     const data = await enviarCadastroFuncionarioCPF(primeiroForm)
-    
+
     if(
         data.status === 200 ||
         data.status === 404
@@ -91,7 +94,7 @@ const enviarSegundoFormulario = async () => {
 
 const handleStepChange = (index: number) => {
     if(index + 1 <= etapaAtual.value) etapaAtual.value = index + 1
-    
+
 }
 
 </script>

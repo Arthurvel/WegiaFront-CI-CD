@@ -17,4 +17,5 @@ export interface FuncionarioInterface {
     situacao: string;
     uf_ctps: string | null;
     zona: string | null;
-  }
+    perfil: PerfilInterface | null
+}

@@ -20,7 +20,7 @@ export const usePessoaStore = defineStore('pessoa', {
           value: p.id_pessoa,
           texto: p.nome
         }
-    })
+      }),
     },
     actions: {
       async fetchPessoa(body) {
@@ -72,6 +72,13 @@ export const usePessoaStore = defineStore('pessoa', {
           throw e;
         }
       },
+      async fetchAtualizarSenhaDeOutraPessoa(id: number, body: PessoaAtualizarSenhaInterface) {
+        try {
+          await PessoaService.atualizarSenhaDeOutraPessoa(id, body);
+        } catch (e) {
+          throw e;
+        }
+      },
       async fetchAtualizarImagemPessoa(body, id_pessoa: number) {
         try {
           const { data } = await PessoaService.atualizarImagemPessoa(body, id_pessoa) as { data: PessoaInterface };
@@ -80,17 +87,25 @@ export const usePessoaStore = defineStore('pessoa', {
           throw e;
         }
       },
+
       removerAviso(id_aviso: number) {
         if(this.pessoa?.avisos) {
           this.pessoa.avisos = this.pessoa.avisos.filter(aviso => aviso.id_aviso !== id_aviso);
         }
-
       },
+
       setPessoa(pessoa: PessoaInterface | null) {
         this.pessoa = pessoa
       },
+
       setPessoaPorCpf(pessoa: PessoaInterface = {} as PessoaInterface) {
         this.pessoaPorCpf = pessoa
+      },
+
+      possuiPermissao(permissao: string) {
+        if(!this.pessoa?.funcionario?.perfil) return false
+
+        return this.pessoa?.funcionario?.perfil?.permissoes?.some(p => FormatString.slugify(p.nome) === FormatString.slugify(permissao))
       }
     },
   })
