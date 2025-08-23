@@ -8,30 +8,30 @@
 
         <div class="formularios">
             <Loading v-if="isLoading" class="loading" />
-            <Abas :tabs="abas" v-else >
-                <template #0>
+            <Abas :tabs="abas" v-model="abaAberta" v-else >
+                <template #informacoes-pessoais>
                     <FormsPessoaInformacoesPessoais :pessoa="atendido.pessoa" v-if="atendido.pessoa" />
                 </template>
 
-                <template #1>
+                <template #endereco>
                     <FormsPessoaEndereco :pessoa="atendido.pessoa" v-if="atendido.pessoa" />
                 </template>
 
-                <template #2>
+                <template #documentacao>
                     <FormsPessoaDocumentacao :pessoa="atendido.pessoa" v-if="atendido.pessoa" />
                 </template>
 
-                <template #3>
-                    <TabelaFuncionarioArquivos 
+                <template #arquivos>
+                    <TabelaFuncionarioArquivos
                         :id_funcionario="id_atendido"
                     />
                 </template>
 
-                <template #4>
+                <template #dependentes>
                     <TabelaPessoaDependente :pessoa="atendido.pessoa" :id_funcionario="id_atendido" />
                 </template>
 
-                <template #5>
+                <template #ocorrencias>
                     <TabelaAtendidoOcorrencia :atendido="atendido"  />
                 </template>
             </Abas>
@@ -56,9 +56,10 @@ menuSectionStore.setTitulo("Perfil")
 menuSectionStore.setComplemento("Páginas / Perfil")
 
 const abas = ref([
-    'Informações Pessoais', 'Endereço', 'Documentação', 
+    'Informações Pessoais', 'Endereço', 'Documentação',
     'Arquivos', 'Dependentes', 'Ocorrências'
 ])
+const abaAberta = ref('informacoes-pessoais')
 
 const imagemForm = ref({
     value: null,
@@ -75,7 +76,7 @@ const salvarImagem = async () => {
     formData.append('imagem', imagemForm.value.value)
 
     if(!atendido.value.pessoa) return
-    
+
     await pessoaStore.fetchAtualizarImagemPessoa(formData, atendido.value.pessoa.id_pessoa).then(() => {
         alertStore.mostrarAlerta('success', 'Foto de perfil atualizada com sucesso')
     }).catch(() => {
@@ -105,7 +106,7 @@ onMounted(async () => {
     display: flex;
     flex-direction: column;
     gap: 24px;
-    
+
     @include lg {
         flex-direction: row;
         padding: 48px;

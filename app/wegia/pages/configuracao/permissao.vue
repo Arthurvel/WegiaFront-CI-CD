@@ -13,7 +13,7 @@
         class="input-cargo"
       />
 
-      <Abas v-model="abaSelecionada" :tabs="abas" />
+      <Abas v-if="abas" v-model="abaSelecionada" :tabs="abas" />
 
       <div v-if="formularioDaAba && perfil">
         <Forms
@@ -53,7 +53,7 @@ const modalAberto = computed(() => perfilStore.getModalNovoPerfil)
 
 const abas = computed(() => [...new Set(permissaoStore.permissoes.map(p => p.categoria))])
 
-const formularioDaAba = computed(() => permissao.value.find(p => p.titulo === abaSelecionada.value))
+const formularioDaAba = computed(() => permissao.value.find(p => FormatString.slugify(p.titulo) === abaSelecionada.value))
 
 const abaSelecionada = ref<string>('')
 const perfil = ref<string | number>("")
@@ -135,9 +135,11 @@ onMounted(async () => {
   }))
 
   if (permissao.value.length) {
-    abaSelecionada.value = permissao.value[0].titulo
+    abaSelecionada.value = FormatString.slugify(permissao.value[0].titulo)
   }
+
 })
+
 </script>
 
 <style lang="scss">

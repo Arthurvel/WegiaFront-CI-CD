@@ -8,28 +8,29 @@
 
         <div class="formularios">
             <Loading v-if="isLoading" class="loading" />
-            <Abas :tabs="abas" v-else >
-                <template #0>
+            <Abas v-model="abaSelecionada" :tabs="abas" v-else >
+                <template #informacoes-pessoais>
                     <FormsFuncionarioInformacoesPessoais :id_funcionario="id_funcionario" />
                 </template>
 
-                <template #1>
+                <template #endereco>
                     <FormsFuncionarioEndereco :id_funcionario="id_funcionario" />
                 </template>
 
-                <template #2>
+                <template #documentacao>
                     <FormsFuncionarioDocumentacao :id_funcionario="id_funcionario" />
                 </template>
 
-                <template #3>
-                    <TabelaFuncionarioArquivos 
+                <template #arquivos>
+                    <TabelaFuncionarioArquivos
                         :id_funcionario="id_funcionario"
                     />
                 </template>
-                <template #4>
+
+                <template #outros>
                     <div class="outros">
                         <FormsFuncionarioOutrosDocumentos :id_funcionario="id_funcionario" />
-    
+
                         <TabelaFuncionarioOutrosDocumentos :id_funcionario="id_funcionario" />
                     </div>
                 </template>
@@ -38,15 +39,15 @@
                         <h2>Remuneração</h2>
 
                         <p>Remuneração: R$ {{ remuneracaoTotal }}</p>
-                        
+
                         <TabelaFuncionarioRemuneracao :id_funcionario="id_funcionario" />
                     </div>
                 </template> -->
-                <template #5>
+                <template #carga-horaria>
                     <FormsFuncionarioCargaHoraria :id_funcionario="id_funcionario" />
                 </template>
 
-                <template #6>
+                <template #dependentes>
                     <TabelaFuncionarioDependente :id_funcionario="id_funcionario" />
                 </template>
             </Abas>
@@ -73,10 +74,11 @@ menuSectionStore.setComplemento("Página / Perfil")
 // const remuneracaoTotal = computed(() => remuneracaoStore.getRemuneracaoTotal)
 
 const abas = ref([
-    'Informações Pessoais', 'Endereço', 'Documentação', 
-    'Arquivos', 'Outros', 
+    'Informações Pessoais', 'Endereço', 'Documentação',
+    'Arquivos', 'Outros',
     'Carga Horária', 'Dependentes'
 ])
+const abaSelecionada = ref<string>('informacoes-pessoais')
 
 const imagemForm = ref({
     value: null,
@@ -120,7 +122,7 @@ onMounted(async () => {
     display: flex;
     flex-direction: column;
     gap: 24px;
-    
+
     @include lg {
         flex-direction: row;
         padding: 48px;
