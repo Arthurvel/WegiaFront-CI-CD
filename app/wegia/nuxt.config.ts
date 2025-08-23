@@ -45,7 +45,8 @@ export default defineNuxtConfig({
     dirs: [
       'stores',
       'interface/**/',
-      'service/**/'
+      'service/**/',
+      'constants/**/'
     ]
   },
 

@@ -24,11 +24,11 @@
                     <h2>Web Gerenciador Institucional</h2>
                 </div>
             </div>
-            <form>
+            <form @submit.prevent="enviarFormulario">
                 <Input type="text" placeholder="Usuário" icon="fas fa-user" v-model="credenciais.cpf" />
                 <Input type="password" placeholder="Senha" icon="fas fa-lock" v-model="credenciais.senha" />
-                <Butao texto="Entrar" @click-botao="enviarFormulario"/>
-            </form>        
+                <Butao texto="Entrar" type="submit" />
+            </form>
         </div>
     </div>
 </template>
@@ -91,8 +91,8 @@ const enviarFormulario = () => {
             background-repeat: no-repeat;
             background-size: cover;
             background-position: center;
-            opacity: 0.5; 
-            z-index: -1; 
+            opacity: 0.5;
+            z-index: -1;
         }
 
         img {
@@ -109,7 +109,7 @@ const enviarFormulario = () => {
 
         div > p {
             color: $color-tertiary;
-            font-family: $font-tertiary;  
+            font-family: $font-tertiary;
         }
 
         .objetivo {
@@ -133,7 +133,7 @@ const enviarFormulario = () => {
         .login-header {
             display: flex;
             align-items: center;
-            
+
             img {
                 height: 70px;
                 margin-right: 24px;

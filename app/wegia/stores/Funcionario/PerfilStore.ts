@@ -1,14 +1,8 @@
-import PerfilService from "~/service/Funcionario/PerfilService";
-import type { PerfilInterface } from "~/interface/Funcionario/Perfil/PerfilInterface";
-import type { PerfilPermissaoInterface } from "~/interface/Funcionario/Perfil/PerfilPermissaoInterface";
-import type { PerfilPermissaoSincronizarInterface } from '@/interface/Funcionario/Perfil/PerfilPermissaoSincronizarInterface'
-import type { PerfilCadastrarInterface } from '@/interface/Funcionario/Perfil/PerfilCadastrarInterface'
-
 export const usePerfilStore = defineStore('perfil', {
     state: () => {
         return {
           perfis: [] as PerfilInterface[],
-          perfilPermissao: {} as PerfilPermissaoInterface,
+          perfilPermissao: {} as PerfilInterface,
           modalNovoPerfil: false as Boolean
         }
     },
@@ -39,7 +33,7 @@ export const usePerfilStore = defineStore('perfil', {
       },
       async fetchPermissaoPerfil(id: number) {
         try {
-          const {data} = await PerfilService.permissao(id) as { data: PerfilPermissaoInterface };
+          const {data} = await PerfilService.permissao(id) as { data: PerfilInterface };
           this.perfilPermissao = data
         } catch (e) {
           throw e;

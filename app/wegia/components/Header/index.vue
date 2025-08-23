@@ -2,7 +2,7 @@
     <header>
       <img src="@/assets/img/logo_wegia.png" alt="Logo do wegia" class="logo" />
 
-      <div class="dados">
+      <div class="dados" v-if="pessoa">
         <div class="notificacoes" ref="dropdownRef">
           <div class="notificacoes-botao" @click="toggleDropdown">
             <span class="intercorrencias">Intercorrências</span>
@@ -49,7 +49,7 @@
           <img src="@/assets/img/sem_foto.png" alt="Foto de perfil" />
           <div >
             <span class="nome">{{ pessoa.nome }}</span>
-            <span class="cargo">Cargo</span>
+            <span class="cargo">{{ pessoa?.funcionario?.perfil?.cargo ?? "Sem cargo" }}</span>
           </div>
           <i class="fas fa-chevron-down"></i>
         </div>
