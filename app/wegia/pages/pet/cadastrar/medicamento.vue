@@ -15,3 +15,9 @@ menuSectionStore.setTitulo("Cadastrar Medicamento")
 menuSectionStore.setComplemento("")
 
 </script>
+
+
+<style lang="scss">
+
+
+</style>
