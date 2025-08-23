@@ -1,4 +1,4 @@
-import type { PetInterface } from "./petInterface";
+import type { PetInterface } from "./PetInterface";
 
 export interface PetPaginacaoInterface {
     items: PetInterface[];

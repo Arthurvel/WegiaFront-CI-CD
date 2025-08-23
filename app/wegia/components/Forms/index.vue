@@ -1,6 +1,6 @@
 <template>
 
-  <SectionSimplesForm :titulo=titulo @enviar-formulario="enviar" class="forms">
+  <SectionSimplesForm :titulo=titulo :bloqueado="bloqueado" @enviar-formulario="enviar" class="forms">
       <section :class="sectionClass">
           <Input
               v-for="(item, index2) in formulario.itens"
@@ -13,7 +13,7 @@
               :label="item.label"
               :opcoes="item.opcoes"
               :storeOpcoes="item.storeOpcoes"
-              :desabilitado="item.desabilitado"
+              :desabilitado="item.desabilitado || bloqueado"
               :obrigatorio="item.obrigatorio"
               v-model="item.value"
           />
@@ -35,7 +35,8 @@ defineProps({
     required: true
   },
   titulo: String,
-  sectionClass: String
+  sectionClass: String,
+  bloqueado: Boolean
 })
 
   const emit = defineEmits(['enviarFormulario']);

@@ -5,12 +5,12 @@
                 {{ label }}
                 <span v-if="obrigatorio">*</span>
             </label>
-    
+
             <div class="select-container">
-                <select v-model="selectedValue" @change="selectChange" :disabled="bloqueado" :class="{'bloqueado': bloqueado}">
+                <select v-model="selectedValue" @change="selectChange" :disabled="desabilitado" :class="{'bloqueado': desabilitado}">
                     <option value="">Selecionar</option>
-                    <option 
-                        v-for="o in opcoesLocal" 
+                    <option
+                        v-for="o in opcoesLocal"
                         :key="o.value"
                         :value="o.value"
                     >
@@ -20,7 +20,7 @@
                 <i class="fas fa-chevron-down dropdown-icon"></i>
                 <i v-if="storeOpcoes?.abrirModal && storeOpcoes?.abrirModal?.length" class="fas fa-plus add-icon" @click="abrirModal"></i>
             </div>
-    
+
         </div>
         <p v-if="erro" class="erro">{{ erro }}</p>
     </div>
@@ -34,7 +34,7 @@ const props = defineProps({
     obrigatorio: Boolean,
     erro: String,
     storeOpcoes: Object,
-    bloqueado: {
+    desabilitado: {
         type: Boolean,
         default: false
     },
@@ -45,7 +45,7 @@ const props = defineProps({
 const emit = defineEmits(['update:modelValue', 'select-change']);
 const opcoesLocal = computed(() => {
     let opt;
-    if (props.storeOpcoes && props.storeOpcoes.action) {
+    if (props.storeOpcoes && props.storeOpcoes.stateProp) {
         const { store, stateProp } = props.storeOpcoes;
 
         opt =  store()[stateProp]
@@ -62,7 +62,7 @@ const selectChange = (event: Event) => {
 }
 
 onMounted(async () => {
-    if (props.storeOpcoes) {
+    if (props.storeOpcoes && props.storeOpcoes.action) {
         const { store, action } = props.storeOpcoes;
 
         await store()[action]()
@@ -93,7 +93,7 @@ const abrirModal = () => {
         align-items: flex-start;
         display: flex;
         flex-direction: column;
-        
+
         @include md {
             align-items: center;
             flex-direction: row;
@@ -104,7 +104,7 @@ const abrirModal = () => {
             color: $color-octonary;
             display: block;
             margin-bottom: 8px;
-            
+
             @include md {
               width: 136px;
             }
@@ -119,7 +119,7 @@ const abrirModal = () => {
             display: flex;
             position: relative;
             width: 100%;
-            
+
             select {
                 appearance: none;
                 background-color: $color-tertiary;
@@ -129,7 +129,7 @@ const abrirModal = () => {
                 font-size: 16px;
                 height: 48px;
                 padding: 0 16px;
-                padding-right: 40px; 
+                padding-right: 40px;
                 transition: border 0.2s, box-shadow 0.2s;
                 width: 100%;
 
@@ -168,7 +168,7 @@ const abrirModal = () => {
             }
         }
     }
-    
+
     .erro {
         color: $color-error;
     }

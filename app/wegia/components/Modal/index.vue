@@ -29,7 +29,7 @@ const fechar = () =>  {
     height: 100vh;
     left: 0px;
     overflow: auto;
-    position: absolute;
+    position: fixed;
     top: 0px;
     width: 100vw;
     z-index: 99999;

@@ -1,5 +1,5 @@
 import type { MedicamentoPetInterface } from "~/interface/Pet/medicamentoPetInterface";
-import type { PetPaginacaoInterface } from "~/interface/Pet/petPaginacaoInterface";
+import type { PetPaginacaoInterface } from "~/interface/Pet/PetPaginacaoInterface";
 import MedicamentoPetService from "~/service/MedicamentoPetService";
 
 export const useMedicamentoPetStore = defineStore('medicamentoPet', {
