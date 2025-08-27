@@ -23,11 +23,11 @@ export const useDependenteStore = defineStore('dependente', {
         getModalTipo: (state) => state.modalTipo,
     },
     actions: {
-      async fetchDependentes(id_funcionario: number, params = {}) {
+      async fetchDependentes(id_pessoa: number, params = {}) {
         try {
           const queryString = new URLSearchParams(params).toString();
 
-          const {data} = await FuncionarioService.buscarDependentes(id_funcionario, queryString) as { data: FuncionarioDependentePaginacaoInterface };
+          const {data} = await FuncionarioService.buscarDependentes(id_pessoa, queryString) as { data: FuncionarioDependentePaginacaoInterface };
           this.dependentes = data
         } catch (e) {
           console.log(e)
@@ -79,7 +79,7 @@ export const useDependenteStore = defineStore('dependente', {
       setModal() {
         this.modal = !this.modal
       },
-      
+
       setModalTipoDependente() {
         this.modalTipo = !this.modalTipo
       }

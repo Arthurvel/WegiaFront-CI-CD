@@ -1,12 +1,12 @@
 <template>
 
-<SectionTabelaFiltroPaginacao 
+<SectionTabelaFiltroPaginacao
     :cabecalhos="[
-        { nome: 'Nome', chave: 'nome' },
-        { nome: 'Cpf', chave: 'cpf' },
-        { nome: 'Parentesco', chave: 'parentesco' },
-        { nome: 'Ação', chave: 'acao' }
-    ]" 
+        { nome: 'Nome', chave: 'nome', ordenavel: true },
+        { nome: 'Cpf', chave: 'cpf', ordenavel: true },
+        { nome: 'Parentesco', chave: 'parentesco', ordenavel: true },
+        { nome: 'Ação', chave: 'acao', ordenavel: false}
+    ]"
     :linhas="dependentes"
     :acao="['deletar', 'editar']"
     :orderBy="orderBy"
@@ -16,6 +16,7 @@
     :ultimaPagina="ultimaPagina"
     :totalItens="totalItens"
     :textoBotao="textoBotao"
+    :botaoAparecer="pessoaStore.possuiPermissao(Permissao.CRIAR_DEPENDENTE_FUNCIONARIO)"
     @click-botao="dependenteStore.setModal"
     @excluir="excluir"
     @editar="editar"
@@ -23,12 +24,15 @@
     @update:buscar="buscar = $event"
     @update:itens-por-pagina="itensPorPagina = $event"
     @update:order-by="orderBy = $event"
+    v-if="pessoaStore.possuiPermissao(Permissao.VISUALIZAR_DEPENDENTE_FUNCIONARIO)"
 />
+
 
 <ModalCadastrarFuncionarioDependente
     @fechar-modal="dependenteStore.setModal"
-    :id_funcionario="id_funcionario"
-    v-if="modal"
+    @enviado="buscarDependentes"
+    :id_pessoa="pessoaStore?.getPessoa?.id_pessoa"
+    v-if="modal && pessoaStore?.getPessoa?.id_pessoa"
 />
 
 </template>
@@ -45,6 +49,8 @@ const props = defineProps({
 const router = useRouter();
 const alertStore = useAlertStore()
 const dependenteStore = useDependenteStore()
+const pessoaStore = usePessoaStore()
+
 const dependentes = computed(() =>  {
     const items = dependenteStore.getDependentes.items
 

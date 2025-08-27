@@ -1,5 +1,6 @@
 <template>
-    <div class="cadastrar-medicamento">
+    <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.CRIAR_MEDICAMENTO)">Você não possui permissão!</h2>
+    <div class="cadastrar-medicamento" v-else>
 
         <FormsPetMedicamento/>
 
@@ -8,7 +9,7 @@
 
 <script setup lang="ts">
 
-
+const pessoaStore = usePessoaStore()
 const menuSectionStore = useMenuSectionStore()
 
 menuSectionStore.setTitulo("Cadastrar Medicamento")

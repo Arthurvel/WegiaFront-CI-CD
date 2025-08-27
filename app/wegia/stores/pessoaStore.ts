@@ -8,7 +8,8 @@ export const usePessoaStore = defineStore('pessoa', {
             pessoa: {} as PessoaInterface | null,
             pessoaPorCpf: {} as PessoaInterface,
             pessoaCadastrada: {} as PessoaInterface,
-            pessoaParaFiltro: [] as PessoaInterface[]
+            pessoaParaFiltro: [] as PessoaInterface[],
+            carregandoMe: true,
         }
     },
     getters: {
@@ -21,6 +22,7 @@ export const usePessoaStore = defineStore('pessoa', {
           texto: p.nome
         }
       }),
+      getCarregandoMe: (state) => state.carregandoMe
     },
     actions: {
       async fetchPessoa(body) {
@@ -34,11 +36,14 @@ export const usePessoaStore = defineStore('pessoa', {
       },
       async fetchMe(withParam: String = '') {
         try {
+          this.carregandoMe = true
           const { data } = await PessoaService.getMe(withParam) as { data: PessoaInterface };
           this.pessoa = data
         } catch (e) {
           console.log(e)
           throw e;
+        } finally {
+          this.carregandoMe = false
         }
       },
       async fetchPorCpf(cpf: string) {

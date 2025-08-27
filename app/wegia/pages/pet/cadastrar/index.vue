@@ -1,5 +1,6 @@
 <template>
-    <div class="cadastrar-pet">
+    <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.CRIAR_PET)">Você não possui permissão!</h2>
+    <div class="cadastrar-pet" v-else>
 
         <FormsPet
             @enviar-form="cadastrar"
@@ -13,6 +14,7 @@
 import { enviarCadastroPet } from '~/forms/pet/cadastrarPet';
 
 const menuSectionStore = useMenuSectionStore()
+const pessoaStore = usePessoaStore()
 
 menuSectionStore.setTitulo("Cadastrar Pet")
 menuSectionStore.setComplemento("Digite o identificador do pet")

@@ -13,8 +13,8 @@
               :id="'checkbox-' + opcao.value"
               :checked="modelValue?.split(',').includes(opcao.value.toString())"
               @change="onCheckboxChange(opcao.value)"
-              :disabled="bloqueado"
-              :class="{'bloqueado': bloqueado}"
+              :disabled="bloqueado || desabilitado"
+              :class="{'bloqueado': bloqueado || desabilitado}"
             />
             <label :for="'checkbox-' + opcao.value">{{ opcao.texto }}</label>
           </div>
@@ -31,6 +31,10 @@ const props = defineProps({
     label: String,
     obrigatorio: Boolean,
     erro: String,
+    desabilitado: {
+      type: Boolean,
+      default: false
+    },
     bloqueado: {
       type: Boolean,
       default: false

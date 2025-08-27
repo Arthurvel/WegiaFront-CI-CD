@@ -2,7 +2,7 @@
 
 <Modal @fechar-modal="fecharModal">
 
-    <BreadCrumbTimeLine 
+    <BreadCrumbTimeLine
             :steps=etapas
             :currentStep="etapaAtual"
             @navigate="handleStepChange"
@@ -11,34 +11,34 @@
         <div class="form-container">
 
             <div class="formularios">
-                
-                <FormsVariasSessoes 
+
+                <FormsVariasSessoes
                     v-if="etapaAtual == 1"
                     :formulario="primeiroForm"
                     @enviarFormulario="enviarPrimeiroFormulario"
                 />
-    
-                <FormsVariasSessoes 
+
+                <FormsVariasSessoes
                     v-if="etapaAtual == 2"
                     :formulario="segundoForm"
                     @enviarFormulario="enviarSegundoFormulario"
                 />
 
-                <FormsVariasSessoes 
+                <FormsVariasSessoes
                     v-if="etapaAtual == 3"
                     :formulario="terceiroForm"
                     @enviarFormulario="enviarTerceiroFormulario"
                 />
             </div>
-            
+
         </div>
 
 </Modal>
 
-<ModalCadastrarBaseCadastroTexto 
+<ModalCadastrarBaseCadastroTexto
     v-if="modalAbertoTipo"
-    texto="Cadastre um novo parentesco" 
-    @enviar-modal="enviarTipo" 
+    texto="Cadastre um novo parentesco"
+    @enviar-modal="enviarTipo"
     @fechar-modal="dependenteStore.setModalTipoDependente"
 />
 
@@ -49,13 +49,13 @@
 import { cadastrarDependenteParentesco, cadastrarDependenteCPF, cadastrarDependenteDocumento, enviarDependenteCPF, enviarDependenteDocumento, enviarDependente } from '~/forms/Pessoa/cadastrarDependente';
 
 const props = defineProps({
-    id_funcionario: {
+    id_pessoa: {
         type: Number,
         required: true
     }
 })
 
-const emit = defineEmits(['fechar-modal'])
+const emit = defineEmits(['fechar-modal', 'enviado'])
 
 const pessoaStore = usePessoaStore()
 const dependenteStore = useDependenteStore()
@@ -93,19 +93,20 @@ const enviarPrimeiroFormulario = async () => {
 const enviarSegundoFormulario = async () => {
     if(!segundoForm[0].itens[0].desabilitado) {
         const data = await enviarDependenteDocumento(segundoForm)
-        
+
         if(!data.enviado) return
     }
-    
+
     return etapaAtual.value++
-    
+
 }
 
 const enviarTerceiroFormulario = async () => {
-    const data = await enviarDependente(terceiroForm, pessoaStore.getPessoaPorCpf.id_pessoa, props.id_funcionario)
+    const data = await enviarDependente(terceiroForm, pessoaStore.getPessoaPorCpf.id_pessoa, props.id_pessoa)
 
     if(!data.enviado) return
 
+    emit('enviado')
     fecharModal()
 }
 

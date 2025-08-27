@@ -1,12 +1,12 @@
 <template>
-    <FormsEditarBlock :formulario="formulario" @enviarFormulario="enviar" >
+    <FormsEditarBlock :formulario="formulario" @enviarFormulario="enviar" :permissaoEditar="pessoaStore.possuiPermissao(Permissao.CRIAR_QUADRO_HORARIO_FUNCIONARIO)">
 
         <template #antesFormulario>
             <div class="carga-horaria">
                 <span>Carga horária diária: {{ cargaHoraria.carga_horaria }}</span>
                 <span>Carga horária semanal: {{ cargaHoraria.total }}</span>
             </div>
-            
+
         </template>
 
     </FormsEditarBlock>
@@ -24,11 +24,12 @@ const props = defineProps({
 })
 
 const cargaHorariaStore = useCargaHorariaStore()
+const pessoaStore = usePessoaStore()
 
 const formulario = ref(cargaHorariaForm)
 
 const cargaHoraria = computed(() => cargaHorariaStore.getCargaHoraria)
- 
+
 const enviar = async () => {
     await enviarCargaHoraria(formulario.value, props.id_funcionario)
 }

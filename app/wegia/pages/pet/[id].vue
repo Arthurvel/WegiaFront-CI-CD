@@ -1,6 +1,6 @@
 <template>
-
-   <div class="pet-id">
+    <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUALIZAR_PET)">Você não possui permissão!</h2>
+    <div class="pet-id" v-else>
         <Loading v-if="loading" class="loading" />
         <Abas v-model="abaAberta" :tabs="abas" v-else >
             <template #pet>

@@ -1,5 +1,6 @@
 <template>
-  <div class="permissao">
+  <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUALIZAR_PERMISSAO)">Você não possui permissão!</h2>
+  <div class="permissao" v-else>
     <section>
       <InputSelect
         v-model="perfil"
@@ -20,6 +21,7 @@
           v-if="!loading"
           :sectionClass="`forms-permissao`"
           :formulario="formularioDaAba"
+          :bloqueado="!pessoaStore.possuiPermissao(Permissao.VINCULAR_PERMISSAO)"
           @enviarFormulario="enviarForm"
         />
 
@@ -44,6 +46,7 @@ const permissao = ref<FormularioCompletoInterface[]>(permissaoForm)
 const menuSectionStore = useMenuSectionStore()
 const perfilStore = usePerfilStore()
 const permissaoStore = usePermissaoStore()
+const pessoaStore = usePessoaStore()
 const alertStore = useAlertStore()
 
 menuSectionStore.setTitulo("Permissão")
@@ -95,17 +98,20 @@ watch([perfil], async ([newValue]) => {
   loading.value = true
   await perfilStore.fetchPermissaoPerfil(Number(newValue))
 
-  const idsSelecionados = perfilStore.perfilPermissao.permissoes.map(p => p.id_permissao.toString())
+  const idsSelecionados = perfilStore?.perfilPermissao?.permissoes?.map(p => p.id_permissao.toString())
 
-  permissao.value.forEach(grupo => {
-    grupo.itens.forEach(item => {
-      const opcoesDaCategoria = item?.opcoes?.map(op => op.value.toString())
-      if (opcoesDaCategoria && item) {
-        const selecionados = idsSelecionados.filter(id => opcoesDaCategoria.includes(id))
-        item.value = selecionados.join(",")
-      }
+  if(idsSelecionados) {
+    permissao.value.forEach(grupo => {
+      grupo.itens.forEach(item => {
+        const opcoesDaCategoria = item?.opcoes?.map(op => op.value.toString())
+        if (opcoesDaCategoria && item) {
+          const selecionados = idsSelecionados.filter(id => opcoesDaCategoria.includes(id))
+          item.value = selecionados.join(",")
+        }
+      })
     })
-  })
+
+  }
 
   loading.value = false
 })

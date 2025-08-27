@@ -1,76 +1,76 @@
 <template>
-    <section class="funcionario">
+        <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUALIZAR_FUNCIONARIO)">Você não possui permissão!</h2>
+        <section class="funcionario" v-else>
 
-        <ListaDeDados
-            titulo="Funcionarios"
-            class="lista-de-funcionario"
-        >
-            <FiltroFuncionario
-                :itensPorPaginaArray="itensPorPaginaArray"
-                :itensPorPagina="itensPorPagina"
-                :busca="buscar"
-                :orderByArray="cabecalho"
-                :orderBy="orderBy"
-                :tipoOrderBy="tipoOrderBy"
-                :situacaoArray="situacoes"
-                :situacao="situacao"
-                @atualizar-filtros="atualizarFiltrosMobile"
-                class="filtro-mobile"
-            />
-
-            <div class="filtros">
-
-                <InputSelect
-                    v-model="situacao"
-                    :opcoes="situacoes"
-                    @select-change="buscarFuncionarios"
+            <ListaDeDados
+                titulo="Funcionarios"
+                class="lista-de-funcionario"
+            >
+                <FiltroFuncionario
+                    :itensPorPaginaArray="itensPorPaginaArray"
+                    :itensPorPagina="itensPorPagina"
+                    :busca="buscar"
+                    :orderByArray="cabecalho"
+                    :orderBy="orderBy"
+                    :tipoOrderBy="tipoOrderBy"
+                    :situacaoArray="situacoes"
+                    :situacao="situacao"
+                    @atualizar-filtros="atualizarFiltrosMobile"
+                    class="filtro-mobile"
                 />
 
-                <div class="filtro-busca">
-                    <InputText
-                        v-model="buscar"
-                        placeholder="Search"
-                    />
-                    <Butao texto="Filtrar" @click-botao="buscarFuncionarios" />
-                </div>
-            </div>
+                <div class="filtros">
 
-            <Loading v-if="isLoading" />
-
-            <Tabela
-                v-else
-                :cabecalhos="cabecalho"
-                :linhas="funcionarios"
-                :orderBy="orderBy"
-                :tipoOrderBy="tipoOrderBy"
-                @atualizar-orderBy="atualizarOrderBy"
-                @click-linha="navegarParaFuncionario"
-            />
-
-            <div class="paginacao">
-                <p>{{ paginacaoTexto }}</p>
-
-                <div class="paginador">
-                    <Paginador
-                        :paginaAtual=paginaAtual
-                        :ultimaPagina=ultimaPagina
-                        @atualizar-pagina="atualizarPaginaAtual"
-                    />
-                </div>
-
-                <div class="select-itens">
                     <InputSelect
+                        v-model="situacao"
+                        :opcoes="situacoes"
                         @select-change="buscarFuncionarios"
-                        v-model="itensPorPagina"
-                        :opcoes="itensPorPaginaArray"
                     />
-                    <span>Itens Por Página</span>
+
+                    <div class="filtro-busca">
+                        <InputText
+                            v-model="buscar"
+                            placeholder="Search"
+                        />
+                        <Butao texto="Filtrar" @click-botao="buscarFuncionarios" />
+                    </div>
                 </div>
-            </div>
-        </ListaDeDados>
 
-    </section>
+                <Loading v-if="isLoading" />
 
+                <Tabela
+                    v-else
+                    :cabecalhos="cabecalho"
+                    :linhas="funcionarios"
+                    :orderBy="orderBy"
+                    :tipoOrderBy="tipoOrderBy"
+                    @atualizar-orderBy="atualizarOrderBy"
+                    @click-linha="navegarParaFuncionario"
+                />
+
+                <div class="paginacao">
+                    <p>{{ paginacaoTexto }}</p>
+
+                    <div class="paginador">
+                        <Paginador
+                            :paginaAtual=paginaAtual
+                            :ultimaPagina=ultimaPagina
+                            @atualizar-pagina="atualizarPaginaAtual"
+                        />
+                    </div>
+
+                    <div class="select-itens">
+                        <InputSelect
+                            @select-change="buscarFuncionarios"
+                            v-model="itensPorPagina"
+                            :opcoes="itensPorPaginaArray"
+                        />
+                        <span>Itens Por Página</span>
+                    </div>
+                </div>
+            </ListaDeDados>
+
+        </section>
 </template>
 
 <script setup lang="ts">
@@ -81,6 +81,7 @@ const router = useRouter();
 const menuSectionStore = useMenuSectionStore()
 const funcionarioStore = useFuncionarioStore()
 const situacaoStore = useSituacaoStore()
+const pessoaStore = usePessoaStore()
 
 const itensPorPaginaArray = ref([
     {texto: '10', value: 10},

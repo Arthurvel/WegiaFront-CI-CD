@@ -11,12 +11,13 @@
         id="fileInput"
         class="hidden-input"
         :accept="mimeTypes"
+        :disabled="semPermissao"
         @change="previewImage"
       />
 
       <p class="erro" v-if="erro">{{ erro }}</p>
 
-      <label for="fileInput">Escolher Foto</label>
+      <label for="fileInput" v-if="!semPermissao">Escolher Foto</label>
 
       <slot name="embaixoImagem" ></slot>
     </div>
@@ -24,11 +25,14 @@
 
 <script setup lang="ts">
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   modelValue: File | string | null
   erro?: string
   mimeType?: string
-}>()
+  semPermissao?: boolean
+}>(), {
+  semPermissao: false
+})
 
 const emit = defineEmits(['update:modelValue'])
 

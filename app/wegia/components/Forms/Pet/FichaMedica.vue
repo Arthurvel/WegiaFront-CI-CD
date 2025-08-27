@@ -6,7 +6,7 @@
               @enviarFormulario="enviar"
             >
               <template #botao v-if="ficha">
-                  <Butao class="botao" :class="botaoEditar" :texto="botaoEditar" @click-botao="toggleEditar" />
+                  <Butao class="botao" :class="botaoEditar" :texto="botaoEditar" @click-botao="toggleEditar" v-if="pessoaStore.possuiPermissao(Permissao.ATUALIZAR_PET)" />
               </template>
             </Forms>
 
@@ -23,6 +23,8 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits(['atualizar-infos'])
+
+const pessoaStore = usePessoaStore()
 
 const formulario = reactive(cadastrarFichaPet)
 

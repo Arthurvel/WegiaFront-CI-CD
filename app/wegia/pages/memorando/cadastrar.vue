@@ -1,5 +1,6 @@
 <template>
-  <div class="memorando-cadastrar">
+  <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.CRIAR_MEMORANDO)">Você não possui permissão!</h2>
+  <div class="memorando-cadastrar" v-else>
     <Forms
       v-if="!loading"
       :formulario="formulario"
@@ -16,13 +17,14 @@ import { cadastrarMemorando, enviarCadastarMemorando } from '@/forms/Memorando/C
 import { limparCampos } from '@/utils/FormDataTransform'
 
 const funcionarioStore = useFuncionarioStore()
+const pessoaStore = usePessoaStore()
 const alertStore = useAlertStore()
 
 const loading = ref(true)
 const formulario = ref(cadastrarMemorando)
 
 const params = {
-  permissao: 'Criar Memorando'
+  permissao: Permissao.CRIAR_DESPACHO
 }
 
 const fetchFuncionarios = async () => {

@@ -1,9 +1,10 @@
 <template>
-    <div class="funcionario-id">
+    <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUALIZAR_FUNCIONARIO)">Você não possui permissão!</h2>
+    <div class="funcionario-id" v-else>
         <aside>
-            <InputFileComVisualizacao v-model="imagemForm.value" :mimeType="imagemForm.mimeType" :erro="imagemForm.erro" >
+            <InputFileComVisualizacao v-model="imagemForm.value" :mimeType="imagemForm.mimeType" :erro="imagemForm.erro" :semPermissao="!pessoaStore.possuiPermissao(Permissao.ATUALIZAR_FUNCIONARIO)" >
                 <template #embaixoImagem>
-                    <Butao texto="Atualizar" class="botao-atualizar-imagem" @click-botao="salvarImagem"/>
+                    <Butao texto="Atualizar" class="botao-atualizar-imagem" @click-botao="salvarImagem" v-if="pessoaStore.possuiPermissao(Permissao.ATUALIZAR_FUNCIONARIO)"/>
                 </template>
             </InputFileComVisualizacao>
 
@@ -14,15 +15,15 @@
             <Loading v-if="isLoading" class="loading" />
             <Abas v-model="abaSelecionada" :tabs="abas" v-else >
                 <template #informacoes-pessoais>
-                    <FormsFuncionarioInformacoesPessoais :id_funcionario="id_funcionario" />
+                    <FormsFuncionarioInformacoesPessoais :id_funcionario="id_funcionario" :permissaoEditar=pessoaStore.possuiPermissao(Permissao.ATUALIZAR_FUNCIONARIO) />
                 </template>
 
                 <template #endereco>
-                    <FormsFuncionarioEndereco :id_funcionario="id_funcionario" />
+                    <FormsFuncionarioEndereco :id_funcionario="id_funcionario" :permissaoEditar=pessoaStore.possuiPermissao(Permissao.ATUALIZAR_FUNCIONARIO) />
                 </template>
 
                 <template #documentacao>
-                    <FormsFuncionarioDocumentacao :id_funcionario="id_funcionario" />
+                    <FormsFuncionarioDocumentacao :id_funcionario="id_funcionario" :permissaoEditar=pessoaStore.possuiPermissao(Permissao.ATUALIZAR_FUNCIONARIO) />
                 </template>
 
                 <template #arquivos>
@@ -35,7 +36,7 @@
                     <div class="outros">
                         <FormsFuncionarioOutrosDocumentos :id_funcionario="id_funcionario" />
 
-                        <TabelaFuncionarioOutrosDocumentos :id_funcionario="id_funcionario" />
+                        <TabelaFuncionarioOutrosDocumentos :id_funcionario="id_funcionario" v-if="pessoaStore.possuiPermissao(Permissao.VISUALIZAR_OUTRAS_INFORMACOES_FUNCIONARIO)" />
                     </div>
                 </template>
                 <!-- <template #5>
@@ -48,10 +49,14 @@
                     </div>
                 </template> -->
                 <template #carga-horaria>
-                    <FormsFuncionarioCargaHoraria :id_funcionario="id_funcionario" />
+                    <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUALIZAR_QUADRO_HORARIO_FUNCIONARIO)">Você não possui permissão de visualizar!</h2>
+
+                    <FormsFuncionarioCargaHoraria :id_funcionario="id_funcionario" v-else />
                 </template>
 
                 <template #dependentes>
+                    <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUALIZAR_DEPENDENTE_FUNCIONARIO)">Você não possui permissão de visualizar!</h2>
+
                     <TabelaFuncionarioDependente :id_funcionario="id_funcionario" />
                 </template>
             </Abas>
@@ -85,7 +90,9 @@ const abas = ref([
     'Carga Horária', 'Dependentes'
 ])
 const abaSelecionada = ref<string>('informacoes-pessoais')
-const imagemForm = ref({
+const imagemForm = ref<
+    { value: string | File | null, erro: string, mimeType: string }
+>({
     value: null,
     erro: '',
     mimeType: 'png|jpg|jpeg'

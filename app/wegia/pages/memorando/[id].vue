@@ -1,33 +1,40 @@
 <template>
-  <div class="historico-id" v-if="!loading">
-    <h2>{{memorando.titulo}}</h2>
+  <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.CRIAR_DESPACHO)">Você não possui permissão!</h2>
+  <div v-else>
+    <div class="historico-id" v-if="!loading">
+      <h2>{{memorando.titulo}}</h2>
 
-    <button @click="mostrar = !mostrar" class="toggle-historico">
-      {{ mostrar ? 'Ocultar Histórico' : 'Visualizar Histórico' }}
-    </button>
+      <button @click="mostrar = !mostrar" class="toggle-historico">
+        {{ mostrar ? 'Ocultar Histórico' : 'Visualizar Histórico' }}
+      </button>
 
-    <transition-group name="fade" tag="div" class="cards-container" v-if="mostrar">
-      <CardMemorandoHistorico
-        v-for="m in memorando?.despachos"
-        :key="m.id_despacho"
-        :remetente="m.remetente"
-        :destinatario="m.destinatario"
-        :texto="m.texto"
-        :data="m.data"
-        :anexos="m.anexos"
-      />
-    </transition-group>
+      <transition-group name="fade" tag="div" class="cards-container" v-if="mostrar">
+        <CardMemorandoHistorico
+          v-for="m in memorando?.despachos"
+          :key="m.id_despacho"
+          :remetente="m.remetente"
+          :destinatario="m.destinatario"
+          :texto="m.texto"
+          :data="m.data"
+          :anexos="m.anexos"
+        />
+      </transition-group>
 
-    <Forms
-      v-if="memorandoAparecer"
-      :formulario="formulario"
-      @enviarFormulario="enviarForm"
-    />
+      <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.CRIAR_DESPACHO)">Você não possui permissão de despachante!</h2>
+      <div v-else>
+        <Forms
+          v-if="memorandoAparecer"
+          :formulario="formulario"
+          @enviarFormulario="enviarForm"
+        />
 
-    <h2 v-else style="text-align: center">Você não é o destinatario atual do memorando, não é possivel preencher o formulario!</h2>
+        <h2 v-else style="text-align: center">Você não é o destinatario atual do memorando, não é possivel preencher o formulario!</h2>
+      </div>
+
+    </div>
+
+    <Loading v-else />
   </div>
-
-  <Loading v-else />
 </template>
 
 <script setup lang="ts">
@@ -59,13 +66,13 @@ const memorandoAparecer = computed(() => {
     return parseDataBrasileira(atual.data) > parseDataBrasileira(maisRecente.data) ? atual : maisRecente;
   });
 
-  mostrar.value = ultimoDespacho.id_destinatario != pessoaStore.getPessoa.id_pessoa
+  mostrar.value = ultimoDespacho.id_destinatario != pessoaStore?.getPessoa?.id_pessoa
 
-  return ultimoDespacho.id_destinatario === pessoaStore.getPessoa.id_pessoa
+  return ultimoDespacho.id_destinatario === pessoaStore?.getPessoa?.id_pessoa
 })
 
 const params = {
-  permissao: 'Criar Memorando'
+  permissao: Permissao.CRIAR_DESPACHO
 }
 
 const enviarForm = async () => {

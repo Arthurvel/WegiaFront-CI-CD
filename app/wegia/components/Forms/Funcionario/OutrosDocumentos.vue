@@ -2,6 +2,7 @@
     <FormsEditarBlock
         :formulario="formulario"
         @enviarFormulario="enviarFormulario"
+        :permissaoEditar=pessoaStore.possuiPermissao(Permissao.ATUALIZAR_FUNCIONARIO)
     />
 
     <ModalCadastrarSituacao v-if="modalSituacaoAberto" />
@@ -22,6 +23,7 @@ const props = defineProps({
 const funcionarioStore = useFuncionarioStore()
 const situacaoStore = useSituacaoStore()
 const perfilStore = usePerfilStore()
+const pessoaStore = usePessoaStore()
 
 const funcionario = computed(() => funcionarioStore.getFuncionario)
 

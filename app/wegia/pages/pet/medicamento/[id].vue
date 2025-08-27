@@ -1,5 +1,6 @@
 <template>
-  <div class="atualizar-medicamento">
+  <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUALIZAR_MEDICAMENTO)">Você não possui permissão!</h2>
+  <div class="atualizar-medicamento" v-else>
 
       <FormsPetMedicamento
         :medicamento=medicamento
@@ -16,6 +17,7 @@
 const route = useRoute()
 const menuSectionStore = useMenuSectionStore()
 const petMedicamentoStore = usePetMedicamentoStore()
+const pessoaStore = usePessoaStore()
 
 const id = Number(route.params.id)
 
