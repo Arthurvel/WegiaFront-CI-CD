@@ -1,45 +1,46 @@
 <template>
-    <div class="cadastrar-funcionario">
-        <BreadCrumbTimeLine
-            :steps=etapas
-            :currentStep="etapaAtual"
-            @navigate="handleStepChange"
-        />
-
-        <div class="form-container">
-
-            <InputFileComVisualizacao
-                v-model="imagemForm.value"
-                :erro="imagemForm.erro"
-                :mimeType="imagemForm.mimeType"
-                v-if="etapaAtual == 2"
+        <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.CRIAR_FUNCIONARIO)">Você não possui permissão!</h2>
+        <div class="cadastrar-funcionario" v-else>
+            <BreadCrumbTimeLine
+                :steps=etapas
+                :currentStep="etapaAtual"
+                @navigate="handleStepChange"
             />
 
-            <div class="formularios">
+            <div class="form-container">
 
-                <FormsVariasSessoes
-                    v-if="etapaAtual == 1"
-                    :titulo="titulo"
-                    :formulario="primeiroForm"
-                    @enviarFormulario="enviarPrimeiroFormulario"
-                />
-
-                <FormsVariasSessoes
+                <InputFileComVisualizacao
+                    v-model="imagemForm.value"
+                    :erro="imagemForm.erro"
+                    :mimeType="imagemForm.mimeType"
                     v-if="etapaAtual == 2"
-                    :titulo="titulo"
-                    :formulario="segundoForm"
-                    @enviarFormulario="enviarSegundoFormulario"
                 />
+
+                <div class="formularios">
+
+                    <FormsVariasSessoes
+                        v-if="etapaAtual == 1"
+                        :titulo="titulo"
+                        :formulario="primeiroForm"
+                        @enviarFormulario="enviarPrimeiroFormulario"
+                    />
+
+                    <FormsVariasSessoes
+                        v-if="etapaAtual == 2"
+                        :titulo="titulo"
+                        :formulario="segundoForm"
+                        @enviarFormulario="enviarSegundoFormulario"
+                    />
+                </div>
+
             </div>
 
+            <ModalCadastrarSituacao v-if="modalSituacaoAberto" />
+            <ModalCadastrarFuncionarioPerfil
+                v-if="modalPerfil"
+                @fechar-modal="perfilStore.toggleModalNovoPerfil"
+            />
         </div>
-
-        <ModalCadastrarSituacao v-if="modalSituacaoAberto" />
-        <ModalCadastrarFuncionarioPerfil
-            v-if="modalPerfil"
-            @fechar-modal="perfilStore.toggleModalNovoPerfil"
-        />
-    </div>
 </template>
 
 <script setup lang="ts">
@@ -50,6 +51,7 @@ const router = useRouter();
 const menuSectionStore = useMenuSectionStore()
 const situacaoStore = useSituacaoStore()
 const perfilStore = usePerfilStore()
+const pessoaStore = usePessoaStore()
 
 menuSectionStore.setTitulo("Cadastrar")
 menuSectionStore.setComplemento("Digite seu CPF")
@@ -94,7 +96,6 @@ const enviarSegundoFormulario = async () => {
 
 const handleStepChange = (index: number) => {
     if(index + 1 <= etapaAtual.value) etapaAtual.value = index + 1
-
 }
 
 </script>

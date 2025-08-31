@@ -1,5 +1,6 @@
 <template>
-  <section class="pet-atendimento">
+  <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUALIZAR_PET_ATENDIMENTO)">Você não possui permissão!</h2>
+  <section class="pet-atendimento" v-else>
 
       <ListaDeDados
           titulo="Pets"
@@ -10,6 +11,7 @@
             <Butao
               texto="Cadastrar Atendimento"
               @click-botao="toggleNovoAtendimento"
+              v-if="pessoaStore.possuiPermissao(Permissao.CRIAR_PET_ATENDIMENTO)"
             />
           </div>
 
@@ -76,7 +78,7 @@ const props = defineProps<{
   id_ficha_medica: number
 }>()
 
-const alertStore = useAlertStore()
+const pessoaStore = usePessoaStore()
 const fichaMedicaStore = useFichaMedicaStore()
 
 const atendimentos = computed(() => fichaMedicaStore.getAtendimentos)

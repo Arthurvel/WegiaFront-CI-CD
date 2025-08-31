@@ -1,17 +1,17 @@
 <template>
 
-<SectionSimplesForm 
-    :titulo=titulo 
+<SectionSimplesForm
+    :titulo=titulo
     :bloqueado="bloqueado"
     textoBotao="Salvar"
-    class="forms-editar-block" 
-    @enviar-formulario="enviar" 
+    class="forms-editar-block"
+    @enviar-formulario="enviar"
 >
     <section v-for="(form, index1) in formulario" :key="index1">
         <h2>{{ form.titulo }}</h2>
         <slot name="antesFormulario"/>
 
-        <Input 
+        <Input
             v-for="(item, index2) in form.itens"
             :key="index2"
             :placeholder=item.placeholder
@@ -32,7 +32,7 @@
         />
     </section>
     <template #botao>
-        <Butao class="botao" :class="botaoEditar" :texto="botaoEditar" @click-botao="toggleEditar" />
+        <Butao class="botao" :class="botaoEditar" :texto="botaoEditar" @click-botao="toggleEditar" v-if="permissaoEditar" />
     </template>
 </SectionSimplesForm>
 
@@ -47,7 +47,11 @@ defineProps({
         type: Array<{titulo: string, itens: FormularioInterface[]}>,
         required: true
     },
-    titulo: String
+    titulo: String,
+    permissaoEditar: {
+        type: Boolean,
+        default: true
+    }
 })
 
 const emit = defineEmits(['enviarFormulario']);

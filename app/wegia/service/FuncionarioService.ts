@@ -143,8 +143,8 @@ class FuncionarioService {
 
     // Dependentes
 
-    async buscarDependentes(id_funcionario: number, params = {}) {
-        return await useHttp(`${this.baseRoute}/${id_funcionario}/dependente?${params}`)
+    async buscarDependentes(id_pessoa: number, params = {}) {
+        return await useHttp(`${this.baseRoute}/${id_pessoa}/dependente?${params}`)
     }
 
     async cadastrarDependentes(body) {

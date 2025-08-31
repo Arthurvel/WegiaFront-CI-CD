@@ -6,7 +6,7 @@
         @enviarFormulario="enviar"
       >
         <template #botao v-if="adotante">
-            <Butao class="botao" :class="botaoEditar" :texto="botaoEditar" @click-botao="toggleEditar" />
+            <Butao class="botao" :class="botaoEditar" :texto="botaoEditar" @click-botao="toggleEditar" v-if="pessoaStore.possuiPermissao(Permissao.ATUALIZAR_PET_ADOCAO)" />
         </template>
       </Forms>
   </div>
@@ -23,6 +23,7 @@ const props = defineProps<{
 
 const emit = defineEmits(['atualizar-infos'])
 
+const pessoaStore = usePessoaStore()
 
 const formulario = reactive(cadastrarAdotante)
 
@@ -55,6 +56,8 @@ onMounted(async () => {
   if(props.adotante) {
     bloqueado.value = true
     preencherFormulario(props.adotante, [formulario])
+  } else {
+    bloqueado.value = !pessoaStore.possuiPermissao(Permissao.CRIAR_PET_ADOCAO)
   }
 })
 </script>

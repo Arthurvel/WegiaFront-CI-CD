@@ -14,7 +14,7 @@
                     @enviarFormulario="enviar"
                 >
                 <template #botao v-if="pet">
-                    <Butao class="botao" :class="botaoEditar" :texto="botaoEditar" @click-botao="toggleEditar" />
+                    <Butao class="botao" :class="botaoEditar" :texto="botaoEditar" @click-botao="toggleEditar" v-if="pessoaStore.possuiPermissao(Permissao.ATUALIZAR_PET)" />
                 </template>
                 </Forms>
 
@@ -26,6 +26,7 @@
           v-if="especieModal"
           texto="Cadastrar Especie"
           placeholder="Nome Especie"
+          :semPermissao="!pessoaStore.possuiPermissao(Permissao.CRIAR_ESPECIE)"
           @enviar-modal="cadastrarEspecie"
           @fechar-modal="especieStore.setToggleModal"
       />
@@ -34,6 +35,7 @@
           v-if="racaModal"
           texto="Cadastrar Raça"
           placeholder="Nome Raça"
+          :semPermissao="!pessoaStore.possuiPermissao(Permissao.CRIAR_RACA)"
           @enviar-modal="cadastrarRaca"
           @fechar-modal="racaStore.setToggleModal"
       />
@@ -52,6 +54,7 @@ const emit = defineEmits(['enviar-form'])
 const alertStore = useAlertStore()
 const especieStore = useEspecieStore()
 const racaStore = useRacaStore()
+const pessoaStore = usePessoaStore()
 
 const especieModal = computed(() => especieStore.getModalAberto)
 const racaModal = computed(() => racaStore.getModalAberto)

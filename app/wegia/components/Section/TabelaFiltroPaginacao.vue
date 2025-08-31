@@ -3,10 +3,10 @@
     <div class="tabela-filtro-paginacao">
         <slot name="tabela-cima"/>
         <div class="topo-tabela">
-            <Butao :texto="textoBotao" class="botao-adicionar" @click-botao="clickBotao" />
+            <Butao :texto="textoBotao" class="botao-adicionar" @click-botao="clickBotao" v-if="botaoAparecer" />
 
-            <Filtro 
-                class="filtro-mobile" 
+            <Filtro
+                class="filtro-mobile"
                 :itensPorPaginaArray="opcoes"
                 :itensPorPagina="itensPorPaginaLocal"
                 :busca="buscarLocal"
@@ -17,11 +17,11 @@
             />
 
             <div class="filtros">
-    
+
                 <div class="filtro-busca">
-                    <InputText 
+                    <InputText
                         v-model="buscarLocal"
-                        placeholder="Search" 
+                        placeholder="Search"
                     />
                     <Butao texto="Filtrar" @click-botao="cliqueBuscar" />
                 </div>
@@ -43,9 +43,9 @@
 
         <div class="paginacao">
             <p>{{ paginacaoTexto }}</p>
-    
+
             <div class="paginador">
-                <Paginador 
+                <Paginador
                     :paginaAtual="paginaAtual"
                     :ultimaPagina="ultimaPagina"
                     @atualizar-pagina="atualizarPaginaAtual"
@@ -53,7 +53,7 @@
             </div>
 
             <div class="select-itens">
-                <InputSelect 
+                <InputSelect
                     @select-change="buscarItensPorPagina"
                     v-model="itensPorPaginaLocal"
                     :opcoes="opcoes"
@@ -80,11 +80,15 @@ interface LinhaInterface {
 
 const props = defineProps({
     cabecalhos: {
-        type: Array as PropType<{ nome: string; chave: string }[]>,
+        type: Array as PropType<{ nome: string; chave: string, ordenavel: boolean }[]>,
         required: true
     },
     linhas: Array<LinhaInterface> || [],
     textoBotao: String,
+    botaoAparecer: {
+        type: Boolean,
+        default: true
+    },
     orderBy: {
         type: Object as PropType<OrderByInterface>,
         default: {orderBy: '', tipoOrderBy: ''}
@@ -120,7 +124,7 @@ const itensPorPaginaLocal = ref(props.itensPorPagina);
 
 const emit = defineEmits([
     'click-botao', 'excluir', 'click-linha',
-    'baixar', 'editar', 'update:pagina-atual', 
+    'baixar', 'editar', 'update:pagina-atual',
     'update:buscar', 'update:order-by', 'update:itens-por-pagina',
     'atualizar-todos-filtros'
 ])
@@ -197,7 +201,7 @@ const atualizarFiltros = (filtros: any) => {
         }
 
         .filtro-mobile {
-            
+
             @include md {
                 display: none;
             }
@@ -205,36 +209,38 @@ const atualizarFiltros = (filtros: any) => {
 
         .filtros {
             display: none;
-            
+            margin-left: auto;
+
             @include md {
                 display: flex;
+                align-self: flex-end
             }
-    
+
             .filtro-busca {
                 justify-content: flex-end;
                 align-items: center;
                 display: flex;
                 gap: 8px;
                 width: 100%;
-    
+
                 button {
                     width: 90px;
                     height: 48px;
                 }
             }
-    
+
             .input {
                 margin-bottom: 0px;
             }
-    
+
             .input-select {
                 margin-bottom: 0px;
             }
-    
+
             input {
                 width: 25%;
             }
-        }  
+        }
     }
 
 

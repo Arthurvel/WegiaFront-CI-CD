@@ -7,7 +7,7 @@
             </label>
 
             <div class="select-container">
-                <select v-model="selectedValue" @change="selectChange" :disabled="desabilitado" :class="{'bloqueado': desabilitado}">
+                <select v-model="selectedValue" @change="selectChange" :disabled="desabilitado || bloqueado" :class="{'bloqueado': desabilitado || bloqueado}">
                     <option value="">Selecionar</option>
                     <option
                         v-for="o in opcoesLocal"
@@ -18,7 +18,12 @@
                     </option>
                 </select>
                 <i class="fas fa-chevron-down dropdown-icon"></i>
-                <i v-if="storeOpcoes?.abrirModal && storeOpcoes?.abrirModal?.length" class="fas fa-plus add-icon" @click="abrirModal"></i>
+                <i
+                    v-if="!desabilitado && !bloqueado && storeOpcoes?.abrirModal && storeOpcoes?.abrirModal?.length"
+                    class="fas fa-plus add-icon"
+                    @click="abrirModal"
+                >
+                </i>
             </div>
 
         </div>
@@ -35,6 +40,10 @@ const props = defineProps({
     erro: String,
     storeOpcoes: Object,
     desabilitado: {
+        type: Boolean,
+        default: false
+    },
+    bloqueado: {
         type: Boolean,
         default: false
     },
@@ -159,12 +168,12 @@ const abrirModal = () => {
             color: $color-primary;
             cursor: pointer;
             font-size: 16px;
-            padding-left: 8px;
+            margin-left: 8px;
             transition: color 0.2s, transform 0.2s;
 
             &:hover {
                 color: darken($color-primary, 10%);
-                transform: rotate(135deg)
+                transform: rotate(180deg)
             }
         }
     }

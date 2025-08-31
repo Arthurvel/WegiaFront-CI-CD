@@ -8,7 +8,7 @@
         @enviarFormulario="enviar"
       >
         <template #botao v-if="medicamento">
-          <Butao class="botao" :class="botaoEditar" :texto="botaoEditar" @click-botao="toggleEditar" />
+          <Butao class="botao" :class="botaoEditar" :texto="botaoEditar" @click-botao="toggleEditar" v-if="pessoaStore.possuiPermissao(Permissao.ATUALIZAR_MEDICAMENTO)" />
         </template>
       </Forms>
 
@@ -24,6 +24,8 @@ import { cadastrarMedicamentoPet, enviarMedicamento, atualizarMedicamento } from
 const props = defineProps<{
   medicamento?: PetMedicamentoInterface | null
 }>()
+
+const pessoaStore = usePessoaStore()
 
 const formulario = reactive(cadastrarMedicamentoPet)
 

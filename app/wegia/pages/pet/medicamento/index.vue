@@ -1,5 +1,6 @@
 <template>
-    <section class="fichaPet">
+    <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUALIZAR_MEDICAMENTO)">Você não possui permissão!</h2>
+    <section class="fichaPet" v-else>
 
         <ListaDeDados
             titulo="Medicamentos"
@@ -66,6 +67,7 @@
 const router = useRouter()
 const menuSectionStore = useMenuSectionStore()
 const medicamentoStore = usePetMedicamentoStore()
+const pessoaStore = usePessoaStore()
 
 const itensPorPagina = ref(10)
 const paginaAtual = ref(1)

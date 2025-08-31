@@ -70,5 +70,35 @@ class PessoaService {
         });
     }
 
+    // Arquivo
+
+    async buscarArquivo(id_pessoa: number, params: Partial<PessoaArquivoBuscarPaginadoInterface>) {
+        const query = params ? `?${new URLSearchParams(params).toString()}` : '';
+        return await useHttp(`${this.baseRoute}/${id_pessoa}/arquivo${query}`);
+    }
+
+    async cadastrarArquivo(id: number, body: FormData) {
+        return await useHttp(`${this.baseRoute}/${id}/arquivo`, {
+            method: 'Post',
+            body: body
+        });
+    }
+
+    async excluirArquivo(id: number) {
+        return await useHttp(`${this.baseRoute}/arquivo/${id}`, {
+            method: 'Delete'
+        });
+    }
+
+    async buscarArquivoTipos() {
+        return await useHttp(`${this.baseRoute}/arquivo/tipo`);
+    }
+
+    async cadastrarArquivoTipo(body: PessoaTipoArquivoCadastrarInterface) {
+        return await useHttp(`${this.baseRoute}/arquivo/tipo`, {
+            method: 'Post',
+            body: JSON.stringify(body)
+        });
+    }
 }
 export default new PessoaService()

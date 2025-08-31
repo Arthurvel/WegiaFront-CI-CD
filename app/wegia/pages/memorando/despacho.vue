@@ -1,5 +1,6 @@
 <template>
-  <section class="memorando">
+  <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUALIZAR_MEMORANDO)">Você não possui permissão!</h2>
+  <section class="memorando" v-else>
 
       <ListaDeDados
           titulo="Memorandos"
@@ -92,10 +93,8 @@
 
 <script setup lang="ts">
 
-import type { MemorandoBuscarTodosParamsInterface } from '~/interface/Memorando/MemorandoBuscarTodosParamsInterface';
-import type { MemorandoCaixaDeEntradaPaginacaoInterface } from '~/interface/Memorando/MemorandoCaixaDeEntradaPaginacaoInterface';
-
 const router = useRouter();
+const pessoaStore = usePessoaStore()
 const memorandoStore = useMemorandoStore()
 const menuSectionStore = useMenuSectionStore()
 
@@ -110,10 +109,10 @@ const itensPorPaginaArray = ref([
 ])
 
 const cabecalho = ref([
-  {nome: 'Titulo', chave: 'titulo'},
-  {nome: 'Origem', chave: 'origem'},
-  {nome: 'Data', chave: 'data'},
-  {nome: 'Status', chave: 'status_memorando'}
+  {nome: 'Titulo', chave: 'titulo', ordenavel: true},
+  {nome: 'Origem', chave: 'origem', ordenavel: true},
+  {nome: 'Data', chave: 'data', ordenavel: true},
+  {nome: 'Status', chave: 'status_memorando', ordenavel: true}
 ])
 
 const itensPorPagina = ref(10)

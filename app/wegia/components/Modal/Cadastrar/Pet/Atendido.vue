@@ -1,5 +1,5 @@
 <template>
-  <Modal @fechar-modal="fecharModal" >
+  <Modal @fechar-modal="emit('fechar-modal')" >
       <p >Cadastrar Atendido</p>
       <Forms
         :formulario="formulario"
@@ -32,9 +32,6 @@ const enviar = async () => {
   } catch(e) {
     throw e
   }
-}
-
-const fecharModal = () => {
 }
 
 </script>

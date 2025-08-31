@@ -3,7 +3,7 @@ import BaseService from '../Base/BaseService'
 class RacaService  extends BaseService <RacaInterface | any, any, any> {
 
     constructor() {
-        super('/pet/raca')
+        super('/raca')
     }
 
 }

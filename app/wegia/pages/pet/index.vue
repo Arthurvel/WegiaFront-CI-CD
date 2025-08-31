@@ -1,5 +1,6 @@
 <template>
-    <section class="pet">
+    <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUALIZAR_PET)">Você não possui permissão!</h2>
+    <section class="pet" v-else>
 
         <ListaDeDados
             titulo="Pets"
@@ -28,7 +29,7 @@
                     {nome: 'Data Acolhido', chave: 'data_acolhimento', ordenavel: true},
                     {nome: 'Ação', chave: 'acao', ordenavel: false},
                 ]"
-                :acao="['editar', 'deletar']"
+                :acao=acoes
                 :linhas="pets.items"
                 :orderBy="orderBy"
                 :tipoOrderBy="tipoOrderBy"
@@ -74,6 +75,7 @@ const menuSectionStore = useMenuSectionStore()
 const alertStore = useAlertStore()
 const petStore = usePetStore()
 const situacaoStore = useSituacaoStore()
+const pessoaStore = usePessoaStore()
 
 const itensPorPagina = ref(10)
 const paginaAtual = ref(1)
@@ -88,6 +90,14 @@ const pets = computed(() => petStore.getPets)
 
 menuSectionStore.setTitulo("Pets")
 menuSectionStore.setComplemento("Gerencie seus pets cadastrados")
+
+const acoes = computed(() => {
+    const a = ['editar']
+
+    if(pessoaStore.possuiPermissao(Permissao.DELETAR_PET)) a.push('deletar')
+
+    return a
+})
 
 const atualizarPaginadorCompleto = (p: PetPaginacaoInterface) => {
     paginaAtual.value = p.paginaAtual

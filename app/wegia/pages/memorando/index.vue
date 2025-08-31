@@ -1,5 +1,6 @@
 <template>
-  <section class="memorando">
+  <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUALIZAR_MEMORANDO)">Você não possui permissão!</h2>
+  <section class="memorando" v-else>
 
       <ListaDeDados
           titulo="Memorandos"
@@ -60,7 +61,7 @@
                     </button>
 
                     <button
-                        v-if="linha.criado_por == pessoaLogada.id_pessoa"
+                        v-if="linha.criado_por == pessoaLogada?.id_pessoa"
                         title="Arquivado"
                         class="status-btn arquivado"
                         :aria-pressed="false"
@@ -136,19 +137,24 @@ const itensPorPaginaArray = ref([
 ])
 
 const cabecalho = ref([
-  {nome: 'Titulo', chave: 'titulo'},
-  {nome: 'Origem', chave: 'origem'},
-  {nome: 'Data', chave: 'data'},
-  {nome: 'Status', chave: 'status_memorando'},
-  {nome: 'Acao', chave: 'acao'},
+    {nome: 'Titulo', chave: 'titulo', ordenavel: true},
+    {nome: 'Origem', chave: 'origem', ordenavel: true},
+    {nome: 'Data', chave: 'data', ordenavel: true},
+    {nome: 'Status', chave: 'status_memorando', ordenavel: true},
+    {nome: 'Acao', chave: 'acao', ordenavel: false},
 ])
 
-const botoes = ref([
-    { titulo: "Não Lido", class: 'status-btn nao-lido', click: 'Não Lido', icone: 'fa-regular fa-envelope'},
-    { titulo: "Lido", class: 'status-btn nao-lido', click: 'Lido', icone: 'fa-regular fa-envelope-open'},
-    { titulo: "Importante", class: 'status-btn importante', click: 'Importante', icone: 'fa-solid fa-circle-exclamation'},
-    { titulo: "Pendente", class: 'status-btn pendente', click: 'Pendente', icone: 'fa-regular fa-clock'},
-])
+const botoes = computed(() => {
+
+    if(!pessoaStore.possuiPermissao(Permissao.ATUALIZAR_MEMORANDO)) return []
+
+    return [
+        { titulo: "Não Lido", class: 'status-btn nao-lido', click: 'Não Lido', icone: 'fa-regular fa-envelope'},
+        { titulo: "Lido", class: 'status-btn nao-lido', click: 'Lido', icone: 'fa-regular fa-envelope-open'},
+        { titulo: "Importante", class: 'status-btn importante', click: 'Importante', icone: 'fa-solid fa-circle-exclamation'},
+        { titulo: "Pendente", class: 'status-btn pendente', click: 'Pendente', icone: 'fa-regular fa-clock'},
+    ]
+})
 
 const itensPorPagina = ref(10)
 const status = ref('')
@@ -244,7 +250,7 @@ const marcarStatus = async (linha: any, status: string) => {
 
         buscarMemorando()
     } catch (e) {
-        alertStore.mostrarAlerta('success', 'Erro ao atualizar Memorando!')
+        alertStore.mostrarAlerta('error', 'Erro ao atualizar Memorando!')
         console.log(e)
     }
 };

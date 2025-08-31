@@ -1,8 +1,9 @@
 <template>
-    <div class="atendido-id">
-        <InputFileComVisualizacao v-model="imagemForm.value" :mimeType="imagemForm.mimeType" :erro="imagemForm.erro" >
+    <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUALIZAR_ATENDIDO)">Você não possui permissão!</h2>
+    <div class="atendido-id" v-else>
+        <InputFileComVisualizacao v-model="imagemForm.value" :mimeType="imagemForm.mimeType" :erro="imagemForm.erro" :semPermissao="!pessoaStore.possuiPermissao(Permissao.ATUALIZAR_PESSOA)" >
             <template #embaixoImagem>
-                <Butao texto="Atualizar" class="botao-atualizar-imagem" @click-botao="salvarImagem"/>
+                <Butao texto="Atualizar" class="botao-atualizar-imagem" @click-botao="salvarImagem" v-if="pessoaStore.possuiPermissao(Permissao.ATUALIZAR_PESSOA)" />
             </template>
         </InputFileComVisualizacao>
 
@@ -10,25 +11,39 @@
             <Loading v-if="isLoading" class="loading" />
             <Abas :tabs="abas" v-model="abaAberta" v-else >
                 <template #informacoes-pessoais>
-                    <FormsPessoaInformacoesPessoais :pessoa="atendido.pessoa" v-if="atendido.pessoa" />
+                    <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUALIZAR_ATENDIDO)">Você não possui permissão!</h2>
+
+                    <div v-else>
+                        <FormsPessoaInformacoesPessoais :pessoa="atendido.pessoa" v-if="atendido.pessoa" />
+                    </div>
+
                 </template>
 
                 <template #endereco>
-                    <FormsPessoaEndereco :pessoa="atendido.pessoa" v-if="atendido.pessoa" />
+                    <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUALIZAR_ATENDIDO)">Você não possui permissão!</h2>
+
+                    <div v-else>
+                        <FormsPessoaEndereco :pessoa="atendido.pessoa" v-if="atendido.pessoa" />
+                    </div>
                 </template>
 
                 <template #documentacao>
-                    <FormsPessoaDocumentacao :pessoa="atendido.pessoa" v-if="atendido.pessoa" />
+                    <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUALIZAR_ATENDIDO)">Você não possui permissão!</h2>
+
+                    <div v-else>
+                        <FormsPessoaDocumentacao :pessoa="atendido.pessoa" v-if="atendido.pessoa" />
+                    </div>
                 </template>
 
                 <template #arquivos>
-                    <TabelaFuncionarioArquivos
-                        :id_funcionario="id_atendido"
+                    <TabelaPessoaArquivo
+                        v-if="atendido?.pessoa?.id_pessoa"
+                        :id_pessoa="atendido?.pessoa?.id_pessoa"
                     />
                 </template>
 
                 <template #dependentes>
-                    <TabelaPessoaDependente :pessoa="atendido.pessoa" :id_funcionario="id_atendido" />
+                    <TabelaPessoaDependente v-if="atendido.pessoa" :pessoa="atendido.pessoa"/>
                 </template>
 
                 <template #ocorrencias>
@@ -61,7 +76,11 @@ const abas = ref([
 ])
 const abaAberta = ref('informacoes-pessoais')
 
-const imagemForm = ref({
+const imagemForm = ref<{
+    value: null | File | string,
+    erro: string,
+    mimeType: string
+}>({
     value: null,
     erro: '',
     mimeType: 'png|jpg|jpeg'

@@ -7,5 +7,8 @@ export interface AtendidoOcorrenciaInterface {
     funcionario_id_funcionario: number,
     data: string,
     descricao: string,
-    tipos: AtendidoOcorrenciaTipoInterface | null
+    documento: AtendidoOcorrenciaDocumentoInterface | null
+    atendido: AtendidoInterface | null
+    funcionario: FuncionarioInterface | null
+    tipo: AtendidoOcorrenciaTipoInterface | null
 }

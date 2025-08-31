@@ -1,5 +1,7 @@
 <template>
   <Modal @fechar-modal="fecharModal" >
+    <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.CRIAR_PERFIL)">Você não possui permissão!</h2>
+    <div v-else>
       <p>Novo Perfil</p>
       <div>
         <Forms
@@ -7,6 +9,7 @@
           @enviarFormulario="enviar"
         />
       </div>
+    </div>
   </Modal>
 
 </template>
@@ -16,6 +19,8 @@
 import {cadastrarPerfil, enviarCadastroPerfil} from '@/forms/Funcionario/perfil'
 
 const emit = defineEmits(['enviar-modal', 'fechar-modal'])
+
+const pessoaStore = usePessoaStore()
 
 const formulario = ref(cadastrarPerfil)
 

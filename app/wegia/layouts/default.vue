@@ -12,16 +12,20 @@
                         <i class="fas fa-home"></i> / {{ complemento }}
                     </div>
                 </div>
-                <slot />
+                <Loading v-if="carregando" />
+                <slot v-else />
             </main>
         </div>
-      
+
     </div>
 </template>
 
 <script setup lang="ts">
 
 const menuSectionStore = useMenuSectionStore()
+const pessoaStore = usePessoaStore()
+
+const carregando = computed(() => pessoaStore.getCarregandoMe)
 
 const titulo = computed(() => menuSectionStore.getTitulo)
 const complemento = computed(() => menuSectionStore.getComplemento)
@@ -33,7 +37,7 @@ const complemento = computed(() => menuSectionStore.getComplemento)
 .div-layout {
   display: flex;
   flex-direction: column;
-  height: 100vh; 
+  height: 100vh;
 
   .fundo-de-tela {
     background-color: $color-septenary;
@@ -50,7 +54,7 @@ const complemento = computed(() => menuSectionStore.getComplemento)
         height: fit-content;
         margin-left: 64px;
         min-height: 100%;
-        width: -webkit-fill-available;
+        width: 100%;
 
         @include md {
             margin-left: 0;

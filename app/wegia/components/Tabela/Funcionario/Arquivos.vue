@@ -1,13 +1,14 @@
 <template>
+<h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUALIZAR_FUNCIONARIO_ARQUIVO)">Você não possui permissão!</h2>
 
-<SectionTabelaFiltroPaginacao 
+<SectionTabelaFiltroPaginacao
         :cabecalhos="[
-            { nome: 'Arquivo', chave: 'nome_docfuncional' },
-            { nome: 'Data', chave: 'data' },
-            { nome: 'Ação', chave: 'acao' },
-        ]" 
+            { nome: 'Arquivo', chave: 'nome_docfuncional', ordenavel: true },
+            { nome: 'Data', chave: 'data', ordenavel: true },
+            { nome: 'Ação', chave: 'acao', ordenavel: false },
+        ]"
         :linhas="documentos"
-        :acao="['deletar', 'baixar']"
+        :acao="acoes"
         :orderBy="orderBy"
         :buscar="buscar"
         :itensPorPagina="itensPorPagina"
@@ -15,6 +16,7 @@
         :ultimaPagina="ultimaPagina"
         :totalItens="totalItens"
         :textoBotao="textoBotao"
+        :botaoAparecer="pessoaStore.possuiPermissao(Permissao.CRIAR_FUNCIONARIO_ARQUIVO)"
         @click-botao="documentoStore.setModal"
         @baixar="baixar"
         @excluir="excluir"
@@ -23,6 +25,7 @@
         @update:itens-por-pagina="itensPorPagina = $event"
         @update:order-by="orderBy = $event"
         @atualizar-todos-filtros="atualizarTodosFiltros"
+        v-if="pessoaStore.possuiPermissao(Permissao.VISUALIZAR_FUNCIONARIO_ARQUIVO)"
 />
 
 
@@ -42,6 +45,7 @@ const props = defineProps({
 
 const documentoStore = useDocumentoStore()
 const alertStore = useAlertStore()
+const pessoaStore = usePessoaStore()
 
 const modalAberto = computed(() => documentoStore.getModalAberto)
 
@@ -51,6 +55,15 @@ const documentos = computed(() => {
     if (!items) return []
 
     return items
+})
+const acoes = computed(() => {
+    const a = ['baixar']
+
+    if(pessoaStore.possuiPermissao(Permissao.DELETAR_FUNCIONARIO_ARQUIVO)) {
+        a.push('deletar')
+    }
+
+    return a
 })
 
 const orderBy = ref({orderBy: 'arquivo', tipoOrderBy: 'ASC'})
@@ -122,14 +135,14 @@ watch([buscar, itensPorPagina, paginaAtual, orderBy], async () => {
 })
 
 onMounted(async () => {
-    
+
     if(
         !documentoStore.getDocumentos.items ||
         documentoStore.getDocumentos.items[0].id_funcionario !== props.id_funcionario ||
         documentoStore.getDocumentos.paginaAtual !== 1
     ) {
         await buscarDocumentos()
-    } 
+    }
 })
 
 </script>
