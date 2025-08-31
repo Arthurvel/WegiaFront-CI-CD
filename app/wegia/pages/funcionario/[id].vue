@@ -2,9 +2,9 @@
     <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUALIZAR_FUNCIONARIO)">Você não possui permissão!</h2>
     <div class="funcionario-id" v-else>
         <aside>
-            <InputFileComVisualizacao v-model="imagemForm.value" :mimeType="imagemForm.mimeType" :erro="imagemForm.erro" :semPermissao="!pessoaStore.possuiPermissao(Permissao.ATUALIZAR_FUNCIONARIO)" >
+            <InputFileComVisualizacao v-model="imagemForm.value" :mimeType="imagemForm.mimeType" :erro="imagemForm.erro" :semPermissao="!pessoaStore.possuiPermissao(Permissao.ATUALIZAR_PESSOA)" >
                 <template #embaixoImagem>
-                    <Butao texto="Atualizar" class="botao-atualizar-imagem" @click-botao="salvarImagem" v-if="pessoaStore.possuiPermissao(Permissao.ATUALIZAR_FUNCIONARIO)"/>
+                    <Butao texto="Atualizar" class="botao-atualizar-imagem" @click-botao="salvarImagem" v-if="pessoaStore.possuiPermissao(Permissao.ATUALIZAR_PESSOA)"/>
                 </template>
             </InputFileComVisualizacao>
 
@@ -27,8 +27,9 @@
                 </template>
 
                 <template #arquivos>
-                    <TabelaFuncionarioArquivos
-                        :id_funcionario="id_funcionario"
+                    <TabelaPessoaArquivo
+                        v-if="funcionario.id_pessoa"
+                        :id_pessoa="funcionario.id_pessoa"
                     />
                 </template>
 
@@ -57,7 +58,8 @@
                 <template #dependentes>
                     <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUALIZAR_DEPENDENTE_FUNCIONARIO)">Você não possui permissão de visualizar!</h2>
 
-                    <TabelaFuncionarioDependente :id_funcionario="id_funcionario" />
+                    <TabelaPessoaDependente v-if="funcionario.pessoa" :pessoa="funcionario.pessoa" />
+                    <!-- <TabelaFuncionarioDependente :id_pessoa="funcionario.id_pessoa" /> -->
                 </template>
             </Abas>
         </div>
@@ -81,6 +83,8 @@ const id_funcionario: number = Number(router.currentRoute.value.params.id);
 
 menuSectionStore.setTitulo("Perfil")
 menuSectionStore.setComplemento("Página / Perfil")
+
+const funcionario = computed(() => funcionarioStore.getFuncionario)
 
 // const remuneracaoTotal = computed(() => remuneracaoStore.getRemuneracaoTotal)
 

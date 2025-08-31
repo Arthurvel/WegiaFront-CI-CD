@@ -1,10 +1,11 @@
 <template>
+<h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUALIZAR_FUNCIONARIO_ARQUIVO)">Você não possui permissão!</h2>
 
 <SectionTabelaFiltroPaginacao
         :cabecalhos="[
-            { nome: 'Arquivo', chave: 'nome_docfuncional' },
-            { nome: 'Data', chave: 'data' },
-            { nome: 'Ação', chave: 'acao' },
+            { nome: 'Arquivo', chave: 'nome_docfuncional', ordenavel: true },
+            { nome: 'Data', chave: 'data', ordenavel: true },
+            { nome: 'Ação', chave: 'acao', ordenavel: false },
         ]"
         :linhas="documentos"
         :acao="acoes"

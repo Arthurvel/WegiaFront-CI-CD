@@ -1,26 +1,28 @@
 <template>
+    <h2 class="sem-permissao" v-if="!pessoa.possuiPermissao(Permissao.CRIAR_ATENDIDO)">Você não possui permissão!</h2>
 
-    <FormsCadastrar 
+    <FormsCadastrar
+        v-else
         :etapaAtual="etapaAtual"
         :etapas="etapas"
         @stepChange="etapaAtual = $event"
     >
 
-        <FormsVariasSessoes 
+        <FormsVariasSessoes
             v-if="etapaAtual == 1"
             :titulo="titulo"
             :formulario="primeiroForm"
             @enviarFormulario="enviarPrimeiroFormulario"
         />
-    
-        <FormsVariasSessoes 
+
+        <FormsVariasSessoes
             v-if="etapaAtual == 2"
             :titulo="titulo"
             :formulario="segundoForm"
             @enviarFormulario="enviarSegundoFormulario"
         />
 
-        <FormsVariasSessoes 
+        <FormsVariasSessoes
             v-if="etapaAtual == 3"
             :titulo="titulo"
             :formulario="terceiroForm"
@@ -59,7 +61,7 @@ const terceiroForm = reactive(cadastrarAtendido)
 
 const enviarPrimeiroFormulario = async () => {
     const data = await enviarCadastroPessoaCPF(primeiroForm) as {status: number, json: PessoaInterface}
-    
+
     if(
         data.status === 200 &&
         data.json && data.json.id_pessoa
@@ -70,7 +72,7 @@ const enviarPrimeiroFormulario = async () => {
         id_pessoa.value = data.json.id_pessoa
         etapaAtual.value = 3
     }
-    
+
     if(
         data.status === 404
     ) {

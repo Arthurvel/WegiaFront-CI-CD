@@ -64,7 +64,7 @@ export const usePessoaStore = defineStore('pessoa', {
       },
       async fetchAtualizarPessoa(body, id_pessoa: number) {
         try {
-          const { data } = await PessoaService.putPessoa(body, id_pessoa) as { data: PessoaInterface };
+          await PessoaService.putPessoa(body, id_pessoa)
         } catch (e) {
           console.log(e)
           throw e;

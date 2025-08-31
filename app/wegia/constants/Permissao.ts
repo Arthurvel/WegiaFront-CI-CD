@@ -1,4 +1,13 @@
 export const Permissao = {
+
+  ATUALIZAR_PESSOA: 'Atualizar Pessoa',
+
+  VISUALIZAR_PESSOA_ARQUIVO: 'Visualizar Arquivo Da Pessoa',
+  CRIAR_PESSOA_ARQUIVO: 'Criar Arquivo para Pessoa',
+  DELETAR_PESSOA_ARQUIVO: 'Deletar Arquivo da Pessoa',
+
+  CRIAR_PESSOA_TIPO_ARQUIVO: 'Criar tipo de arquivo',
+
   VISUALIZAR_PERMISSAO: 'Visualizar Permissao',
   VINCULAR_PERMISSAO: 'Vincular Perfil a uma Permissao',
 
@@ -21,6 +30,15 @@ export const Permissao = {
 
   VISUALIZAR_DEPENDENTE_FUNCIONARIO: 'Visualizar Dependente',
   CRIAR_DEPENDENTE_FUNCIONARIO: 'Criar Dependente',
+
+  CRIAR_DEPENDENTE: 'Criar Dependente',
+  VISUALIZAR_DEPENDENTE: 'Visualizar Dependente',
+
+  CRIAR_ATENDIDO: 'Criar Atendido',
+  VISUALIZAR_ATENDIDO: 'Visualizar Atendido',
+
+  CRIAR_OCORRENCIA: 'Criar Ocorrencia dos atendidos',
+  VISUARLIZAR_OCORRENCIA: 'Visualizar Ocorrencia dos atendidos',
 
   CRIAR_PET: 'Criar Pet',
   VISUALIZAR_PET: 'Visualizar Pet',

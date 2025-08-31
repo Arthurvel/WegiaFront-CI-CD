@@ -31,7 +31,7 @@
 <ModalCadastrarFuncionarioDependente
     @fechar-modal="dependenteStore.setModal"
     @enviado="buscarDependentes"
-    :id_pessoa="pessoaStore?.getPessoa?.id_pessoa"
+    :id_pessoa="id_pessoa"
     v-if="modal && pessoaStore?.getPessoa?.id_pessoa"
 />
 
@@ -40,7 +40,7 @@
 <script setup lang="ts">
 
 const props = defineProps({
-    id_funcionario: {
+    id_pessoa: {
         type: Number,
         required: true
     }
@@ -59,15 +59,15 @@ const dependentes = computed(() =>  {
     return items.map(d => {
         return {
             id_dependente: d.id_dependente,
-            nome: d.pessoa?.nome,
-            cpf: d.pessoa?.cpf,
-            parentesco: d.parentesco?.descricao
+            nome: d.dependente?.nome,
+            cpf: d.dependente?.cpf,
+            parentesco: d.parentesco
         }
     })
 })
 const modal = computed(() => dependenteStore.getModal)
 
-const orderBy = ref({orderBy: 'arquivo', tipoOrderBy: 'ASC'})
+const orderBy = ref({orderBy: 'nome', tipoOrderBy: 'ASC'})
 const buscar = ref('')
 const itensPorPagina = ref(10)
 const paginaAtual = ref(1)
@@ -89,13 +89,17 @@ const excluir = async (dados : {id_dependente: number}) => {
 }
 
 const buscarDependentes = async () => {
-    await dependenteStore.fetchDependentes(props.id_funcionario, {
-        buscar:  buscar.value,
-        itensPorPagina: itensPorPagina.value,
-        pagina: paginaAtual.value,
-        ordenacao: orderBy.value.orderBy,
-        tipoOrdenacao: orderBy.value.tipoOrderBy
-    }).then(() => {
+    const params: any = {}
+
+    if(buscar.value) params.buscar = buscar.value
+    if(orderBy.value.orderBy) params.ordenacao = orderBy.value.orderBy
+    if(orderBy.value.tipoOrderBy) params.tipoOrdenacao = orderBy.value.tipoOrderBy
+    params.pagina = paginaAtual.value
+    params.itensPorPagina = itensPorPagina.value
+    params.with = 'dependente'
+
+
+    await dependenteStore.fetchDependentes(props.id_pessoa,  params).then(() => {
         const depLocal = dependenteStore.getDependentes
 
         itensPorPagina.value = depLocal.itensPorPagina

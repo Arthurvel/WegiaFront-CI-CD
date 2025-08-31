@@ -2,7 +2,7 @@ import type { PessoaDependenteInterface } from "~/interface/Pessoa/Dependente/Pe
 import type { PessoaDependentePaginacaoInterface } from "~/interface/Pessoa/Dependente/PessoaDependentePaginacaoInterface";
 import PessoaService from "~/service/PessoaService";
 
-export const usePessoaDependenteStore = defineStore('pessoaDependente', {
+export const useDependenteStore = defineStore('pessoaDependente', {
     state: () => {
         return {
             dependentes: {} as PessoaDependentePaginacaoInterface,
@@ -40,8 +40,7 @@ export const usePessoaDependenteStore = defineStore('pessoaDependente', {
 
       async fetchDeletarDependente(id_dependente: number) {
         try {
-          const {data} = await PessoaService.deletarDependentes(id_dependente) as { data: Boolean };
-          return data
+          await PessoaService.deletarDependentes(id_dependente)
         } catch (e) {
           console.log(e)
           throw e;
