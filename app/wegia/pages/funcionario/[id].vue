@@ -70,6 +70,11 @@
 
 <script setup lang="ts">
 
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.VISUALIZAR_FUNCIONARIO
+})
+
 const router = useRouter();
 const menuSectionStore = useMenuSectionStore()
 const funcionarioStore = useFuncionarioStore()

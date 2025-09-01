@@ -10,6 +10,11 @@
 
 <script setup lang="ts">
 
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.VISUALIZAR_ATENDIDO
+})
+
 const pessoaStore = usePessoaStore()
 
 </script>

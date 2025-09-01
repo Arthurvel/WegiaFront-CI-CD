@@ -47,6 +47,11 @@
 
 import { cadastrarFuncionario, cadastrarFuncionarioCpf, enviarCadastroFuncionario, enviarCadastroFuncionarioCPF } from '~/forms/Funcionario/cadastrarFuncionario';
 
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.CRIAR_FUNCIONARIO
+})
+
 const router = useRouter();
 const menuSectionStore = useMenuSectionStore()
 const situacaoStore = useSituacaoStore()

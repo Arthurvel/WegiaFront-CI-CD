@@ -9,6 +9,11 @@
 
 <script setup lang="ts">
 
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.CRIAR_MEDICAMENTO
+})
+
 const pessoaStore = usePessoaStore()
 const menuSectionStore = useMenuSectionStore()
 

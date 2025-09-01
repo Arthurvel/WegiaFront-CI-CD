@@ -120,6 +120,11 @@
 import type { MemorandoBuscarTodosParamsInterface } from '~/interface/Memorando/MemorandoBuscarTodosParamsInterface';
 import type { MemorandoCaixaDeEntradaPaginacaoInterface } from '~/interface/Memorando/MemorandoCaixaDeEntradaPaginacaoInterface';
 
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.VISUALIZAR_MEMORANDO
+})
+
 const router = useRouter();
 const memorandoStore = useMemorandoStore()
 const menuSectionStore = useMenuSectionStore()
@@ -150,7 +155,7 @@ const botoes = computed(() => {
 
     return [
         { titulo: "Não Lido", class: 'status-btn nao-lido', click: 'Não Lido', icone: 'fa-regular fa-envelope'},
-        { titulo: "Lido", class: 'status-btn nao-lido', click: 'Lido', icone: 'fa-regular fa-envelope-open'},
+        { titulo: "Lido", class: 'status-btn lido', click: 'Lido', icone: 'fa-regular fa-envelope-open'},
         { titulo: "Importante", class: 'status-btn importante', click: 'Importante', icone: 'fa-solid fa-circle-exclamation'},
         { titulo: "Pendente", class: 'status-btn pendente', click: 'Pendente', icone: 'fa-regular fa-clock'},
     ]
@@ -362,6 +367,13 @@ buscarMemorando()
                 transition: all 0.2s ease-in-out;
 
 
+                &.lido {
+                    color: $color-success;
+
+                    &:hover {
+                        background-color: rgba( $color-success, 0.1);
+                    }
+                }
 
                 &.nao-lido {
                     color: $color-primary;
@@ -413,14 +425,14 @@ buscarMemorando()
             font-size: 14px;
             text-align: center;
 
+            &.lido {
+                color: $color-success;
+                background-color: rgba( $color-success, 0.1);
+            }
+
             &.nao-lido {
                 background-color: rgba($color-primary, 0.1);
                 color: $color-primary;
-            }
-
-            &.lido {
-                background-color: rgba($color-senary, 0.1);
-                color: $color-senary;
             }
 
             &.importante {

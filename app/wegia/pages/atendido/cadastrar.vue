@@ -39,6 +39,11 @@ import { cadastrarAtendido, enviarCadastroAtendido } from '~/forms/Atendido/Aten
 import { cadastrarPessoaAtendido, cadastrarPessoaCPF, enviarCadastroPessoa, enviarCadastroPessoaCPF } from '~/forms/Pessoa/cadastrarPessoa';
 import type { PessoaInterface } from '~/interface/Pessoa/PessoaInterface';
 
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.CRIAR_ATENDIDO
+})
+
 const router = useRouter();
 const menuSectionStore = useMenuSectionStore()
 const pessoa = usePessoaStore()

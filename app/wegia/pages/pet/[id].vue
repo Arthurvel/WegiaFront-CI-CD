@@ -43,6 +43,11 @@
 
 import { atualizarPet } from '~/forms/pet/cadastrarPet';
 
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.VISUALIZAR_PET
+})
+
 const route = useRoute()
 const petStore = usePetStore()
 const pessoaStore = usePessoaStore()

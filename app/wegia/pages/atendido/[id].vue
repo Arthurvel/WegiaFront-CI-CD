@@ -56,6 +56,11 @@
 
 <script setup lang="ts">
 
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.VISUALIZAR_ATENDIDO
+})
+
 const router = useRouter();
 const menuSectionStore = useMenuSectionStore()
 const pessoaStore = usePessoaStore()

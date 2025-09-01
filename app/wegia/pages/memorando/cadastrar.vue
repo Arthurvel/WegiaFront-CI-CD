@@ -16,6 +16,11 @@
 import { cadastrarMemorando, enviarCadastarMemorando } from '@/forms/Memorando/CadastrarMemorando'
 import { limparCampos } from '@/utils/FormDataTransform'
 
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.CRIAR_MEMORANDO
+})
+
 const funcionarioStore = useFuncionarioStore()
 const pessoaStore = usePessoaStore()
 const alertStore = useAlertStore()

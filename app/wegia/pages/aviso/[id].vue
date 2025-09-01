@@ -12,7 +12,10 @@
 
       <p>{{ aviso.descricao }}</p>
 
-      <NuxtLink class="botao-retorno" to="/">Voltar para o Menu Principal</NuxtLink>
+      <div class="botoes">
+        <NuxtLink class="botao botao-saiba-mais" v-if="aviso.url" :to="aviso.url">Saiba mais</NuxtLink>
+        <NuxtLink class="botao" to="/">Voltar para o Menu Principal</NuxtLink>
+      </div>
   </div>
 
   <Loading v-else />
@@ -54,7 +57,7 @@ const iniciar = async () => {
   await buscarAviso()
   const avisoLocal = avisoStore.getAviso
 
-  if(avisoLocal.id_pessoa !== pessoaStore.getPessoa.id_pessoa) {
+  if(avisoLocal.id_pessoa !== pessoaStore.getPessoa?.id_pessoa) {
     alertStore.mostrarAlerta('error', "Você não tem permissão de visualizar aquele aviso")
     return router.push('/aviso')
   }
@@ -116,26 +119,46 @@ iniciar()
     padding-bottom: 24px;
   }
 
-  .botao-retorno {
-    background-color: $color-primary;
-    border: 1px solid $color-primary;
-    border-radius: 16px;
-    color: $color-white;
-    font-size: 12px;
-    padding: 8px 8px;
-    transition: 0.4s ease-in-out;
+  .botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
 
-    &:hover {
-      background-color: $color-white;
-      color: $color-primary;
-      text-decoration: none;
-      transition: 0.4s ease-in-out;
+    .botao.botao-saiba-mais {
+      background-color: $color-quinary;
+      border: 1px solid $color-quinary;
+      color: $color-white;
+
+      &:hover {
+        background-color: $color-white;
+        color: $color-quinary;
+        text-decoration: none;
+        transition: 0.4s ease-in-out;
+      }
     }
 
-    @include sm {
-      font-size: 16px
+    .botao {
+      background-color: $color-primary;
+      border: 1px solid $color-primary;
+      border-radius: 16px;
+      color: $color-white;
+      font-size: 12px;
+      padding: 8px 8px;
+      transition: 0.4s ease-in-out;
+
+      &:hover {
+        background-color: $color-white;
+        color: $color-primary;
+        text-decoration: none;
+        transition: 0.4s ease-in-out;
+      }
+
+      @include sm {
+        font-size: 16px
+      }
     }
   }
+
 }
 
 
