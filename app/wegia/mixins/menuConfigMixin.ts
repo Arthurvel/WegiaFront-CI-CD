@@ -1,37 +1,39 @@
 export const menuConfigMixin = ref([
     {
-        nome: 'Inicio', icone: 'fas fa-home', link: '', submenu: []
+        nome: 'Inicio', icone: 'fas fa-home', link: '/', submenu: [],
     },
     {
         nome: 'Pessoas',
         icone: 'far fa-address-book',
         link: '',
+        permissao: [Permissao.CRIAR_FUNCIONARIO, Permissao.VISUALIZAR_FUNCIONARIO, Permissao.CRIAR_ATENDIDO, Permissao.VISUALIZAR_ATENDIDO],
         submenu: [
-            { nome: 'Funcionários', icone: 'fa fa-briefcase', link: '', submenu:
+            { nome: 'Funcionários', icone: 'fa fa-briefcase', link: '', permissao: [Permissao.CRIAR_FUNCIONARIO, Permissao.VISUALIZAR_FUNCIONARIO], submenu:
                 [
-                    { nome: 'Cadastrar Funcionário', icone: '', link: '/funcionario/cadastrar', submenu: [] },
-                    { nome: 'Informações Funcionários', icone: '', link: '/funcionario', submenu: [] }
+                    { nome: 'Cadastrar Funcionário', icone: '', link: '/funcionario/cadastrar', submenu: [], permissao: Permissao.CRIAR_FUNCIONARIO },
+                    { nome: 'Informações Funcionários', icone: '', link: '/funcionario', submenu: [], permissao: Permissao.VISUALIZAR_FUNCIONARIO }
                 ]
             },
-            { nome: 'Atendidos', icone: 'fa fa-user', link: '', submenu:
+            { nome: 'Atendidos', icone: 'fa fa-user', link: '', permissao: [Permissao.CRIAR_ATENDIDO, Permissao.VISUALIZAR_ATENDIDO], submenu:
                 [
-                    { nome: 'Cadastrar Atendido', icone: 'fa fa-address-book', link: '/atendido/cadastrar', submenu: [] },
-                    { nome: 'Informações Atendidos', icone: 'far fa-address-card', link: '/atendido', submenu: [] }
+                    { nome: 'Cadastrar Atendido', icone: 'fa fa-address-book', link: '/atendido/cadastrar', submenu: [], permissao: Permissao.CRIAR_ATENDIDO },
+                    { nome: 'Informações Atendidos', icone: 'far fa-address-card', link: '/atendido', submenu: [], permissao: Permissao.VISUALIZAR_ATENDIDO }
                 ]
             }
         ],
     },
     {
-        nome: 'Pet', icone: 'fa-solid fa-paw', link: '', submenu: [
-            { nome: 'Cadastrar Pet', icone: 'fa-solid fa-paw', link: '/pet/cadastrar', submenu: [] },
-            { nome: 'Informações Pet', icone: 'fa-regular fa-file', link: '/pet/', submenu: [] },
+        nome: 'Pet', icone: 'fa-solid fa-paw', link: '', permissao: [Permissao.CRIAR_MEDICAMENTO, Permissao.VISUALIZAR_MEDICAMENTO, Permissao.CRIAR_PET, Permissao.VISUALIZAR_PET], submenu: [
+            { nome: 'Cadastrar Pet', icone: 'fa-solid fa-paw', link: '/pet/cadastrar', submenu: [], permissao: Permissao.CRIAR_PET },
+            { nome: 'Informações Pet', icone: 'fa-regular fa-file', link: '/pet/', submenu: [], permissao: Permissao.VISUALIZAR_PET },
             {
                 nome: 'Medicamentos Pets',
                 icone: 'fa-solid fa-pump-medical',
                 link: '',
+                permissao: [Permissao.CRIAR_MEDICAMENTO, Permissao.VISUALIZAR_MEDICAMENTO],
                 submenu: [
-                    { nome: 'Cadastrar Medicamentos', icone: '', link: '/pet/cadastrar/medicamento', submenu: [] },
-                    { nome: 'Informações Medicamentos', icone: '', link: '/pet/medicamento', submenu: [] }
+                    { nome: 'Cadastrar Medicamentos', icone: '', link: '/pet/cadastrar/medicamento', submenu: [], permissao: Permissao.CRIAR_MEDICAMENTO },
+                    { nome: 'Informações Medicamentos', icone: '', link: '/pet/medicamento', submenu: [], permissao: Permissao.VISUALIZAR_MEDICAMENTO }
                 ]
             }
         ]
@@ -40,10 +42,11 @@ export const menuConfigMixin = ref([
         nome: 'Memorando',
         icone: 'fa-solid fa-file-lines',
         link: '',
+        permissao: [Permissao.CRIAR_MEMORANDO, Permissao.VISUALIZAR_MEMORANDO, Permissao.VISUALIZAR_MEMORANDO],
         submenu: [
-            { nome: 'Cadastrar Memorando', icone: '', link: '/memorando/cadastrar', submenu: [] },
-            { nome: 'Entrada de Memorando', icone: '', link: '/memorando', submenu: [] },
-            { nome: 'Despacho de Memorando', icone: '', link: '/memorando/despacho', submenu: [] }
+            { nome: 'Cadastrar Memorando', icone: '', link: '/memorando/cadastrar', submenu: [], permissao: Permissao.CRIAR_MEMORANDO },
+            { nome: 'Entrada de Memorando', icone: '', link: '/memorando', submenu: [], permissao: Permissao.VISUALIZAR_MEMORANDO },
+            { nome: 'Despacho de Memorando', icone: '', link: '/memorando/despacho', submenu: [], permissao: Permissao.VISUALIZAR_MEMORANDO }
         ]
     },
     {
@@ -51,7 +54,7 @@ export const menuConfigMixin = ref([
         icone: 'fa-solid fa-gear',
         link: '',
         submenu: [
-            {  nome: 'Permissoes', icone: 'fa-solid fa-user-shield', link: '/configuracao/permissao' }
+            {  nome: 'Permissoes', icone: 'fa-solid fa-user-shield', link: '/configuracao/permissao', permissao: Permissao.VISUALIZAR_PERMISSAO }
         ]
     }
 ]);

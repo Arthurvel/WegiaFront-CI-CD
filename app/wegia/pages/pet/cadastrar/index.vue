@@ -13,6 +13,11 @@
 
 import { enviarCadastroPet } from '~/forms/pet/cadastrarPet';
 
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.CRIAR_PET
+})
+
 const menuSectionStore = useMenuSectionStore()
 const pessoaStore = usePessoaStore()
 

@@ -93,6 +93,11 @@
 
 <script setup lang="ts">
 
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.VISUALIZAR_MEMORANDO
+})
+
 const router = useRouter();
 const pessoaStore = usePessoaStore()
 const memorandoStore = useMemorandoStore()
@@ -300,7 +305,13 @@ buscarMemorando()
                 padding: 8px 10px;
                 transition: all 0.2s ease-in-out;
 
+                &.lido {
+                    color: $color-success;
 
+                    &:hover {
+                        background-color: rgba( $color-success, 0.1);
+                    }
+                }
 
                 &.nao-lido {
                     color: $color-primary;
@@ -358,8 +369,8 @@ buscarMemorando()
             }
 
             &.lido {
-                background-color: rgba($color-senary, 0.1);
-                color: $color-senary;
+                color: $color-success;
+                background-color: rgba( $color-success, 0.1);
             }
 
             &.importante {

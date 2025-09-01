@@ -47,10 +47,16 @@ const enviar = async () => {
 }
 
 onMounted(() => {
+  console.log(props.medicamento)
     if(props.medicamento) {
         bloqueado.value = true
         preencherFormulario(props.medicamento, [formulario])
     }
 })
+
+onUnmounted(() => {
+  limparCampos([formulario])
+})
+
 </script>
 

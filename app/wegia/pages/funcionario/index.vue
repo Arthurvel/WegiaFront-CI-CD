@@ -77,6 +77,12 @@
 
 import type { FuncionarioPaginacaoInterface } from '~/interface/Funcionario/FuncionarioPaginacaoInterface';
 
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.VISUALIZAR_FUNCIONARIO
+})
+
+
 const router = useRouter();
 const menuSectionStore = useMenuSectionStore()
 const funcionarioStore = useFuncionarioStore()

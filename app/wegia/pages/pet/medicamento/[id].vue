@@ -14,6 +14,11 @@
 
 <script setup lang="ts">
 
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.VISUALIZAR_MEDICAMENTO
+})
+
 const route = useRoute()
 const menuSectionStore = useMenuSectionStore()
 const petMedicamentoStore = usePetMedicamentoStore()

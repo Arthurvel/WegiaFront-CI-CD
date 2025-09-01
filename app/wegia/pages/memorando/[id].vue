@@ -41,6 +41,11 @@
 import { cadastrarDespacho, enviarCadastrarDespacho } from '@/forms/Memorando/CadastrarDespacho'
 import { limparCampos } from '@/utils/FormDataTransform'
 
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.CRIAR_DESPACHO
+})
+
 const route = useRoute();
 const router = useRouter();
 const memorandoStore = useMemorandoStore();

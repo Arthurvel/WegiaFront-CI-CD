@@ -41,6 +41,11 @@ import { ref, computed, watch, onMounted } from 'vue'
 import { permissaoForm } from '~/forms/Configuracao/permissao'
 import type { FormularioCompletoInterface } from '~/interface/Formulario/FormularioCompletoInterface'
 
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.VISUALIZAR_PERMISSAO
+})
+
 const permissao = ref<FormularioCompletoInterface[]>(permissaoForm)
 
 const menuSectionStore = useMenuSectionStore()
