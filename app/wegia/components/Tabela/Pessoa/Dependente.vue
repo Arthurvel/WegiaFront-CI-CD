@@ -9,7 +9,7 @@
         { nome: 'Ação', chave: 'acao', ordenavel: false }
     ]"
     :linhas="dependentes"
-    :acao="['deletar']"
+    :acao="['editar', 'deletar']"
     :orderBy="orderBy"
     :buscar="buscar"
     :itensPorPagina="itensPorPagina"
@@ -19,6 +19,7 @@
     :textoBotao="textoBotao"
     :botaoAparecer="pessoaStore.possuiPermissao(Permissao.CRIAR_DEPENDENTE)"
     @click-botao="dependenteStore.setModal"
+    @editar="editar"
     @excluir="excluir"
     @update:pagina-atual="paginaAtual = $event"
     @update:buscar="buscar = $event"
@@ -36,8 +37,6 @@
 
 <script setup lang="ts">
 
-import type { PessoaInterface } from '~/interface/Pessoa/PessoaInterface';
-
 const props = defineProps({
     pessoa: {
         type: Object as () => PessoaInterface,
@@ -45,6 +44,7 @@ const props = defineProps({
     }
 })
 
+const router = useRouter()
 const alertStore = useAlertStore()
 const dependenteStore = useDependenteStore()
 const pessoaStore = usePessoaStore()
@@ -83,6 +83,10 @@ const excluir = async (dados : {id_dependente: number}) => {
     }).catch(() => {
         alertStore.mostrarAlerta('error', "Erro ao deletar!")
     })
+}
+
+const editar = async (dados : {id_dependente: number}) => {
+    router.push('/dependente/' + dados.id_dependente)
 }
 
 const buscarDependentes = async () => {

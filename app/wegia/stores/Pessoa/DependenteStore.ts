@@ -12,6 +12,7 @@ export const useDependenteStore = defineStore('pessoaDependente', {
     },
     getters: {
         getDependentes: (state) => state.dependentes,
+        getDependente: (state) => state.dependente,
         getModal: (state) => state.modal,
     },
     actions: {
@@ -23,6 +24,17 @@ export const useDependenteStore = defineStore('pessoaDependente', {
           this.dependentes = data
         } catch (e) {
           console.log(e)
+          throw e;
+        }
+      },
+
+      async fetchDependente(id_dependente: number, params = {}) {
+        try {
+          const queryString = new URLSearchParams(params).toString();
+
+          const {data} = await PessoaService.buscarDependentePorId(id_dependente, queryString) as { data: PessoaDependenteInterface };
+          this.dependente = data
+        } catch (e) {
           throw e;
         }
       },

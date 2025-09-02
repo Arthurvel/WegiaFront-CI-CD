@@ -57,6 +57,10 @@ class PessoaService {
         return await useHttp(`${this.baseRoute}/${id_pessoa}/dependente?${params}`);
     }
 
+    async buscarDependentePorId(id_dependente: number, params: string) {
+        return await useHttp(`${this.baseRoute}/dependente/${id_dependente}?${params}`);
+    }
+
     async cadastrarDependente(id_pessoa: number, id_dependente: number, body: any) {
         return await useHttp(`${this.baseRoute}/${id_pessoa}/dependente/${id_dependente}`, {
             method: 'Post',
