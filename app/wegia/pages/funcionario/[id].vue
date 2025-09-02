@@ -59,7 +59,6 @@
                     <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUALIZAR_DEPENDENTE_FUNCIONARIO)">Você não possui permissão de visualizar!</h2>
 
                     <TabelaPessoaDependente v-if="funcionario.pessoa" :pessoa="funcionario.pessoa" />
-                    <!-- <TabelaFuncionarioDependente :id_pessoa="funcionario.id_pessoa" /> -->
                 </template>
             </Abas>
         </div>
