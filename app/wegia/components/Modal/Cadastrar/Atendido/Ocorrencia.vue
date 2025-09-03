@@ -28,7 +28,7 @@ const alertStore = useAlertStore()
 const formulario = ref(cadastrarOcorrencia)
 
 const enviar = async () => {
-    if(!pessoaStore.getPessoa.funcionario) {
+    if(!pessoaStore?.getPessoa?.funcionario) {
         alertStore.mostrarAlerta(
             'erro',
             'Você não tem permissão para cadastrar uma ocorrência.'
@@ -57,14 +57,15 @@ const fecharModal = () => {
         margin-bottom: 24px;
         font-size: 20px;
     }
-    
+
     .butoes {
         justify-content: flex-end;
         display: flex;
         gap: 16px;
-        
+
         button {
             height: 40px;
+            width: 30%;
         }
     }
 

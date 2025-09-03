@@ -147,6 +147,7 @@ const buscarAvisos = async () => {
 
   isLoading.value = true
   const params : Partial<AvisoBuscarTodosParamsInterface> = {}
+    console.log(status.value)
 
   if(status.value.length > 3) params.ativo = status.value
   if(buscar.value) params.titulo = buscar.value
@@ -170,7 +171,7 @@ const atualizarPaginaAtual = async (novaPagina: number) => {
 };
 
 const atualizarFiltrosMobile = async (filtros: any) => {
-  status.value = filtros.situacao
+  status.value = filtros.select
   buscar.value = filtros.busca
   itensPorPagina.value = filtros.itensPorPagina
 

@@ -184,17 +184,33 @@ onMounted(() => {
       }
 
       .paginacao {
-          display: grid;
-          grid-template-columns: 1fr 1fr 1fr;
-          margin-top: 24px;
+        margin-top: 24px;
 
-          .paginador {
-              margin: 0 auto;
-          }
+        @include md {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+        }
 
-          .select-itens {
-              justify-self: end;
-          }
+        p {
+            display: none;
+
+            @include md {
+                display: block;
+            }
+        }
+
+        .paginador {
+            margin: 0 auto;
+        }
+
+        .select-itens {
+            display: none;
+
+            @include md {
+                display: block;
+                justify-self: end;
+            }
+        }
       }
   }
 }

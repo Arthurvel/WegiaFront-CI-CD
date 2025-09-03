@@ -125,27 +125,26 @@ onMounted(() => {
 
 <style lang="scss">
 
-  .form-container {
+    .form-container {
       display: flex;
       flex-direction: column;
       gap: 24px;
 
-      .formularios {
-          width: 100%;
-      }
+        .formularios {
+            width: 100%;
+        }
 
-      .input-file-com-visualizacao {
-          width: 100%;
+        .input-file-com-visualizacao {
+            width: 100%;
 
-          @include md {
-              width: auto;
-          }
-      }
+            @include md {
+                width: auto;
+            }
+        }
 
-      @include md {
-          flex-direction: row;
-          padding: 48px;
-      }
-  }
+        @include md {
+            flex-direction: row;
+        }
+    }
 
 </style>

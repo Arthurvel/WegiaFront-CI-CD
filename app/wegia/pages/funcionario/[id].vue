@@ -158,9 +158,10 @@ onMounted(async () => {
 .funcionario-id {
     display: flex;
     flex-direction: column;
+    padding: 16px;
     gap: 24px;
 
-    @include lg {
+    @include xxl {
         flex-direction: row;
         padding: 48px;
     }
@@ -173,7 +174,7 @@ onMounted(async () => {
         .input-file-com-visualizacao {
             height: auto;
             width: 100%;
-            @include lg {
+            @include xxl {
                 width: 250px;
             }
         }

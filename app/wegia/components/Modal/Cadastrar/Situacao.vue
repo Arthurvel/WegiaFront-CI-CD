@@ -19,7 +19,7 @@ const situacao = ref('')
 const enviarSituacao = async () => {
     try {
         await store.fetchCadastrarSituacao({situacao: situacao.value});
-    
+
         alertStore.mostrarAlerta('success', 'Situação cadastrada com sucesso!')
         fecharModal()
     } catch (e) {
@@ -42,14 +42,15 @@ const fecharModal = () => {
         margin-bottom: 24px;
         font-size: 20px;
     }
-    
+
     .butoes {
         justify-content: flex-end;
         display: flex;
         gap: 16px;
-        
+
         button {
             height: 40px;
+            width: 30%;
         }
     }
 

@@ -3,6 +3,7 @@
 
     <FormsCadastrar
         v-else
+        class="atendido-cadastrar"
         :etapaAtual="etapaAtual"
         :etapas="etapas"
         @stepChange="etapaAtual = $event"
@@ -113,3 +114,11 @@ const enviarTerceiroFormulario = async () => {
 }
 
 </script>
+
+<style scoped lang="scss">
+
+.atendido-cadastrar {
+    padding: 12px;
+}
+
+</style>

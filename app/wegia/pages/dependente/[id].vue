@@ -56,8 +56,8 @@ const alertStore = useAlertStore()
 
 const dependente = computed(() => dependenteStore.getDependente)
 
-menuSectionStore.setTitulo("Perfil")
-menuSectionStore.setComplemento("Páginas / Perfil")
+menuSectionStore.setTitulo("Dependente")
+menuSectionStore.setComplemento("Páginas / Dependente")
 
 const abas = ref([
   'Informações Pessoais', 'Endereço', 'Documentação',
@@ -115,6 +115,7 @@ onMounted(async () => {
   display: flex;
   flex-direction: column;
   gap: 24px;
+  padding: 8px;
 
   @include lg {
       flex-direction: row;

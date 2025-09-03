@@ -35,8 +35,6 @@ const props = defineProps<{
   tabs: string[]
 }>()
 
-console.log(props.tabs)
-
 const emit = defineEmits<{
   (e: 'update:modelValue', value: string | number): void
 }>()
@@ -73,6 +71,7 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped lang="scss">
+
 .abas-container {
   background-color: #f9f9f9;
   border-radius: 8px;
@@ -81,9 +80,10 @@ onBeforeUnmount(() => {
   position: relative;
 
   .abas-wrapper {
-    align-items: center;
     display: flex;
-    padding: 0px 48px;
+    align-items: center;
+    position: relative;
+    padding: 0;
 
     .seta {
       border: none;
@@ -91,18 +91,24 @@ onBeforeUnmount(() => {
       color: $color-primary;
       font-size: 18px;
       position: absolute;
-      top: 24px;
+      top: 50%;
       transform: translateY(-50%);
       z-index: 2;
-      transition: background 0.3s;
-    }
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
 
-    .esquerda {
-      left: 24px;
-    }
+      &.esquerda {
+        left: 8px;
+      }
 
-    .direita {
-      right: 24px;
+      &.direita {
+        right: 8px;
+      }
     }
 
     .abas {
@@ -114,6 +120,7 @@ onBeforeUnmount(() => {
       scroll-behavior: smooth;
       width: 100%;
       border-bottom: 2px solid #e0e0e0;
+      padding: 0 40px;
 
       &::-webkit-scrollbar {
         display: none;
@@ -122,7 +129,7 @@ onBeforeUnmount(() => {
       button {
         background: none;
         border: none;
-        padding: 12px 24px;
+        padding: 12px 16px;
         font-size: 14px;
         color: #666;
         white-space: nowrap;
@@ -145,7 +152,7 @@ onBeforeUnmount(() => {
       }
     }
   }
-
 }
+
 
 </style>

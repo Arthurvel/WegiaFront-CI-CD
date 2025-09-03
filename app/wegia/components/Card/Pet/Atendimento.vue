@@ -11,11 +11,11 @@
       <div v-if="atendimento.medicacao.length" class="medicacoes">
         <p><strong>Medicações:</strong></p>
         <ul>
-          <li v-for="med in atendimento.medicacao" :key="med.id_medicacao">
-            <p><strong>Nome:</strong> {{ med.medicamento.nome_medicamento }}</p>
-            <p><strong>Descrição:</strong> {{ med.medicamento.descricao_medicamento }}</p>
-            <p><strong>Aplicação:</strong> {{ med.medicamento.aplicacao }}</p>
-            <small><strong>Data da Medicação:</strong> {{ med.data_medicacao }}</small>
+          <li v-for="med in atendimento?.medicacao" :key="med.id_medicacao">
+            <p><strong>Nome:</strong> {{ med?.medicamento?.nome_medicamento }}</p>
+            <p><strong>Descrição:</strong> {{ med?.medicamento?.descricao_medicamento }}</p>
+            <p><strong>Aplicação:</strong> {{ med?.medicamento?.aplicacao }}</p>
+            <small><strong>Data da Medicação:</strong> {{ med?.data_medicacao }}</small>
           </li>
         </ul>
       </div>
@@ -37,10 +37,18 @@ defineProps<{
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     margin-bottom: 16px;
 
+    p {
+      font-size: 14px;
+
+      @include md {
+        font-size: 20px;
+      }
+    }
+
     .cabecalho {
+      color: #333;
       font-weight: bold;
       margin-bottom: 8px;
-      color: #333;
     }
 
     .corpo {

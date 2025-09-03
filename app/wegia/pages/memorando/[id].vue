@@ -108,7 +108,11 @@ fetchs()
 <style scoped lang="scss">
 .historico-id {
   border-radius: 8px;
-  padding: 24px;
+  padding: 12px;
+
+  @include lg {
+    padding: 48px;
+  }
 
   h2 {
     margin-bottom: 24px;

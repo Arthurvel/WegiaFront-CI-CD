@@ -303,7 +303,7 @@ header {
     overflow: hidden;
     position: absolute;
     top: 60px;
-    right: -140px;
+    right: -190px;
     width: 300px;
     z-index: 999;
 

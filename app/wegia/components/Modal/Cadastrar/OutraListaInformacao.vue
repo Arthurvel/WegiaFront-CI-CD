@@ -19,7 +19,7 @@ const texto = ref('')
 const enviar = async () => {
     try {
         await store.fetchCadastrarOutraListaInfos({descricao: texto.value});
-    
+
         alertStore.mostrarAlerta('success', 'Cadastro realizado com sucesso!')
         fecharModal()
     } catch (e) {
@@ -42,14 +42,15 @@ const fecharModal = () => {
         margin-bottom: 24px;
         font-size: 20px;
     }
-    
+
     .butoes {
         justify-content: flex-end;
         display: flex;
         gap: 16px;
-        
+
         button {
             height: 40px;
+            width: 30%;
         }
     }
 

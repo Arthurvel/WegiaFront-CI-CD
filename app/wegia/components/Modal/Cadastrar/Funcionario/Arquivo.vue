@@ -123,6 +123,7 @@ onMounted(async () => {
 
         button {
             height: 40px;
+            width: 30%;
         }
     }
 

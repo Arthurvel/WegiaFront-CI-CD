@@ -108,6 +108,7 @@ const handleStepChange = (index: number) => {
 <style scoped lang="scss">
 
 .cadastrar-funcionario {
+    padding: 8px;
 
     .form-container {
         display: flex;

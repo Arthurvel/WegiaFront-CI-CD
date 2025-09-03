@@ -67,7 +67,7 @@ const fecharModal = () => {
       gap: 16px;
 
       button {
-          width: 15%;
+          width: 30%;
           height: 40px;
       }
   }

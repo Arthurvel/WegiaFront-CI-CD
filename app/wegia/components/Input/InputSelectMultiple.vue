@@ -1,7 +1,7 @@
 <template>
   <div class="input-multi-select">
     <div class="input-container">
-      <div>
+      <div class="label-button">
         <label v-if="label" class="input-multi-select-label">
           {{ label }}
           <span v-if="obrigatorio">*</span>
@@ -140,6 +140,17 @@ watch(() => props.modelValue, (newVal) => {
       align-items: center;
       flex-direction: row;
       gap: 24px;
+    }
+
+    .label-button {
+      align-items: center;
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+
+      @include md {
+        display: block;
+      }
     }
 
     .input-multi-select-label {

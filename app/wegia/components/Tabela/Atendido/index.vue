@@ -1,9 +1,9 @@
-<template>   
-    <div 
+<template>
+    <div
         titulo="Funcionarios"
         class="lista-de-atendidos"
     >
-            <FiltroFuncionario 
+            <FiltroFuncionario
                 :itensPorPaginaArray="itensPorPaginaArray"
                 :itensPorPagina="itensPorPagina"
                 :busca="buscar"
@@ -17,17 +17,17 @@
             />
 
             <div class="filtros">
-                
-                <InputSelect 
+
+                <InputSelect
                     v-model="status"
                     :opcoes="statusOptions"
                     @select-change="buscarAtendidos"
                 />
 
                 <div class="filtro-busca">
-                    <InputText 
+                    <InputText
                         v-model="buscar"
-                        placeholder="Search" 
+                        placeholder="Search"
                     />
                     <Butao texto="Filtrar" @click-botao="buscarAtendidos" />
                 </div>
@@ -48,9 +48,9 @@
 
             <div class="paginacao">
                 <p>{{ paginacaoTexto }}</p>
-    
+
                 <div class="paginador">
-                    <Paginador 
+                    <Paginador
                         :paginaAtual=paginaAtual
                         :ultimaPagina=ultimaPagina
                         @atualizar-pagina="atualizarPaginaAtual"
@@ -58,7 +58,7 @@
                 </div>
 
                 <div class="select-itens">
-                    <InputSelect 
+                    <InputSelect
                         @select-change="buscarAtendidos"
                         v-model="itensPorPagina"
                         :opcoes="itensPorPaginaArray"
@@ -150,7 +150,7 @@ const buscarAtendidos = async () => {
         const a = atendidoStore.getAtendidos
         atualiazarPaginadorCompleto(a)
     })
-    
+
     isLoading.value = false
 }
 
@@ -198,7 +198,7 @@ const editarAtendido = async (value: {id_atendido: number}) => {
             display: flex;
             justify-content: flex-end;
             padding: 24px;
-            
+
             @include md {
                 display: none;
             }
@@ -235,8 +235,8 @@ const editarAtendido = async (value: {id_atendido: number}) => {
             input {
                 width: 25%;
             }
-        }  
-        
+        }
+
         .paginacao {
             display: grid;
             margin-top: 24px;
@@ -250,7 +250,7 @@ const editarAtendido = async (value: {id_atendido: number}) => {
 
                 @include md {
                     display: block;
-                }  
+                }
             }
 
             .paginador {

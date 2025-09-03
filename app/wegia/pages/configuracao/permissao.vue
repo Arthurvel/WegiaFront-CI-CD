@@ -155,6 +155,8 @@ onMounted(async () => {
 
 <style lang="scss">
 .permissao {
+  padding: 12px;
+
   @include lg {
     padding: 48px;
   }
