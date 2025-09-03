@@ -29,3 +29,16 @@ const cadastrar = async ({ formulario, imagemForm } : any) => {
 }
 
 </script>
+
+<style scoped lang="scss">
+
+.cadastrar-pet {
+    padding: 12px;
+
+    @include lg {
+        padding: 24px;
+    }
+
+}
+
+</style>

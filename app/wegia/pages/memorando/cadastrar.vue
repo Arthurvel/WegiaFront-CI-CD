@@ -62,6 +62,8 @@ fetchFuncionarios()
 <style scoped lang="scss">
 
 .memorando-cadastrar {
+  padding: 12px;
+
   @include lg {
     padding: 48px;
   }

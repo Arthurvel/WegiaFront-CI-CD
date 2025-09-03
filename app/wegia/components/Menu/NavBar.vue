@@ -7,6 +7,7 @@
             :icone="item.icone"
             :link="item.link"
             :subMenu="item.submenu"
+            :menuFechado="menuFechado"
             class="itens-menu"
         />
     </ul>
@@ -14,6 +15,10 @@
 
 <script setup lang="ts">
 import { menuConfigMixin } from '~/mixins/menuConfigMixin';
+
+defineProps<{
+  menuFechado: boolean
+}>()
 
 const pessoaStore = usePessoaStore()
 

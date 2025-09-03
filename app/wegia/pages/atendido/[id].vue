@@ -72,8 +72,8 @@ const id_atendido: number = Number(router.currentRoute.value.params.id);
 const atendido = computed(() => atendidoStore.getAtendido)
 
 
-menuSectionStore.setTitulo("Perfil")
-menuSectionStore.setComplemento("Páginas / Perfil")
+menuSectionStore.setTitulo("Atendido")
+menuSectionStore.setComplemento("Páginas / Atendido")
 
 const abas = ref([
     'Informações Pessoais', 'Endereço', 'Documentação',
@@ -130,6 +130,7 @@ onMounted(async () => {
     display: flex;
     flex-direction: column;
     gap: 24px;
+    padding: 12px;
 
     @include lg {
         flex-direction: row;

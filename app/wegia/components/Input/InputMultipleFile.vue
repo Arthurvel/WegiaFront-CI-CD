@@ -185,7 +185,7 @@ const emitirAlteracao = () => {
       color: white;
       font-weight: 600;
       cursor: pointer;
-      width: 15%;
+      width: 250px;
 
       &:disabled {
         background-color: $color-septenary;

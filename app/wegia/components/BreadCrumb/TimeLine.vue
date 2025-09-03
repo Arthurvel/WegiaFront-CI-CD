@@ -1,12 +1,12 @@
 <template>
     <div class="breadcrumb-container">
         <ul class="breadcrumb">
-            <li 
-                v-for="(step, index) in steps" 
+            <li
+                v-for="(step, index) in steps"
                 :key="index"
                 :class="{ active: index <= currentStep, completed: index < currentStep }"
             >
-                <span 
+                <span
                     @click="navigate(index)"
                 >
                     <i :class="step.icon"></i> {{ step.label }}
@@ -47,6 +47,11 @@ const navigate = (index: number) => {
         cursor: pointer;
         flex-wrap: nowrap;
         padding: 0;
+        width: 100%;
+
+        @include md {
+            justify-content: center;
+        }
 
         li {
             align-items: center;
@@ -87,7 +92,7 @@ const navigate = (index: number) => {
                         }
                     }
                 }
-  
+
             }
 
             span {

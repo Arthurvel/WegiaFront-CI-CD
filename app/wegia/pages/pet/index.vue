@@ -175,7 +175,11 @@ onMounted(async () => {
 <style scoped lang="scss">
 
 .pet {
-    padding: 48px;
+    padding: 12px;
+
+    @include lg {
+        padding: 48px;
+    }
 
     .lista-de-pet {
 
@@ -209,16 +213,32 @@ onMounted(async () => {
         }
 
         .paginacao {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
             margin-top: 24px;
+
+            @include md {
+                display: grid;
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+
+            p {
+                display: none;
+
+                @include md {
+                    display: block;
+                }
+            }
 
             .paginador {
                 margin: 0 auto;
             }
 
             .select-itens {
-                justify-self: end;
+                display: none;
+
+                @include md {
+                    display: block;
+                    justify-self: end;
+                }
             }
         }
     }

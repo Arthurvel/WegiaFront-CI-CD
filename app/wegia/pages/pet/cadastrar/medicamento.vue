@@ -25,5 +25,12 @@ menuSectionStore.setComplemento("")
 
 <style lang="scss">
 
+.cadastrar-medicamento {
+  padding: 12px;
+
+    @include lg {
+        padding: 48px;
+    }
+}
 
 </style>

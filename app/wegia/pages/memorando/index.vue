@@ -231,7 +231,7 @@ const atualizarPaginaAtual = async (novaPagina: number) => {
 };
 
 const atualizarFiltrosMobile = async (filtros: any) => {
-  status.value = filtros.situacao
+  status.value = filtros.select
   buscar.value = filtros.busca
   itensPorPagina.value = filtros.itensPorPagina
   orderBy.value = filtros.orderBy
@@ -271,7 +271,11 @@ buscarMemorando()
 <style scoped lang="scss">
 
 .memorando {
-  padding: 48px;
+    padding: 12px;
+
+    @include lg {
+        padding: 48px;
+    }
 
     .lista-de-memorando {
 
