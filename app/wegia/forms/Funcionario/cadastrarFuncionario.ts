@@ -52,8 +52,8 @@ export const cadastrarFuncionario = [
                 value: '',
                 erro: '',
                 opcoes: [
-                    { value: 'M', icon: 'fas fa-mars' },
-                    { value: 'F', icon: 'fas fa-venus' }
+                    { value: 'm', icon: 'fas fa-mars' },
+                    { value: 'f', icon: 'fas fa-venus' }
                 ],
                 validacao: ValidateForm.obrigatorio,
                 obrigatorio: true

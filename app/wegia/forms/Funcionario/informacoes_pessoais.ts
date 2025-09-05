@@ -30,8 +30,8 @@ export const informacoesPessoais = [
                 value: '',
                 erro: '',
                 opcoes: [
-                    { value: 'M', texto: "Masculino", icon: 'fas fa-mars' },
-                    { value: 'F', texto: "Feminino", icon: 'fas fa-venus' }
+                    { value: 'm', texto: "Masculino", icon: 'fas fa-mars' },
+                    { value: 'f', texto: "Feminino", icon: 'fas fa-venus' }
                 ],
                 validacao: ValidateForm.obrigatorio,
                 obrigatorio: true
@@ -83,7 +83,7 @@ export const informacoesPessoais = [
             },
         ]
     }
-        
+
 ];
 
 export const enviarInformacoesPessoais = async (formulario: { titulo: string; itens: FormularioInterface[] }[], id_pessoa: number) => {

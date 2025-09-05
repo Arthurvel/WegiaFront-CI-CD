@@ -21,7 +21,7 @@ export const cadastrarPessoaCPF = [
             }
         ]
     }
-        
+
 ];
 
 export const cadastrarPessoaAtendido = [
@@ -54,8 +54,8 @@ export const cadastrarPessoaAtendido = [
                 value: '',
                 erro: '',
                 opcoes: [
-                    { value: 'M', icon: 'fas fa-mars' },
-                    { value: 'F', icon: 'fas fa-venus' }
+                    { value: 'm', icon: 'fas fa-mars' },
+                    { value: 'f', icon: 'fas fa-venus' }
                 ],
                 validacao: ValidateForm.obrigatorio,
                 obrigatorio: true
@@ -108,7 +108,7 @@ export const cadastrarPessoaAtendido = [
             }
         ]
     }
-        
+
 ];
 
 export const enviarCadastroPessoaCPF = async (formulario: { titulo: string; itens: FormularioInterface[] }[]) => {
@@ -121,14 +121,14 @@ export const enviarCadastroPessoaCPF = async (formulario: { titulo: string; iten
 
     const formData = criarFormData(formulario)
     const cpf = formData.get("cpf") as string
-    return await pessoaStore.fetchPorCpf(cpf).then(() => {     
-        const pessoa = pessoaStore.getPessoaPorCpf   
+    return await pessoaStore.fetchPorCpf(cpf).then(() => {
+        const pessoa = pessoaStore.getPessoaPorCpf
 
         alertStore.mostrarAlerta('info', 'Pessoa ja existe! Cadastre as informações que faltam')
         return {status: 200, json: pessoa}
     }).catch(e => {
         if(e.statusCode === 404) {
-            
+
             alertStore.mostrarAlerta('info', 'Cadastre as informações que faltam')
             return {status: 404, json: {cpf: cpf}}
         } else {
@@ -139,8 +139,8 @@ export const enviarCadastroPessoaCPF = async (formulario: { titulo: string; iten
 }
 
 export const enviarCadastroPessoa = async (
-    formulario: { titulo: string; itens: FormularioInterface[] }[], 
-    imagem: {value: File | null, erro: string, mimeType: string} = {value: null, erro: '', mimeType: ''}       
+    formulario: { titulo: string; itens: FormularioInterface[] }[],
+    imagem: {value: File | null, erro: string, mimeType: string} = {value: null, erro: '', mimeType: ''}
 ) => {
     const alertStore = useAlertStore()
     const pessoaStore = usePessoaStore()
@@ -162,7 +162,7 @@ export const enviarCadastroPessoa = async (
 }
 
 export const enviarCadastroFuncionario = async (
-    formulario: { titulo: string; itens: FormularioInterface[] }[], 
+    formulario: { titulo: string; itens: FormularioInterface[] }[],
     imagem: {value: File | null, erro: string, mimeType: string} = {value: null, erro: '', mimeType: ''}
 ) => {
     const funcionarioStore = useFuncionarioStore()
@@ -172,7 +172,7 @@ export const enviarCadastroFuncionario = async (
     imagem.erro = ValidateForm.arquivoValidacao(imagem.value, imagem.mimeType)
 
     if(!validacao && imagem.erro.length > 0) return {status: 422}
-    
+
     const formData = criarFormData(formulario)
     if (imagem.value) {
         formData.append('imagem', imagem.value);
