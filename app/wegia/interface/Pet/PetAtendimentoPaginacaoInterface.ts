@@ -1,4 +1,4 @@
-export interface PetMedicamentoPaginacaoInterface {
+export interface PetAtendimentoPaginacaoInterface {
   items: PetAtendimentoInterface[];
   paginaAtual: number;
   totalPaginas: number;

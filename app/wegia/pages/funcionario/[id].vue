@@ -145,7 +145,6 @@ onMounted(async () => {
     await funcionarioStore.fetchFuncionario(id)
     // await remuneracaoStore.fetchBuscarRemuneracaoTotal(id)
     outrasInfosStore.fetchOutrasInfos({}, id)
-    documentoStore.fetchDocumentos(id_funcionario)
     const pessoaLocal = funcionarioStore.getFuncionario.pessoa
     imagemForm.value.value = pessoaLocal.imagem
     isLoading.value = false
