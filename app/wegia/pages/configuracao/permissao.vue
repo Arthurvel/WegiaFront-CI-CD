@@ -1,5 +1,6 @@
 <template>
-  <div class="permissao">
+  <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUALIZAR_PERMISSAO)">Você não possui permissão!</h2>
+  <div class="permissao" v-else>
     <section>
       <InputSelect
         v-model="perfil"
@@ -13,13 +14,14 @@
         class="input-cargo"
       />
 
-      <Abas v-model="abaSelecionada" :tabs="abas" />
+      <Abas v-if="abas" v-model="abaSelecionada" :tabs="abas" />
 
       <div v-if="formularioDaAba && perfil">
         <Forms
           v-if="!loading"
           :sectionClass="`forms-permissao`"
           :formulario="formularioDaAba"
+          :bloqueado="!pessoaStore.possuiPermissao(Permissao.VINCULAR_PERMISSAO)"
           @enviarFormulario="enviarForm"
         />
 
@@ -39,11 +41,17 @@ import { ref, computed, watch, onMounted } from 'vue'
 import { permissaoForm } from '~/forms/Configuracao/permissao'
 import type { FormularioCompletoInterface } from '~/interface/Formulario/FormularioCompletoInterface'
 
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.VISUALIZAR_PERMISSAO
+})
+
 const permissao = ref<FormularioCompletoInterface[]>(permissaoForm)
 
 const menuSectionStore = useMenuSectionStore()
 const perfilStore = usePerfilStore()
 const permissaoStore = usePermissaoStore()
+const pessoaStore = usePessoaStore()
 const alertStore = useAlertStore()
 
 menuSectionStore.setTitulo("Permissão")
@@ -53,7 +61,7 @@ const modalAberto = computed(() => perfilStore.getModalNovoPerfil)
 
 const abas = computed(() => [...new Set(permissaoStore.permissoes.map(p => p.categoria))])
 
-const formularioDaAba = computed(() => permissao.value.find(p => p.titulo === abaSelecionada.value))
+const formularioDaAba = computed(() => permissao.value.find(p => FormatString.slugify(p.titulo) === abaSelecionada.value))
 
 const abaSelecionada = ref<string>('')
 const perfil = ref<string | number>("")
@@ -95,17 +103,20 @@ watch([perfil], async ([newValue]) => {
   loading.value = true
   await perfilStore.fetchPermissaoPerfil(Number(newValue))
 
-  const idsSelecionados = perfilStore.perfilPermissao.permissoes.map(p => p.id_permissao.toString())
+  const idsSelecionados = perfilStore?.perfilPermissao?.permissoes?.map(p => p.id_permissao.toString())
 
-  permissao.value.forEach(grupo => {
-    grupo.itens.forEach(item => {
-      const opcoesDaCategoria = item?.opcoes?.map(op => op.value.toString())
-      if (opcoesDaCategoria && item) {
-        const selecionados = idsSelecionados.filter(id => opcoesDaCategoria.includes(id))
-        item.value = selecionados.join(",")
-      }
+  if(idsSelecionados) {
+    permissao.value.forEach(grupo => {
+      grupo.itens.forEach(item => {
+        const opcoesDaCategoria = item?.opcoes?.map(op => op.value.toString())
+        if (opcoesDaCategoria && item) {
+          const selecionados = idsSelecionados.filter(id => opcoesDaCategoria.includes(id))
+          item.value = selecionados.join(",")
+        }
+      })
     })
-  })
+
+  }
 
   loading.value = false
 })
@@ -135,13 +146,17 @@ onMounted(async () => {
   }))
 
   if (permissao.value.length) {
-    abaSelecionada.value = permissao.value[0].titulo
+    abaSelecionada.value = FormatString.slugify(permissao.value[0].titulo)
   }
+
 })
+
 </script>
 
 <style lang="scss">
 .permissao {
+  padding: 12px;
+
   @include lg {
     padding: 48px;
   }

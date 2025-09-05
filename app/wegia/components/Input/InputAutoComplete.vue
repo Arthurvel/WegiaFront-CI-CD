@@ -104,6 +104,8 @@ onMounted(() => {
   if (props.storeOpcoes) {
     const { store, stateProp } = props.storeOpcoes
     sugestoes.value = store()[stateProp] || []
+    console.log(store)
+    console.log(stateProp)
     console.log(sugestoes.value)
   }
 })
@@ -173,11 +175,13 @@ onMounted(() => {
 
     ul {
       list-style: none;
-      bottom: -32px;
+      top: 48px;
       margin: 0;
       padding: 0;
       position: absolute;
       width: 100%;
+      max-height: 250px;
+      overflow-y: auto;
       z-index: 99;
 
       li {

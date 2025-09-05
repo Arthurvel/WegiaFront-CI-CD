@@ -4,10 +4,10 @@
 
         <div>
             <span>Descrição</span>
-            <InputSelect 
-                v-model="selectValue.value" 
-                :erro="selectValue.erro" 
-                :opcoes="select" 
+            <InputSelect
+                v-model="selectValue.value"
+                :erro="selectValue.erro"
+                :opcoes="select"
                 :storeOpcoes="{
                     store: useOutrasInfosStore,
                     abrirModal: 'setModalOutrasListaInfosAberto'
@@ -15,8 +15,8 @@
             />
 
             <span>Dados</span>
-            <InputTextArea 
-                v-model="textAreaValeu.value" 
+            <InputTextArea
+                v-model="textAreaValeu.value"
                 :erro="textAreaValeu.erro"
             />
 
@@ -58,8 +58,8 @@ const textAreaValeu = reactive({
     erro: ''
 })
 
-const enviar = async () => { 
-    selectValue.erro = '' 
+const enviar = async () => {
+    selectValue.erro = ''
     textAreaValeu.erro = ''
 
     if(selectValue.value <= 0 || !selectValue.value) {
@@ -108,14 +108,15 @@ onMounted(async () => {
         margin-bottom: 24px;
         font-size: 20px;
     }
-    
+
     .butoes {
         justify-content: flex-end;
         display: flex;
         gap: 16px;
-        
+
         button {
             height: 40px;
+            width: 30%;
         }
     }
 

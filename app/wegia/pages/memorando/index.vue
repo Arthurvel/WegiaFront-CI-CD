@@ -1,5 +1,6 @@
 <template>
-  <section class="memorando">
+  <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUALIZAR_MEMORANDO)">Você não possui permissão!</h2>
+  <section class="memorando" v-else>
 
       <ListaDeDados
           titulo="Memorandos"
@@ -60,7 +61,7 @@
                     </button>
 
                     <button
-                        v-if="linha.criado_por == pessoaLogada.id_pessoa"
+                        v-if="linha.criado_por == pessoaLogada?.id_pessoa"
                         title="Arquivado"
                         class="status-btn arquivado"
                         :aria-pressed="false"
@@ -119,6 +120,11 @@
 import type { MemorandoBuscarTodosParamsInterface } from '~/interface/Memorando/MemorandoBuscarTodosParamsInterface';
 import type { MemorandoCaixaDeEntradaPaginacaoInterface } from '~/interface/Memorando/MemorandoCaixaDeEntradaPaginacaoInterface';
 
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.VISUALIZAR_MEMORANDO
+})
+
 const router = useRouter();
 const memorandoStore = useMemorandoStore()
 const menuSectionStore = useMenuSectionStore()
@@ -136,19 +142,24 @@ const itensPorPaginaArray = ref([
 ])
 
 const cabecalho = ref([
-  {nome: 'Titulo', chave: 'titulo'},
-  {nome: 'Origem', chave: 'origem'},
-  {nome: 'Data', chave: 'data'},
-  {nome: 'Status', chave: 'status_memorando'},
-  {nome: 'Acao', chave: 'acao'},
+    {nome: 'Titulo', chave: 'titulo', ordenavel: true},
+    {nome: 'Origem', chave: 'origem', ordenavel: true},
+    {nome: 'Data', chave: 'data', ordenavel: true},
+    {nome: 'Status', chave: 'status_memorando', ordenavel: true},
+    {nome: 'Acao', chave: 'acao', ordenavel: false},
 ])
 
-const botoes = ref([
-    { titulo: "Não Lido", class: 'status-btn nao-lido', click: 'Não Lido', icone: 'fa-regular fa-envelope'},
-    { titulo: "Lido", class: 'status-btn nao-lido', click: 'Lido', icone: 'fa-regular fa-envelope-open'},
-    { titulo: "Importante", class: 'status-btn importante', click: 'Importante', icone: 'fa-solid fa-circle-exclamation'},
-    { titulo: "Pendente", class: 'status-btn pendente', click: 'Pendente', icone: 'fa-regular fa-clock'},
-])
+const botoes = computed(() => {
+
+    if(!pessoaStore.possuiPermissao(Permissao.ATUALIZAR_MEMORANDO)) return []
+
+    return [
+        { titulo: "Não Lido", class: 'status-btn nao-lido', click: 'Não Lido', icone: 'fa-regular fa-envelope'},
+        { titulo: "Lido", class: 'status-btn lido', click: 'Lido', icone: 'fa-regular fa-envelope-open'},
+        { titulo: "Importante", class: 'status-btn importante', click: 'Importante', icone: 'fa-solid fa-circle-exclamation'},
+        { titulo: "Pendente", class: 'status-btn pendente', click: 'Pendente', icone: 'fa-regular fa-clock'},
+    ]
+})
 
 const itensPorPagina = ref(10)
 const status = ref('')
@@ -220,7 +231,7 @@ const atualizarPaginaAtual = async (novaPagina: number) => {
 };
 
 const atualizarFiltrosMobile = async (filtros: any) => {
-  status.value = filtros.situacao
+  status.value = filtros.select
   buscar.value = filtros.busca
   itensPorPagina.value = filtros.itensPorPagina
   orderBy.value = filtros.orderBy
@@ -244,7 +255,7 @@ const marcarStatus = async (linha: any, status: string) => {
 
         buscarMemorando()
     } catch (e) {
-        alertStore.mostrarAlerta('success', 'Erro ao atualizar Memorando!')
+        alertStore.mostrarAlerta('error', 'Erro ao atualizar Memorando!')
         console.log(e)
     }
 };
@@ -260,7 +271,11 @@ buscarMemorando()
 <style scoped lang="scss">
 
 .memorando {
-  padding: 48px;
+    padding: 12px;
+
+    @include lg {
+        padding: 48px;
+    }
 
     .lista-de-memorando {
 
@@ -356,6 +371,13 @@ buscarMemorando()
                 transition: all 0.2s ease-in-out;
 
 
+                &.lido {
+                    color: $color-success;
+
+                    &:hover {
+                        background-color: rgba( $color-success, 0.1);
+                    }
+                }
 
                 &.nao-lido {
                     color: $color-primary;
@@ -407,14 +429,14 @@ buscarMemorando()
             font-size: 14px;
             text-align: center;
 
+            &.lido {
+                color: $color-success;
+                background-color: rgba( $color-success, 0.1);
+            }
+
             &.nao-lido {
                 background-color: rgba($color-primary, 0.1);
                 color: $color-primary;
-            }
-
-            &.lido {
-                background-color: rgba($color-senary, 0.1);
-                color: $color-senary;
             }
 
             &.importante {

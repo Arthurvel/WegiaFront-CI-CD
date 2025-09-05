@@ -1,5 +1,6 @@
 <template>
-  <section class="memorando">
+  <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUALIZAR_MEMORANDO)">Você não possui permissão!</h2>
+  <section class="memorando" v-else>
 
       <ListaDeDados
           titulo="Memorandos"
@@ -92,10 +93,13 @@
 
 <script setup lang="ts">
 
-import type { MemorandoBuscarTodosParamsInterface } from '~/interface/Memorando/MemorandoBuscarTodosParamsInterface';
-import type { MemorandoCaixaDeEntradaPaginacaoInterface } from '~/interface/Memorando/MemorandoCaixaDeEntradaPaginacaoInterface';
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.VISUALIZAR_MEMORANDO
+})
 
 const router = useRouter();
+const pessoaStore = usePessoaStore()
 const memorandoStore = useMemorandoStore()
 const menuSectionStore = useMenuSectionStore()
 
@@ -110,10 +114,10 @@ const itensPorPaginaArray = ref([
 ])
 
 const cabecalho = ref([
-  {nome: 'Titulo', chave: 'titulo'},
-  {nome: 'Origem', chave: 'origem'},
-  {nome: 'Data', chave: 'data'},
-  {nome: 'Status', chave: 'status_memorando'}
+  {nome: 'Titulo', chave: 'titulo', ordenavel: true},
+  {nome: 'Origem', chave: 'origem', ordenavel: true},
+  {nome: 'Data', chave: 'data', ordenavel: true},
+  {nome: 'Status', chave: 'status_memorando', ordenavel: true}
 ])
 
 const itensPorPagina = ref(10)
@@ -185,7 +189,7 @@ const atualizarPaginaAtual = async (novaPagina: number) => {
 };
 
 const atualizarFiltrosMobile = async (filtros: any) => {
-  status.value = filtros.situacao
+  status.value = filtros.select
   buscar.value = filtros.busca
   itensPorPagina.value = filtros.itensPorPagina
   orderBy.value = filtros.orderBy
@@ -206,7 +210,11 @@ buscarMemorando()
 <style scoped lang="scss">
 
 .memorando {
-  padding: 48px;
+    padding: 12px;
+
+    @include lg {
+        padding: 48px;
+    }
 
     .lista-de-memorando {
 
@@ -301,7 +309,13 @@ buscarMemorando()
                 padding: 8px 10px;
                 transition: all 0.2s ease-in-out;
 
+                &.lido {
+                    color: $color-success;
 
+                    &:hover {
+                        background-color: rgba( $color-success, 0.1);
+                    }
+                }
 
                 &.nao-lido {
                     color: $color-primary;
@@ -359,8 +373,8 @@ buscarMemorando()
             }
 
             &.lido {
-                background-color: rgba($color-senary, 0.1);
-                color: $color-senary;
+                color: $color-success;
+                background-color: rgba( $color-success, 0.1);
             }
 
             &.importante {

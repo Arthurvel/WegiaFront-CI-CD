@@ -10,9 +10,9 @@ export const outros = [
                 placeholder: 'Ex: 123.45678.91-0',
                 type: 'text',
                 mask: '###.#####.##-#',
-                value: '', 
+                value: '',
                 erro: '',
-                regex: /\D/g, 
+                regex: /\D/g,
                 formatarParaEnviar: [/\D/g, ''],
                 formatarParaAdicionarNoForm: FormatarParaForm.formatarPIS,
                 validacao: ValidateForm.validarPIS,
@@ -23,7 +23,7 @@ export const outros = [
                 placeholder: 'Ex: 1234567/8910',
                 type: 'text',
                 mask: '#######/####',
-                regex: /\D/g, 
+                regex: /\D/g,
                 formatarParaEnviar: [/\D/g, ''],
                 formatarParaAdicionarNoForm: FormatarParaForm.formatarCTPS,
                 validacao: ValidateForm.validarCTPS,
@@ -38,14 +38,14 @@ export const outros = [
                 erro: '',
                 max: 2,
             },
-            { 
+            {
                 nome: 'numero_titulo',
                 label: "Título de Eleitor",
                 type: 'text',
                 placeholder: 'Ex: 123456789012',
                 value: '',
                 erro: '',
-                regex: /\D/g, 
+                regex: /\D/g,
                 max: 12,
                 formatarParaEnviar: [/\D/g, ''],
                 validacao: ValidateForm.validarTituloEleitor,
@@ -95,14 +95,14 @@ export const outros = [
                 erro: '',
             },
             {
-                nome: 'id_cargo',
+                nome: 'id_perfil',
                 label: "Cargo",
                 type: 'select',
                 storeOpcoes: {
-                    store: useCargoStore,
-                    action: 'fetchCargo',
-                    stateProp: 'getCargoParaSelect',
-                    abrirModal: 'setModalAberto'
+                    store: usePerfilStore,
+                    action: 'fetchPerfis',
+                    stateProp: 'getPerfisSelect',
+                    abrirModal: 'toggleModalNovoPerfil'
                 },
                 opcoes: [],
                 value: '',
@@ -110,7 +110,7 @@ export const outros = [
             },
         ]
     }
-        
+
 ];
 
 export const enviarOutros = async (formulario: { titulo: string; itens: FormularioInterface[] }[], id_funcionario: number) => {
@@ -122,7 +122,7 @@ export const enviarOutros = async (formulario: { titulo: string; itens: Formular
     if(!validacao) return
 
     const formData = criarFormData(formulario)
-    formData.delete('cpf'); 
+    formData.delete('cpf');
     const json = formDataParaJson(formData) as JSON;
 
     await funcionario.fetchAtualizarFuncionario(json, id_funcionario).then((response) => {

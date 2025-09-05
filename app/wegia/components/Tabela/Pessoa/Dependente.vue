@@ -1,13 +1,15 @@
 <template>
+<h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUALIZAR_DEPENDENTE)">Você não possui permissão!</h2>
 
-<SectionTabelaFiltroPaginacao 
+<SectionTabelaFiltroPaginacao
+    v-else
     :cabecalhos="[
-        { nome: 'Nome', chave: 'nome' },
-        { nome: 'Parentesco', chave: 'parentesco' },
-        { nome: 'Ação', chave: 'acao' }
-    ]" 
+        { nome: 'Nome', chave: 'nome', ordenavel: true },
+        { nome: 'Parentesco', chave: 'parentesco', ordenavel: true },
+        { nome: 'Ação', chave: 'acao', ordenavel: false }
+    ]"
     :linhas="dependentes"
-    :acao="['deletar']"
+    :acao="['editar', 'deletar']"
     :orderBy="orderBy"
     :buscar="buscar"
     :itensPorPagina="itensPorPagina"
@@ -15,7 +17,9 @@
     :ultimaPagina="ultimaPagina"
     :totalItens="totalItens"
     :textoBotao="textoBotao"
+    :botaoAparecer="pessoaStore.possuiPermissao(Permissao.CRIAR_DEPENDENTE)"
     @click-botao="dependenteStore.setModal"
+    @editar="editar"
     @excluir="excluir"
     @update:pagina-atual="paginaAtual = $event"
     @update:buscar="buscar = $event"
@@ -33,21 +37,17 @@
 
 <script setup lang="ts">
 
-import type { PessoaInterface } from '~/interface/Pessoa/PessoaInterface';
-
 const props = defineProps({
-    id_funcionario: {
-        type: Number,
-        required: true
-    },
     pessoa: {
         type: Object as () => PessoaInterface,
         required: true
     }
 })
 
+const router = useRouter()
 const alertStore = useAlertStore()
-const dependenteStore = usePessoaDependenteStore()
+const dependenteStore = useDependenteStore()
+const pessoaStore = usePessoaStore()
 
 const dependentes = computed(() =>  {
     const items = dependenteStore.getDependentes.items
@@ -85,15 +85,22 @@ const excluir = async (dados : {id_dependente: number}) => {
     })
 }
 
+const editar = async (dados : {id_dependente: number}) => {
+    router.push('/dependente/' + dados.id_dependente)
+}
+
 const buscarDependentes = async () => {
-    await dependenteStore.fetchDependentes(props.pessoa.id_pessoa, {
-        buscar:  buscar.value,
-        itensPorPagina: itensPorPagina.value,
-        pagina: paginaAtual.value,
-        ordenacao: orderBy.value.orderBy,
-        tipoOrdenacao: orderBy.value.tipoOrderBy,
-        with: 'dependente'
-    }).then(() => {
+
+    const params: any = {}
+
+    if(buscar.value) params.buscar = buscar.value
+    if(orderBy.value.orderBy) params.ordenacao = orderBy.value.orderBy
+    if(orderBy.value.tipoOrderBy) params.tipoOrdenacao = orderBy.value.tipoOrderBy
+    params.pagina = paginaAtual.value
+    params.itensPorPagina = itensPorPagina.value
+    params.with = 'dependente'
+
+    await dependenteStore.fetchDependentes(props.pessoa.id_pessoa, params).then(() => {
         const depLocal = dependenteStore.getDependentes
 
         itensPorPagina.value = depLocal.itensPorPagina
@@ -113,12 +120,7 @@ watch([buscar, itensPorPagina, paginaAtual, orderBy], async () => {
 })
 
 onMounted(async () => {
-    if(
-        !dependenteStore.getDependentes.items?.length ||
-        (dependenteStore.getDependentes.items?.[0] && dependenteStore.getDependentes.items[0].id_funcionario !== props.id_funcionario)
-    ) {
-        await buscarDependentes()
-    }
+    await buscarDependentes()
 })
 
 </script>

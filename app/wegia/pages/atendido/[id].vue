@@ -1,37 +1,52 @@
 <template>
-    <div class="atendido-id">
-        <InputFileComVisualizacao v-model="imagemForm.value" :mimeType="imagemForm.mimeType" :erro="imagemForm.erro" >
+    <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUALIZAR_ATENDIDO)">Você não possui permissão!</h2>
+    <div class="atendido-id" v-else>
+        <InputFileComVisualizacao v-model="imagemForm.value" :mimeType="imagemForm.mimeType" :erro="imagemForm.erro" :semPermissao="!pessoaStore.possuiPermissao(Permissao.ATUALIZAR_PESSOA)" >
             <template #embaixoImagem>
-                <Butao texto="Atualizar" class="botao-atualizar-imagem" @click-botao="salvarImagem"/>
+                <Butao texto="Atualizar" class="botao-atualizar-imagem" @click-botao="salvarImagem" v-if="pessoaStore.possuiPermissao(Permissao.ATUALIZAR_PESSOA)" />
             </template>
         </InputFileComVisualizacao>
 
         <div class="formularios">
             <Loading v-if="isLoading" class="loading" />
-            <Abas :tabs="abas" v-else >
-                <template #0>
-                    <FormsPessoaInformacoesPessoais :pessoa="atendido.pessoa" v-if="atendido.pessoa" />
+            <Abas :tabs="abas" v-model="abaAberta" v-else >
+                <template #informacoes-pessoais>
+                    <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUALIZAR_ATENDIDO)">Você não possui permissão!</h2>
+
+                    <div v-else>
+                        <FormsPessoaInformacoesPessoais :pessoa="atendido.pessoa" v-if="atendido.pessoa" />
+                    </div>
+
                 </template>
 
-                <template #1>
-                    <FormsPessoaEndereco :pessoa="atendido.pessoa" v-if="atendido.pessoa" />
+                <template #endereco>
+                    <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUALIZAR_ATENDIDO)">Você não possui permissão!</h2>
+
+                    <div v-else>
+                        <FormsPessoaEndereco :pessoa="atendido.pessoa" v-if="atendido.pessoa" />
+                    </div>
                 </template>
 
-                <template #2>
-                    <FormsPessoaDocumentacao :pessoa="atendido.pessoa" v-if="atendido.pessoa" />
+                <template #documentacao>
+                    <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUALIZAR_ATENDIDO)">Você não possui permissão!</h2>
+
+                    <div v-else>
+                        <FormsPessoaDocumentacao :pessoa="atendido.pessoa" v-if="atendido.pessoa" />
+                    </div>
                 </template>
 
-                <template #3>
-                    <TabelaFuncionarioArquivos 
-                        :id_funcionario="id_atendido"
+                <template #arquivos>
+                    <TabelaPessoaArquivo
+                        v-if="atendido?.pessoa?.id_pessoa"
+                        :id_pessoa="atendido?.pessoa?.id_pessoa"
                     />
                 </template>
 
-                <template #4>
-                    <TabelaPessoaDependente :pessoa="atendido.pessoa" :id_funcionario="id_atendido" />
+                <template #dependentes>
+                    <TabelaPessoaDependente v-if="atendido.pessoa" :pessoa="atendido.pessoa"/>
                 </template>
 
-                <template #5>
+                <template #ocorrencias>
                     <TabelaAtendidoOcorrencia :atendido="atendido"  />
                 </template>
             </Abas>
@@ -40,6 +55,11 @@
 </template>
 
 <script setup lang="ts">
+
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.VISUALIZAR_ATENDIDO
+})
 
 const router = useRouter();
 const menuSectionStore = useMenuSectionStore()
@@ -52,15 +72,20 @@ const id_atendido: number = Number(router.currentRoute.value.params.id);
 const atendido = computed(() => atendidoStore.getAtendido)
 
 
-menuSectionStore.setTitulo("Perfil")
-menuSectionStore.setComplemento("Páginas / Perfil")
+menuSectionStore.setTitulo("Atendido")
+menuSectionStore.setComplemento("Páginas / Atendido")
 
 const abas = ref([
-    'Informações Pessoais', 'Endereço', 'Documentação', 
+    'Informações Pessoais', 'Endereço', 'Documentação',
     'Arquivos', 'Dependentes', 'Ocorrências'
 ])
+const abaAberta = ref('informacoes-pessoais')
 
-const imagemForm = ref({
+const imagemForm = ref<{
+    value: null | File | string,
+    erro: string,
+    mimeType: string
+}>({
     value: null,
     erro: '',
     mimeType: 'png|jpg|jpeg'
@@ -75,7 +100,7 @@ const salvarImagem = async () => {
     formData.append('imagem', imagemForm.value.value)
 
     if(!atendido.value.pessoa) return
-    
+
     await pessoaStore.fetchAtualizarImagemPessoa(formData, atendido.value.pessoa.id_pessoa).then(() => {
         alertStore.mostrarAlerta('success', 'Foto de perfil atualizada com sucesso')
     }).catch(() => {
@@ -105,7 +130,8 @@ onMounted(async () => {
     display: flex;
     flex-direction: column;
     gap: 24px;
-    
+    padding: 12px;
+
     @include lg {
         flex-direction: row;
         padding: 48px;

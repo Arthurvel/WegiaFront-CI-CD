@@ -1,10 +1,14 @@
 <template>
     <Modal @fechar-modal="fecharModal" >
-        <p v-if="texto">{{ texto }}</p>
-        <InputText v-model="valor" :placeholder="placeholder" />
-        <div class="butoes">
-            <Butao texto="Cancelar" :class="'erro'" @click-botao="fecharModal" />
-            <Butao texto="Ok" @click-botao="enviar" />
+
+        <h2 class="sem-permissao" v-if="semPermissao">Você não possui permissão!</h2>
+        <div v-else>
+            <p v-if="texto">{{ texto }}</p>
+            <InputText v-model="valor" :placeholder="placeholder" />
+            <div class="butoes">
+                <Butao texto="Cancelar" :class="'erro'" @click-botao="fecharModal" />
+                <Butao texto="Ok" @click-botao="enviar" />
+            </div>
         </div>
     </Modal>
 </template>
@@ -13,7 +17,11 @@
 
 defineProps({
     texto: String,
-    placeholder: String
+    placeholder: String,
+    semPermissao: {
+        type: Boolean,
+        default: false
+    }
 })
 
 const valor = ref('')
@@ -38,14 +46,14 @@ const fecharModal = () => {
         margin-bottom: 24px;
         font-size: 20px;
     }
-    
+
     .butoes {
         justify-content: flex-end;
         display: flex;
         gap: 16px;
-        
+
         button {
-            width: 15%;
+            width: 30%;
             height: 40px;
         }
     }

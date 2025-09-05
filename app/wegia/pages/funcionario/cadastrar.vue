@@ -1,58 +1,68 @@
 <template>
-    <div class="cadastrar-funcionario">
-        <BreadCrumbTimeLine 
-            :steps=etapas
-            :currentStep="etapaAtual"
-            @navigate="handleStepChange"
-        />
-
-        <div class="form-container">
-
-            <InputFileComVisualizacao 
-                v-model="imagemForm.value" 
-                :erro="imagemForm.erro"
-                :mimeType="imagemForm.mimeType"
-                v-if="etapaAtual == 2"
+        <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.CRIAR_FUNCIONARIO)">Você não possui permissão!</h2>
+        <div class="cadastrar-funcionario" v-else>
+            <BreadCrumbTimeLine
+                :steps=etapas
+                :currentStep="etapaAtual"
+                @navigate="handleStepChange"
             />
 
-            <div class="formularios">
-                
-                <FormsVariasSessoes 
-                    v-if="etapaAtual == 1"
-                    :titulo="titulo"
-                    :formulario="primeiroForm"
-                    @enviarFormulario="enviarPrimeiroFormulario"
-                />
-    
-                <FormsVariasSessoes 
-                    v-if="etapaAtual == 2"
-                    :titulo="titulo"
-                    :formulario="segundoForm"
-                    @enviarFormulario="enviarSegundoFormulario"
-                />
-            </div>
-            
-        </div>
+            <div class="form-container">
 
-        <ModalCadastrarSituacao v-if="modalSituacaoAberto" />
-        <ModalCadastrarCargo v-if="modalCargoAberto" />
-    </div>
+                <InputFileComVisualizacao
+                    v-model="imagemForm.value"
+                    :erro="imagemForm.erro"
+                    :mimeType="imagemForm.mimeType"
+                    v-if="etapaAtual == 2"
+                />
+
+                <div class="formularios">
+
+                    <FormsVariasSessoes
+                        v-if="etapaAtual == 1"
+                        :titulo="titulo"
+                        :formulario="primeiroForm"
+                        @enviarFormulario="enviarPrimeiroFormulario"
+                    />
+
+                    <FormsVariasSessoes
+                        v-if="etapaAtual == 2"
+                        :titulo="titulo"
+                        :formulario="segundoForm"
+                        @enviarFormulario="enviarSegundoFormulario"
+                    />
+                </div>
+
+            </div>
+
+            <ModalCadastrarSituacao v-if="modalSituacaoAberto" />
+            <ModalCadastrarFuncionarioPerfil
+                v-if="modalPerfil"
+                @fechar-modal="perfilStore.toggleModalNovoPerfil"
+            />
+        </div>
 </template>
 
 <script setup lang="ts">
 
 import { cadastrarFuncionario, cadastrarFuncionarioCpf, enviarCadastroFuncionario, enviarCadastroFuncionarioCPF } from '~/forms/Funcionario/cadastrarFuncionario';
 
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.CRIAR_FUNCIONARIO
+})
+
 const router = useRouter();
 const menuSectionStore = useMenuSectionStore()
 const situacaoStore = useSituacaoStore()
-const cargoStore = useCargoStore()
+const perfilStore = usePerfilStore()
+const pessoaStore = usePessoaStore()
 
 menuSectionStore.setTitulo("Cadastrar")
 menuSectionStore.setComplemento("Digite seu CPF")
 
 const modalSituacaoAberto = computed(() => situacaoStore.getModalAberto)
-const modalCargoAberto = computed(() => cargoStore.getModalAberto)
+const modalPerfil = computed(() => perfilStore.getModalNovoPerfil)
 
 const etapas = [
     { label: 'Adicionar CPF', icon: 'fa-solid fa-id-card' },
@@ -67,7 +77,7 @@ const imagemForm = reactive({ value: null, erro: '', mimeType: 'png|jpg|jpeg'})
 
 const enviarPrimeiroFormulario = async () => {
     const data = await enviarCadastroFuncionarioCPF(primeiroForm)
-    
+
     if(
         data.status === 200 ||
         data.status === 404
@@ -91,7 +101,6 @@ const enviarSegundoFormulario = async () => {
 
 const handleStepChange = (index: number) => {
     if(index + 1 <= etapaAtual.value) etapaAtual.value = index + 1
-    
 }
 
 </script>
@@ -99,6 +108,7 @@ const handleStepChange = (index: number) => {
 <style scoped lang="scss">
 
 .cadastrar-funcionario {
+    padding: 8px;
 
     .form-container {
         display: flex;

@@ -5,5 +5,6 @@ export interface AvisoInterface {
   data_criacao: string
   descricao: string
   nivel: string
+  url: string
   titulo: string
 }

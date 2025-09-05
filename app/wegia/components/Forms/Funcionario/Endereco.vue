@@ -1,6 +1,7 @@
 <template>
-    <FormsEditarBlock 
+    <FormsEditarBlock
         :formulario="formulario"
+        :permissaoEditar="permissaoEditar"
         @enviarFormulario="enviarFormulario"
     />
 </template>
@@ -13,7 +14,8 @@ const funcionarioStore = useFuncionarioStore()
 const cepStore = useCepStore()
 
 const props = defineProps({
-    id_funcionario: Number
+    id_funcionario: Number,
+    permissaoEditar: Boolean
 })
 
 const funcionario = computed(() => funcionarioStore.getFuncionario)
@@ -37,7 +39,7 @@ onMounted(async () => {
     if((!funcionarioLocal || funcionarioLocal.id_funcionario !== props.id_funcionario) && props.id_funcionario) {
         await funcionarioStore.fetchFuncionario(props.id_funcionario)
     }
-    
+
     preencherFormulario(funcionarioStore.getFuncionario.pessoa, formulario)
 
 })

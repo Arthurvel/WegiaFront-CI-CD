@@ -37,7 +37,7 @@ class ValidateForm {
         }
         restante = (soma * 10) % 11;
         if (restante === 10) restante = 0;
-        
+
         return restante === parseInt(cpfLimpo.charAt(10)) ? "" : "CPF inválido!";
     }
 
@@ -97,7 +97,7 @@ class ValidateForm {
     }
 
     validacaoRg(rg: string) {
-        const rgLimpo = rg.replace(/[^0-9A-Za-z]/g, ""); 
+        const rgLimpo = rg.replace(/[^0-9A-Za-z]/g, "");
 
         if(/^(\d)\1+$/.test(rgLimpo)) {
             return 'Rg Inválido';
@@ -107,30 +107,30 @@ class ValidateForm {
 
     validarPIS(pis: string): String {
         const pisLimpo = pis.replace(/\D/g, '');
-        
+
         if (pisLimpo.length !== 11) {
             return 'PIS inválido. Deve ter 11 dígitos.';
         }
-    
+
         const pesos = [3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
 
         let soma = 0;
         for (let i = 0; i < 10; i++) {
             soma += parseInt(pisLimpo.charAt(i)) * pesos[i];
         }
-    
+
         const resto = soma % 11;
         const digitoVerificador = resto === 0 || resto === 1 ? 0 : 11 - resto;
-    
+
         if (parseInt(pisLimpo.charAt(10)) !== digitoVerificador) {
             return 'PIS inválido. O dígito verificador está incorreto.';
         }
-    
+
         return '';
     }
 
     validarCTPS(ctps: string) : String {
-        const ctpsLimpo = ctps.replace(/[^0-9A-Za-z]/g, ""); 
+        const ctpsLimpo = ctps.replace(/[^0-9A-Za-z]/g, "");
 
         if(/^(\d)\1+$/.test(ctpsLimpo)) {
             return 'CTPS Inválido.';
@@ -143,7 +143,7 @@ class ValidateForm {
     }
 
     validarTituloEleitor(titulo: string) : String {
-        const tituloLimpo = titulo.replace(/[^0-9A-Za-z]/g, ""); 
+        const tituloLimpo = titulo.replace(/[^0-9A-Za-z]/g, "");
 
         if(tituloLimpo.length != 12) {
             return 'Titulo Inválido. Precisa conter 12 digitos.'
@@ -151,7 +151,7 @@ class ValidateForm {
 
         return ''
     }
-    
+
 
     /**
      * Valida o Formulario com um padrao de objeto enviado
@@ -164,21 +164,21 @@ class ValidateForm {
         for (const a of array) {
             for (const obj of a.itens) {
                 obj.erro = '';
-    
+
                 if (obj.obrigatorio && !obj.value.length) {
                     obj.erro = "Campo Obrigatório!";
                 }
-    
+
                 if (obj.validacao) {
                     obj.erro = await obj.validacao(obj.value);
                 }
-    
+
                 if (obj.erro.length > 0) {
                     tudoCerto = false;
                 }
             }
         }
-    
+
         return tudoCerto
     }
 }

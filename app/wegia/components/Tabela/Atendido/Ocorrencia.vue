@@ -1,9 +1,11 @@
-<template>   
-    <div 
+<template>
+    <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUARLIZAR_OCORRENCIA)">Você não possui permissão!</h2>
+    <div
+        v-else
         titulo="Funcionarios"
         class="lista-de-atendidos"
     >
-            <FiltroFuncionario 
+            <FiltroFuncionario
                 :itensPorPaginaArray="itensPorPaginaArray"
                 :itensPorPagina="itensPorPagina"
                 :busca="buscar"
@@ -16,20 +18,20 @@
                 class="filtro-mobile"
             />
 
-            <Butao :texto="textoBotao" class="nova-ocorrencia" @click="atendidoStore.toggleModal" />
+            <Butao :texto="textoBotao" class="nova-ocorrencia" @click="atendidoStore.toggleModal" v-if="pessoaStore.possuiPermissao(Permissao.CRIAR_OCORRENCIA)" />
 
             <div class="filtros">
-                
-                <InputSelect 
+
+                <InputSelect
                     v-model="tipo"
                     :opcoes="tipoOptions"
                     @select-change="buscarOcorrencias"
                 />
 
                 <div class="filtro-busca">
-                    <InputText 
+                    <InputText
                         v-model="buscar"
-                        placeholder="Search" 
+                        placeholder="Search"
                     />
                     <Butao texto="Filtrar" @click-botao="buscarOcorrencias" />
                 </div>
@@ -43,16 +45,15 @@
                 :linhas="ocorrencias"
                 :orderBy="orderBy"
                 :tipoOrderBy="tipoOrderBy"
-                :acao="['editar']"
                 @atualizar-orderBy="atualizarOrderBy"
-                @editar="editarAtendido"
+                @click-linha="clickLinha"
             />
 
             <div class="paginacao">
                 <p>{{ paginacaoTexto }}</p>
-    
+
                 <div class="paginador">
-                    <Paginador 
+                    <Paginador
                         :paginaAtual=paginaAtual
                         :ultimaPagina=ultimaPagina
                         @atualizar-pagina="atualizarPaginaAtual"
@@ -60,7 +61,7 @@
                 </div>
 
                 <div class="select-itens">
-                    <InputSelect 
+                    <InputSelect
                         @select-change="buscarOcorrencias"
                         v-model="itensPorPagina"
                         :opcoes="itensPorPaginaArray"
@@ -72,7 +73,13 @@
 
     <ModalCadastrarAtendidoOcorrencia
         :id_atendido="atendido.idatendido"
-        v-if="modalAberto" 
+        v-if="modalAberto"
+    />
+
+    <ModalPessoaAtendidoOcorrencia
+        v-if="ocorrencia"
+        :ocorrencia="ocorrencia"
+        @fechar-modal="clickLinha"
     />
 </template>
 
@@ -88,9 +95,9 @@ const props = defineProps({
     }
 })
 
-const router = useRouter()
 const atendidoStore = useAtendidoStore()
 const ocorrenciaStore = useOcorrenciaStore()
+const pessoaStore = usePessoaStore()
 
 const itensPorPaginaArray = ref([
     {texto: '10', value: 10},
@@ -101,9 +108,8 @@ const itensPorPaginaArray = ref([
 
 
 const cabecalho = ref([
-    {nome: 'Tipo', chave: 'tipo'},
-    {nome: 'Data', chave: 'data'},
-    {nome: 'Ações', chave: 'acao'},
+    {nome: 'Tipo', chave: 'tipoDescricao', ordenavel: false},
+    {nome: 'Data', chave: 'data', ordenavel: true}
 ])
 
 const itensPorPagina = ref(10)
@@ -116,6 +122,7 @@ const orderBy = ref('data')
 const tipoOrderBy = ref('ASC')
 const isLoading = ref(true)
 const textoBotao = ref('Adicionar Ocorrencia')
+const ocorrencia = ref<null | AtendidoOcorrenciaInterface>(null)
 
 const tipoOptions = computed(() => ocorrenciaStore.getOcorrenciaTipoSelect)
 const modalAberto = computed(() => atendidoStore.getModalAberto)
@@ -127,17 +134,10 @@ const ocorrencias = computed(() => {
 
     return itens.items.map(item => {
         return {
-            idatendido_ocorrencias: item.idatendido_ocorrencias,
-            tipo: item?.tipos?.descricao,
-            data: item?.data,
+            ...item,
+            tipoDescricao: item?.tipo?.descricao,
         }
     })
-})
-
-onMounted(async () => {
-    await buscarOcorrencias()
-
-    await ocorrenciaStore.fetchBuscarOcorrenciaTipo()
 })
 
 const atualiazarPaginadorCompleto = (a : AtendidoOcorrenciaPaginacaoInterface) => {
@@ -159,13 +159,13 @@ const buscarOcorrencias = async () => {
             pagina: paginaAtual.value,
             ordenacao: orderBy.value,
             tipoOrdenacao: tipoOrderBy.value,
-            with: 'tipos'
+            with: 'tipos,atendido.pessoa,funcionario.pessoa,documento'
         }
     ).then(response => {
         const o = ocorrenciaStore.getOcorrencias
         atualiazarPaginadorCompleto(o)
     })
-    
+
     isLoading.value = false
 }
 
@@ -199,15 +199,24 @@ const atualizarFiltrosMobile = async (filtros: any) => {
     await buscarOcorrencias()
 }
 
-const editarAtendido = async (value: {id_atendido: number}) => {
-    router.push('atendido/' + value.id_atendido)
+const clickLinha = async (o: AtendidoOcorrenciaInterface | null = null ) => {
+    ocorrencia.value = o
+    console.log(o)
 }
+
+onMounted(async () => {
+    await buscarOcorrencias()
+
+    await ocorrenciaStore.fetchBuscarOcorrenciaTipo()
+})
 
 </script>
 
 <style scoped lang="scss">
 
 .lista-de-atendidos {
+
+    padding: 24px;
 
     .nova-ocorrencia {
         height: 48px;
@@ -219,7 +228,7 @@ const editarAtendido = async (value: {id_atendido: number}) => {
             display: flex;
             justify-content: flex-end;
             padding: 24px;
-            
+
             @include md {
                 display: none;
             }
@@ -256,8 +265,8 @@ const editarAtendido = async (value: {id_atendido: number}) => {
             input {
                 width: 25%;
             }
-        }  
-        
+        }
+
         .paginacao {
             display: grid;
             margin-top: 24px;
@@ -271,7 +280,7 @@ const editarAtendido = async (value: {id_atendido: number}) => {
 
                 @include md {
                     display: block;
-                }  
+                }
             }
 
             .paginador {

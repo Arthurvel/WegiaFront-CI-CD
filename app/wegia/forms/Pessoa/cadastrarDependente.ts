@@ -20,7 +20,7 @@ export const cadastrarDependenteCPF = [
             }
         ]
     }
-        
+
 ];
 
 export const cadastrarDependenteDocumento = [
@@ -52,8 +52,8 @@ export const cadastrarDependenteDocumento = [
                 value: '',
                 erro: '',
                 opcoes: [
-                    { value: 'M', icon: 'fas fa-mars' },
-                    { value: 'F', icon: 'fas fa-venus' }
+                    { value: 'm', icon: 'fas fa-mars' },
+                    { value: 'f', icon: 'fas fa-venus' }
                 ],
                 validacao: ValidateForm.obrigatorio,
                 obrigatorio: true
@@ -110,7 +110,7 @@ export const cadastrarDependenteDocumento = [
                 type: 'text',
                 placeholder: 'Ex: 22.222.222-2',
                 mask: '##.###.###-#',
-                regex: /\D/g, 
+                regex: /\D/g,
                 formatarParaEnviar: [/\D/g, ''],
                 formatarParaAdicionarNoForm: FormatarParaForm.formatarRg,
                 value: '',
@@ -142,7 +142,7 @@ export const cadastrarDependenteDocumento = [
             }
         ]
     }
-        
+
 ];
 
 export const cadastrarDependenteParentesco = [
@@ -170,7 +170,7 @@ export const cadastrarDependenteParentesco = [
                 obrigatorio: true
             },
         ]
-    }, 
+    },
 ];
 
 export const enviarDependenteCPF = async (formulario: { titulo: string; itens: FormularioInterface[] }[]) => {
@@ -189,10 +189,10 @@ export const enviarDependenteCPF = async (formulario: { titulo: string; itens: F
         return {json: {}, enviado: false}
     }
 
-    return await pessoaStore.fetchPorCpf(cpf).then(() => {   
+    return await pessoaStore.fetchPorCpf(cpf).then(() => {
         const pessoa = pessoaStore.getPessoaPorCpf
         alertStore.mostrarAlerta('info', 'Pessoa ja existe no sistema, cadastre as informações que faltam')
-        return {json: pessoa, enviado: true}     
+        return {json: pessoa, enviado: true}
     }).catch(e => {
         const formData = criarFormData(formulario)
         const json = formDataParaJson(formData)
@@ -210,11 +210,11 @@ export const enviarDependenteDocumento = async (formulario: { titulo: string; it
     const validacao1 = await ValidateForm.validate(formulario)
 
     if(!validacao1) return {json: {}, enviado: false}
-    
+
     const formData = criarFormData(formulario)
 
     const json = formDataParaJson(formData);
-    
+
     return await pessoaStore.fetchPessoa(json).then((response) => {
         const pessoa = pessoaStore.getPessoaCadastrada
         pessoaStore.setPessoaPorCpf(pessoa)
@@ -227,7 +227,7 @@ export const enviarDependenteDocumento = async (formulario: { titulo: string; it
 }
 
 export const enviarDependente = async (formulario: { titulo: string; itens: FormularioInterface[] }[], id_pessoa_dependente: number, id_pessoa_titular: number) => {
-    const dependenteStore = usePessoaDependenteStore()
+    const dependenteStore = useDependenteStore()
     const alertStore = useAlertStore()
 
     const validacao = await ValidateForm.validate(formulario)

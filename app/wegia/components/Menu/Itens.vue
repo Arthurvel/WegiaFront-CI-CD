@@ -5,17 +5,17 @@
         @click="mudarSubmenuOuNavegar"
     >
         <div class="item-container">
-            <i :class="icone"></i>
-            <span>{{ texto }}</span>
+            <i :class="icone" v-if="icone"></i>
+            <span v-show="!menuFechado">{{ texto }}</span>
         </div>
 
-        <div class="seta" v-if="subMenu?.length">
+        <div class="seta" v-if="subMenu?.length && !menuFechado">
             <i class="fas fa-chevron-down" :class="{ aberto: abrirOpcoes }"></i>
         </div>
     </li>
 
     <transition name="slide-fade">
-        <ul v-if="abrirOpcoes && subMenu?.length" class="submenu">
+        <ul v-if="abrirOpcoes && subMenu?.length && !menuFechado" class="submenu">
             <MenuItens
                 v-for="(item, index) in subMenu"
                 :key="index"
@@ -24,6 +24,7 @@
                 :link="item?.link"
                 :subMenu="item?.submenu"
                 :ehSubMenu="true"
+                :menuFechado="menuFechado"
             />
         </ul>
     </transition>
@@ -40,7 +41,8 @@ const props = defineProps({
    ehSubMenu: {
         type: Boolean,
         default: false
-   }
+   },
+   menuFechado: Boolean
 });
 
 const router = useRouter();
@@ -96,7 +98,7 @@ const mudarSubmenuOuNavegar = () => {
     display: flex;
     gap: 16px;
     justify-content: space-between;
-    padding: 10px 24px;
+    padding: 10px 10px;
     position: relative;
 
     &:hover {
@@ -104,12 +106,16 @@ const mudarSubmenuOuNavegar = () => {
     }
 
     .item-container {
-        display: flex;
         align-items: center;
+        display: flex;
         padding: 8px;
 
         i {
             font-size: 20px;
+            margin: auto;
+            margin-right: 16px;
+            text-align: center;
+            width: 20px;
         }
     }
 
@@ -120,10 +126,6 @@ const mudarSubmenuOuNavegar = () => {
 
     .seta .aberto {
         transform: rotate(180deg);
-    }
-
-    span {
-        margin-left: 16px;
     }
 
     i {
