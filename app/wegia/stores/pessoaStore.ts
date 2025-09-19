@@ -56,7 +56,7 @@ export const usePessoaStore = defineStore('pessoa', {
       },
       async fetchParaFiltro() {
         try {
-          const { data } = await PessoaService.getPessoaParaFiltro() as { data: PessoaInterface };
+          const { data } = await PessoaService.getPessoaParaFiltro() as { data: PessoaInterface[] };
           this.pessoaParaFiltro = data
         } catch (e: any) {
           throw e;

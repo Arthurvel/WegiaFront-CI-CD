@@ -82,7 +82,7 @@ const styleInput = computed(() => {
 
         label {
             color: $color-octonary;
-            
+
             @include md {
               width: 136px;
             }
@@ -120,7 +120,7 @@ const styleInput = computed(() => {
 
         .file-placeholder {
             flex-grow: 1;
-            color: $color-primary; 
+            color: $color-primary;
             font-size: 16px;
             white-space: nowrap;
             overflow: hidden;
@@ -138,6 +138,7 @@ const styleInput = computed(() => {
     }
 
     p.erro {
+        font-size: 14px;
         color: $color-error;
         margin-left: 8px;
     }

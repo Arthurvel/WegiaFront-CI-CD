@@ -1,15 +1,15 @@
 <template>
     <div class="input">
         <div class="input-text">
-            <label v-if="label">{{ label }}<span v-if="obrigatorio">*</span></label> 
-            <input 
-                :type="type" 
-                :placeholder="placeholder" 
-                :class="styleInput" 
+            <label v-if="label">{{ label }}<span v-if="obrigatorio">*</span></label>
+            <input
+                :type="type"
+                :placeholder="placeholder"
+                :class="styleInput"
                 :value="modelValue"
                 @input="handleInput"
                 @blur="perdeuFoco"
-                :disabled="bloqueado || desabilitado" 
+                :disabled="bloqueado || desabilitado"
                 :maxlength="max"
             />
         </div>
@@ -51,7 +51,7 @@ const props = defineProps({
     label: String,
     mask: String,
     regex: RegExp
-})  
+})
 
 const emit = defineEmits(['update:modelValue', 'update:erro']);
 
@@ -65,9 +65,9 @@ const perdeuFoco = async () => {
 const styleInput = computed(() => {
     let classe = '';
     if(props.icon) {
-        classe = "espacamentoNaEsquerda "; 
-    } 
-    
+        classe = "espacamentoNaEsquerda ";
+    }
+
     if(props.bloqueado || props.desabilitado) {
         classe = classe + "bloqueado "
     }
@@ -84,7 +84,7 @@ const handleInput = (event: Event) => {
     }
 
     if (props.mask) {
-        value = aplicarMascara(value, props.mask); 
+        value = aplicarMascara(value, props.mask);
     }
 
     if (value === props.modelValue) {
@@ -120,22 +120,22 @@ const aplicarMascara = (value: string, mask: string): string => {
 .input {
     margin-bottom: 24px;
     position: relative;
-    
+
     .input-text {
         display: flex;
         flex-direction: column;
         gap: 8px;
-        
+
         @include md {
             align-items: center;
             flex-direction: row;
             gap: 24px;
         }
-        
+
         label {
             color: $color-octonary;
             padding-left: 4px;
-            
+
             @include md {
               width: 136px;
             }
@@ -180,13 +180,14 @@ const aplicarMascara = (value: string, mask: string): string => {
         left: 12px;
         padding-right: 16px;
         pointer-events: none;
-        position: absolute; 
+        position: absolute;
         top: 50%;
         transform: translateY(-50%);
     }
-    
+
     p {
         color: $color-error;
+        font-size: 14px;
         margin-left: 8px;
     }
 }

@@ -2,13 +2,13 @@
     <div class="input">
         <div class="input-text">
             <label v-if="label">{{ label }}<span v-if="obrigatorio">*</span></label>
-            <textarea 
-                :placeholder="placeholder" 
-                :class="styleInput" 
+            <textarea
+                :placeholder="placeholder"
+                :class="styleInput"
                 :value="modelValue"
                 @input="handleInput"
                 @blur="perdeuFoco"
-                :disabled="bloqueado || desabilitado" 
+                :disabled="bloqueado || desabilitado"
                 :maxlength="max"
                 :rows="rows"
             ></textarea>
@@ -46,7 +46,7 @@ const props = defineProps({
         type: Number,
         default: 4
     }
-});  
+});
 
 const emit = defineEmits(['update:modelValue', 'update:erro']);
 
@@ -75,12 +75,12 @@ const handleInput = (event: Event) => {
 .input {
     margin-bottom: 24px;
     position: relative;
-    
+
     .input-text {
         display: flex;
         flex-direction: column;
         gap: 8px;
-        
+
         label {
             color: $color-octonary;
             width: 100%;
@@ -110,9 +110,10 @@ const handleInput = (event: Event) => {
             cursor: not-allowed;
         }
     }
-    
+
     p.erro {
         color: $color-error;
+        font-size: 14px;
         margin-left: 8px;
     }
 }

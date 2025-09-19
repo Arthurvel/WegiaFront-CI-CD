@@ -180,6 +180,7 @@ const abrirModal = () => {
 
     .erro {
         color: $color-error;
+        font-size: 14px;
     }
 }
 
