@@ -107,6 +107,30 @@ class ValidateForm {
         return dataInformada > hoje ? "A data não pode ser maior que hoje!" : "";
     }
 
+    /**
+     * Valida se a data e hora enviadas são maiores que a data/hora atual
+     * @param value - O value deve ser a string no padrão DD/MM/AAAA HH:MM
+     * @returns string - Retorna a mensagem de erro para o usuário
+     */
+    dataMenorQueHojeComHorario(value: string) {
+        const valida = new ValidateForm().dataValida(value.split(' ')[0]);
+        if (valida.length) return valida;
+
+        const agora = new Date();
+
+        const [data, hora] = value.split(' ');
+        const [dia, mes, ano] = data.split('/').map(Number);
+        const [horaNum, minutoNum] = hora.split(':').map(Number);
+
+        if (horaNum < 0 || horaNum > 23 || minutoNum < 0 || minutoNum > 59) {
+            return "Hora inválida!";
+        }
+
+        const dataInformada = new Date(ano, mes - 1, dia, horaNum, minutoNum, 0);
+
+        return dataInformada > agora ? "A data e hora não podem ser maiores que agora!" : "";
+    }
+
 
     /**
      * Valida o cep por meio da cep ViaCep

@@ -1,6 +1,6 @@
 <template>
 
-  <section class="saude-ficha-medica">
+  <section class="tabela-schema">
 
     <ListaDeDados
       :titulo="titulo"
@@ -11,7 +11,7 @@
         <slot name="botoes" />
       </div>
 
-      <div class="filtros">
+      <div class="filtros" v-if="mostrarFiltros">
 
         <slot name="filtro" />
 
@@ -37,14 +37,24 @@
         @editar="(linha: any) => emit('editar', linha)"
         @baixar="(linha: any) => emit('baixar', linha)"
         @excluir="(linha: any) => emit('excluir', linha)"
-      />
+        @click-linha="(linha: any) => emit('click-linha', linha)"
+      >
+        <template #acao="{ linha }">
+          <slot name="acao" :linha="linha" />
+        </template>
+
+        <template v-for="cabecalho in cabecalhos" #[cabecalho.chave]="{ linha }">
+          <slot :name="cabecalho.chave" :linha="linha" />
+        </template>
+      </tabela>
 
 
-      <div class="paginacao">
-          <p>{{ paginacaoTexto }}</p>
+      <div class="paginacao" v-if="mostrarPaginacao">
+          <p>{{ mostrarTextoPaginacao ? paginacaoTexto : '' }}</p>
 
           <div class="paginador">
               <Paginador
+                v-if="paginacao"
                   :paginaAtual="paginaAtual"
                   :ultimaPagina="paginacao.totalPaginas"
                   @atualizar-pagina="atualizarPaginaAtual"
@@ -72,15 +82,18 @@
 
   const props = withDefaults(defineProps<{
     titulo: string
-    paginacao: PaginacaoInterface
+    paginacao?: PaginacaoInterface | null
     opcoes?: { texto: string, value: any }[]
     cabecalhos: { nome: string, chave: string, ordenavel: boolean }[]
     linhas: any[]
     acao?: string[]
     orderByStart?: string
     tipoOrderByStart?: 'asc' | 'desc' | 'ASC' | 'DESC'
-    isLoading: boolean
-    atualizacao: number
+    isLoading?: boolean
+    atualizacao?: number
+    mostrarPaginacao?: boolean
+    mostrarFiltros?: boolean
+    mostrarTextoPaginacao?: boolean
   }>(), {
     acao: () => [],
     opcoes: () => [
@@ -88,22 +101,31 @@
       { texto: '25', value: 25 },
       { texto: '50', value: 50 },
       { texto: '100', value: 100 }
-    ]
+    ],
+    isLoading: false,
+    mostrarPaginacao: true,
+    mostrarFiltros: true,
+    mostrarTextoPaginacao: true,
+    paginacao: null,
+    atualizacao: 0
   })
 
-  const emit = defineEmits(['buscar', 'editar', 'baixar', 'excluir'])
+  const emit = defineEmits(['buscar', 'editar', 'baixar', 'excluir', 'click-linha'])
 
   const buscar = ref('')
   const orderBy = ref(props.orderByStart ?? '')
   const tipoOrderBy = ref(props.tipoOrderByStart ?? 'asc')
-  const itensPorPagina = ref(props.paginacao.itensPorPagina ?? 10)
-  const paginaAtual = ref(props.paginacao.paginaAtual ?? 1)
+  const itensPorPagina = ref(props.paginacao?.itensPorPagina ?? 10)
+  const paginaAtual = ref(props.paginacao?.paginaAtual ?? 1)
 
   const paginacaoTexto = computed(() => {
-    const total = props.paginacao.totalItens || 0
-    const inicio = (paginaAtual.value - 1) * itensPorPagina.value + 1
-    const fim = Math.min(paginaAtual.value * itensPorPagina.value, props.paginacao.totalItens)
-    return `Showing ${inicio} to ${fim} of ${total} entries`
+    if(props.paginacao) {
+      const total = props.paginacao?.totalItens || 0
+      const inicio = (paginaAtual.value - 1) * itensPorPagina.value + 1
+      const fim = Math.min(paginaAtual.value * itensPorPagina.value, props.paginacao?.totalItens)
+      return `Showing ${inicio} to ${fim} of ${total} entries`
+    }
+    return ''
   })
 
   const atualizarOrderBy = async (value: { orderBy: string, tipoOrderBy: 'asc' | 'desc' | 'ASC' | 'DESC' }) => {
@@ -139,10 +161,11 @@
 
 <style lang="scss" scoped>
 
-  .saude-ficha-medica{
+  .tabela-schema{
     padding: 48px;
 
     .lista-saude-ficha-medica {
+      overflow-x: auto;
 
       .botoes {
         margin-bottom: 16px;
@@ -178,15 +201,34 @@
 
     .paginacao {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      margin-top: 24px;
+      grid-template-columns: 1fr;
+      margin: 16px auto auto;
+      gap: 8px;
+
+      p {
+        margin: auto;
+        width: fit-content;
+
+        @include md {
+          margin: 0px;
+        }
+      }
+
+      @include md {
+        grid-template-columns: 1fr 1fr 1fr;
+        margin-top: 24px;
+        gap: 0px
+      }
 
       .paginador {
         margin: 0 auto;
       }
 
       .select-itens {
-        justify-self: end;
+
+        @include md {
+          justify-self: end;
+        }
       }
     }
     }

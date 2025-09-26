@@ -47,5 +47,61 @@ class SaudeFichaMedicaService  extends BaseService <SaudeFichaMedicaCadastrarInt
         });
     }
 
+    // Atendimentos
+
+    async buscarAtendimentos(id: number, params: Partial<SaudeAtendimentoBuscarTodosParamsInterface>) {
+        const query = params ? `?${new URLSearchParams(params).toString()}` : '';
+        return await useHttp(`${this.baseRoute}/${id}/atendimento${query}`);
+    }
+
+    async cadastrarAtendimento(id: number, body: SaudeAtendimentoCadastrarInterface) {
+        return await useHttp(`${this.baseRoute}/${id}/atendimento`, {
+            method: 'POST',
+            body: JSON.stringify(body)
+        });
+    }
+
+    // Medicacao
+
+    async buscarMedicacao(id: number, params: Partial<SaudeMedicacaoBuscarTodosParamsInterface>) {
+        const query = params ? `?${new URLSearchParams(params).toString()}` : '';
+        return await useHttp(`${this.baseRoute}/${id}/medicacao${query}`);
+    }
+
+    async atualizarMedicacao(id: number, body: SaudeMedicacaoAtualizarInterface) {
+        return await useHttp(`${this.baseRoute}/${id}/medicacao`, {
+            method: 'PUT',
+            body: JSON.stringify(body)
+        });
+    }
+
+    //Sinal Vital
+
+    async buscarSinaisVitais(id: number, params: Partial<SaudeSinalVitalBuscarTodosParamsInterface>) {
+        const query = params ? `?${new URLSearchParams(params).toString()}` : '';
+        return await useHttp(`${this.baseRoute}/${id}/sinal-vital${query}`);
+    }
+
+    async cadastrarSinalVital(id: number, body: Partial<SaudeSinalVitalCadastrarInterface>) {
+        return await useHttp(`${this.baseRoute}/${id}/sinal-vital`, {
+            method: 'POST',
+            body: JSON.stringify(body)
+        });
+    }
+
+    // Intercorrencia
+
+    async buscarIntercorrencia(id: number, params: Partial<SaudeIntercorrenciaBuscarTodosParamsInterface>) {
+        const query = params ? `?${new URLSearchParams(params).toString()}` : '';
+        return await useHttp(`${this.baseRoute}/${id}/intercorrencia${query}`);
+    }
+
+    async cadastrarIntercorrencia(id: number, body: SaudeIntercorrenciaCadastrarInterface) {
+        return await useHttp(`${this.baseRoute}/${id}/intercorrencia`, {
+            method: 'POST',
+            body: JSON.stringify(body)
+        });
+    }
+
 }
 export default new SaudeFichaMedicaService();

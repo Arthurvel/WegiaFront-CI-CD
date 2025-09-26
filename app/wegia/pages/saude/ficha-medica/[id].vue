@@ -24,6 +24,30 @@
             />
         </template>
 
+        <template #atendimentos>
+          <tabela-saude-atendimento
+            :fichaId="id"
+          />
+        </template>
+
+        <template #medicamentos >
+          <tabela-saude-medicacao
+            :fichaId="id"
+          />
+        </template>
+
+        <template #sinais-vitais >
+          <tabela-saude-sinal-vital
+            :fichaId="id"
+          />
+        </template>
+
+        <template #intercorrencia >
+          <tabela-saude-intercorrencia
+            :fichaId="id"
+          />
+        </template>
+
     </Abas>
 
   </section>
@@ -37,7 +61,7 @@ const fichaMedicaStore = useSaudeFichaMedicaStore()
 
 const id = Number(route.params.id)
 
-const abas = ref(['Informações gerais', 'Comorbidades', 'Exames'])
+const abas = ref(['Informações gerais', 'Comorbidades', 'Exames', 'Atendimentos', 'Medicamentos', 'Sinais Vitais', 'Intercorrencia'])
 const abaAberta = ref('informacoes gerais')
 
 const loading = ref(true)
