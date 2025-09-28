@@ -1,5 +1,5 @@
 <template>
-
+  <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUALIZAR_FICHA_MEDICA)">Você não possui permissão!</h2>
   <section class="saude-ficha-medica">
 
     <ListaDeDados
@@ -69,7 +69,13 @@
 
 <script setup lang="ts">
 
+  definePageMeta({
+    middleware: ['permissao'],
+    permission: Permissao.VISUALIZAR_FICHA_MEDICA
+  })
+
   const router = useRouter()
+  const pessoaStore = usePessoaStore()
   const menuSectionStore = useMenuSectionStore()
   const saudeFichaMedicaStore = useSaudeFichaMedicaStore()
 

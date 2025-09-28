@@ -8,7 +8,7 @@
 
             <div class="select-container">
                 <select v-model="selectedValue" @change="selectChange" :disabled="desabilitado || bloqueado" :class="{'bloqueado': desabilitado || bloqueado}">
-                    <option value="">Selecionar</option>
+                    <option value="">{{ opcaoDefault }}</option>
                     <option
                         v-for="o in opcoesLocal"
                         :key="o.value"
@@ -18,12 +18,16 @@
                     </option>
                 </select>
                 <i class="fas fa-chevron-down dropdown-icon"></i>
-                <i
-                    v-if="!desabilitado && !bloqueado && storeOpcoes?.abrirModal && storeOpcoes?.abrirModal?.length"
-                    class="fas fa-plus add-icon"
-                    @click="abrirModal"
+                <div
+                    v-if="!storeOpcoes?.permissao || pessoaStore.possuiPermissao(storeOpcoes?.permissao)"
                 >
-                </i>
+                    <i
+                        v-if="!desabilitado && !bloqueado && storeOpcoes?.abrirModal && storeOpcoes?.abrirModal?.length"
+                        class="fas fa-plus add-icon"
+                        @click="abrirModal"
+                    >
+                    </i>
+                </div>
             </div>
 
         </div>
@@ -49,9 +53,16 @@ const props = defineProps({
     },
     opcoes: {
         type: Array as () => { value: string | number, texto: string }[],
+    },
+    opcaoDefault: {
+        type: String,
+        default: 'Selecionar'
     }
 });
 const emit = defineEmits(['update:modelValue', 'select-change']);
+
+const pessoaStore = usePessoaStore()
+
 const opcoesLocal = computed(() => {
     let opt;
     if (props.storeOpcoes && props.storeOpcoes.stateProp) {

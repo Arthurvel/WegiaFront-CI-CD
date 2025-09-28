@@ -1,5 +1,5 @@
 <template>
-  <div class="pet-informacoes-gerais container">
+  <div class="saude-informacoes-gerais">
     <div class="card">
       <div class="cabecalho">
         <h2 class="titulo">Informações Pessoais</h2>
@@ -40,10 +40,10 @@
       />
 
       <div class="botoes" v-if="bloqueado">
-        <Butao class="botao-editar" texto="Editar Prontuário" @click="toggleBloqueado" />
+        <Butao class="botao-editar" texto="Editar Prontuário" @click="toggleBloqueado" v-if="pessoaStore.possuiPermissao(Permissao.ATUALIZAR_FICHA_MEDICA)" />
 
         <div>
-          <Butao class="botao-adicionar-versao" texto="Adicionar versão ao histórico" @click="salvarProntuarioHistorico" />
+          <Butao class="botao-adicionar-versao" texto="Adicionar versão ao histórico" @click="salvarProntuarioHistorico" v-if="pessoaStore.possuiPermissao(Permissao.CRIAR_HISTORICO_PRONTUARIO)" />
           <span @click="toggleModalAberto">Listar versões</span>
         </div>
       </div>
@@ -76,6 +76,7 @@ const emit = defineEmits<{
 }>();
 
 const saudeFichaMedicaStore = useSaudeFichaMedicaStore();
+const pessoaStore = usePessoaStore();
 const alertStore = useAlertStore();
 
 const mostrar = ref(true);
@@ -133,7 +134,7 @@ const cancelarProntuario = () => {
     transform: translateY(0);
   }
 
-.pet-informacoes-gerais {
+.saude-informacoes-gerais {
   font-family: $font-primary;
   padding: 1rem;
 

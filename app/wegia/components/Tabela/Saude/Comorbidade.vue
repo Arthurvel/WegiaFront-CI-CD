@@ -1,4 +1,5 @@
 <template>
+  <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUALIZAR_ENFERMIDADE)">Você não possui permissão!</h2>
   <section class="tabela-saude-comorbidade">
     <tabela-schema
       :isLoading="isLoading"
@@ -10,24 +11,29 @@
           { nome: 'CID', chave: 'CID', ordenavel: true },
           { nome: 'Descrição', chave: 'descricao', ordenavel: true },
           { nome: 'Status', chave: 'statusLocal', ordenavel: false },
-          { nome: 'Acoes', chave: 'acao', ordenavel: false },
+          { nome: 'Ações', chave: 'acao', ordenavel: false },
       ]"
-      :acao="['editar']"
+      :acao="acao"
       :atualizacao="atualizarPagina"
       @buscar="buscarComorbidades"
       @editar="toggleAbrirModal"
     >
 
       <template #botoes>
-        <butao class="cadastrar-comorbidade" texto="Cadastrar Comorbidade" @click-botao="toggleAbrirModal" />
+        <butao
+          v-if="pessoaStore.possuiPermissao(Permissao.CRIAR_ENFERMIDADE) && pessoaStore.possuiPermissao(Permissao.VISUALIZAR_CID)"
+          class="cadastrar-comorbidade"
+          texto="Cadastrar Comorbidade"
+          @click-botao="toggleAbrirModal"
+        />
       </template>
 
       <template #filtro>
         <div class="filtro-busca">
           <InputSelect
               v-model="status"
+              opcaoDefault="Todos Status"
               :opcoes="[
-                { texto: 'Todos Status', value: -1 },
                 { texto: 'Ativo', value: 1 },
                 { texto: 'Inativo', value: 0 }
               ]"
@@ -56,10 +62,11 @@ const props = defineProps<{
 }>()
 
 const saudeComorbidadeStore = useSaudeComorbidadeStore()
+const pessoaStore = usePessoaStore()
 
 const comorbidadeEditar = ref<SaudeComorbidadeInterface | null>(null)
 const isLoading = ref(true)
-const status = ref<string | number>(-1)
+const status = ref<string | number>('')
 const atualizarPagina = ref(1)
 const modalAberto = ref(false)
 
@@ -78,6 +85,13 @@ const comorbidades = computed(() => {
     }
   })
 })
+const acao = computed(() => {
+  const a = []
+
+  if(pessoaStore.possuiPermissao(Permissao.ATUALIZAR_ENFERMIDADE) ) a.push('editar')
+
+  return a
+})
 
 const toggleAbrirModal = (comorbidade: SaudeComorbidadeInterface | null = null) => {
   comorbidadeEditar.value = comorbidade
@@ -92,7 +106,7 @@ const buscarComorbidades = async (params: Partial<SaudeComorbidadeBuscarTodosPar
   if(params.buscar?.length) paramsLocal.buscar               = params.buscar
   if(params.ordenacao?.length) paramsLocal.ordenacao         = params.ordenacao
   if(params.tipoOrdenacao?.length) paramsLocal.tipoOrdenacao = params.tipoOrdenacao
-  if(status.value !== -1) paramsLocal.status                 = String(status.value)
+  if(status.value !== '') paramsLocal.status                 = String(status.value)
 
   isLoading.value = true
   await saudeComorbidadeStore.fetchComorbidades(props.fichaId, paramsLocal)

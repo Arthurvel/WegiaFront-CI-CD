@@ -21,6 +21,7 @@
         <div class="filtro-status">
           <InputSelect
               v-model="status"
+              opcaoDefault="Todos Status"
               :opcoes="[
                 { texto: 'Tratamento', value: 'Tratamento' },
                 { texto: 'Concluído', value: 'Concluido' },

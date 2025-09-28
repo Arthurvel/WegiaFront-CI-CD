@@ -9,7 +9,8 @@ export const cadastrarComorbidade = {
         storeOpcoes: {
             store: useSaudeCIDStore,
             stateProp: 'getCidsParaSelect',
-            abrirModal: 'setToggleModal'
+            abrirModal: 'setToggleModal',
+            permissao: Permissao.CRIAR_CID
         },
         value: '',
         erro: '',

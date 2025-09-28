@@ -34,7 +34,8 @@ export const cadastrarExame = {
           storeOpcoes: {
               store: useSaudeExameTipoStore,
               stateProp: 'getTiposParaSelect',
-              abrirModal: 'setToggleModal'
+              abrirModal: 'setToggleModal',
+              permissao: Permissao.CRIAR_TIPO_EXAME
           },
           value: '',
           erro: '',

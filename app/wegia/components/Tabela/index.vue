@@ -9,7 +9,7 @@
             @click="(cabecalho.ordenavel ?? true) && cabecalho.chave !== 'acao' && ordernar(cabecalho.chave)"
             :class="{ sortable: cabecalho.ordenavel && cabecalho.chave !== 'acao' }"
           >
-            <div class="cabecalho">
+            <div class="cabecalho" v-if="cabecalho.chave !== 'acao' || acao?.length">
               {{ cabecalho.nome }}
               <span class="ordenador-icones" v-if="cabecalho.ordenavel && cabecalho.chave !== 'acao'">
                 <span

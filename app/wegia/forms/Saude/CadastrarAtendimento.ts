@@ -9,7 +9,8 @@ export const cadastrarAtendimento = {
         storeOpcoes: {
             store: useSaudeMedicoStore,
             stateProp: 'getMedicosParaSelect',
-            abrirModal: 'setToggleModal'
+            abrirModal: 'setToggleModal',
+            permissao: Permissao.CRIAR_MEDICO
         },
         value: '',
         erro: '',

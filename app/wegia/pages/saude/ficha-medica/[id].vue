@@ -12,6 +12,12 @@
             />
         </template>
 
+        <template #alergias >
+            <tabela-saude-alergias
+              :fichaId="id"
+            />
+        </template>
+
         <template #comorbidades >
             <tabela-saude-comorbidade
               :fichaId="id"
@@ -56,15 +62,33 @@
 
 <script setup lang="ts">
 
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.VISUALIZAR_FICHA_MEDICA
+})
+
 const route = useRoute()
 const fichaMedicaStore = useSaudeFichaMedicaStore()
+const pessoaStore = usePessoaStore()
 
 const id = Number(route.params.id)
 
-const abas = ref(['Informações gerais', 'Comorbidades', 'Exames', 'Atendimentos', 'Medicamentos', 'Sinais Vitais', 'Intercorrencia'])
 const abaAberta = ref('informacoes gerais')
-
 const loading = ref(true)
+
+const abas = computed(() => {
+  const abasLocal = ['Informacoes gerais']
+
+  if(pessoaStore.possuiPermissao(Permissao.VISUALIZAR_ALERGIA_NA_FICHA_MEDICA)) abasLocal.push('Alergias')
+  if(pessoaStore.possuiPermissao(Permissao.VISUALIZAR_ENFERMIDADE)) abasLocal.push('Comorbidades')
+  if(pessoaStore.possuiPermissao(Permissao.VISUALIZAR_EXAME)) abasLocal.push('Exames')
+  if(pessoaStore.possuiPermissao(Permissao.VISUALIZAR_ATENDIMENTO)) abasLocal.push('Atendimentos')
+  if(pessoaStore.possuiPermissao(Permissao.VISUALIZAR_MEDICACAO)) abasLocal.push('Medicamentos')
+  if(pessoaStore.possuiPermissao(Permissao.VISUALIZAR_SINAIS_VITAIS)) abasLocal.push('Sinais Vitais')
+  if(pessoaStore.possuiPermissao(Permissao.VISUALIZAR_INTERCORRENCIA)) abasLocal.push('Intercorrencia')
+
+  return abasLocal
+})
 
 const ficha = computed(() => fichaMedicaStore.getFichaMedica)
 

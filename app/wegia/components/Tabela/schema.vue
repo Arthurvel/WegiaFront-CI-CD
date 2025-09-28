@@ -13,15 +13,49 @@
 
       <div class="filtros" v-if="mostrarFiltros">
 
-        <slot name="filtro" />
+        <button class="filtro-abrir-mobile" @click="toggleFiltros">
+          <i class="fas fa-sliders-h"></i>
+        </button>
 
-        <div class="filtro-busca">
-            <InputText
-                v-model="buscar"
-                placeholder="Search"
-            />
-            <Butao texto="Filtrar" @click-botao="buscarDados" />
+        <div v-if="abrirModal" class="overlay" @click="toggleFiltros"></div>
+
+        <div
+          class="filtros-container"
+          :class="{'filtros-mobile': abrirModal}"
+        >
+
+          <i v-if="abrirModal" class="fas fa-times" @click="toggleFiltros" />
+
+          <slot name="filtro" />
+
+          <div class="filtro-busca">
+              <InputText
+                  v-model="buscar"
+                  placeholder="Search"
+              />
+              <Butao texto="Filtrar" @click-botao="buscarDados" />
+          </div>
+
+          <input-select
+            v-if="abrirModal && opcoesOrdenacao.length"
+            v-model="orderBy"
+            opcaoDefault="Sem ordenação"
+            :opcoes="opcoesOrdenacao"
+            @select-change="buscarDados"
+          />
+
+          <input-select
+            v-if="abrirModal && opcoesOrdenacao.length"
+            v-model="tipoOrderBy"
+            opcaoDefault="Sem ordenação"
+            :opcoes="[
+              { texto: 'Decrescente', value: 'desc'},
+              { texto: 'Crescente', value: 'asc'},
+            ]"
+            @select-change="buscarDados"
+          />
         </div>
+
       </div>
 
       <loading v-if="isLoading" />
@@ -43,9 +77,6 @@
           <slot name="acao" :linha="linha" />
         </template>
 
-        <template v-for="cabecalho in cabecalhos" #[cabecalho.chave]="{ linha }">
-          <slot :name="cabecalho.chave" :linha="linha" />
-        </template>
       </tabela>
 
 
@@ -117,6 +148,7 @@
   const tipoOrderBy = ref(props.tipoOrderByStart ?? 'asc')
   const itensPorPagina = ref(props.paginacao?.itensPorPagina ?? 10)
   const paginaAtual = ref(props.paginacao?.paginaAtual ?? 1)
+  const abrirModal = ref(false)
 
   const paginacaoTexto = computed(() => {
     if(props.paginacao) {
@@ -127,6 +159,15 @@
     }
     return ''
   })
+
+  const opcoesOrdenacao = computed(() => {
+  return props.cabecalhos
+    .filter(c => c.ordenavel)
+    .map(c => ({
+      texto: c.nome,
+      value: c.chave
+    }))
+})
 
   const atualizarOrderBy = async (value: { orderBy: string, tipoOrderBy: 'asc' | 'desc' | 'ASC' | 'DESC' }) => {
     orderBy.value = value.orderBy
@@ -152,6 +193,8 @@
     })
   }
 
+  const toggleFiltros = () => { abrirModal.value = !abrirModal.value}
+
   watch(() => props.atualizacao, (newVal) => {
     buscarDados()
   })
@@ -174,30 +217,95 @@
       }
 
       .filtros {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 8px;
-
-      .filtro-busca {
-        align-items: center;
         display: flex;
-        gap: 8px;
-        margin-left: auto;
+        justify-content: end;
+        margin-bottom: 8px;
 
-        button {
-          height: 48px;
-          width: 90px;
+        @include lg {
+          display: block;
         }
-      }
 
-      .input, .input-select {
-        margin-bottom: 0px;
-      }
+        .filtro-abrir-mobile {
+          background-color: $color-white;
+          border-radius: 16px;
+          display: block;
+          height: 64px;
+          width: 64px;
 
-      input {
-        width: 25%;
+          @include lg {
+            display:none;
+          }
+        }
+
+        .overlay {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100vw;
+          height: 100vh;
+          background: rgba(0, 0, 0, 0.4);
+          z-index: 98;
+        }
+
+        .filtros-container.filtros-mobile {
+          box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+          right: 0;
+        }
+
+        .filtros-container {
+          background: $color-white;
+          display: flex;
+          flex-direction: column;
+          gap: 24px;
+          height: 100vh;
+          padding: 48px 16px;
+          position: fixed;
+          right: -130%;
+          top: 0%;
+          transition: right 0.3s ease-in-out;
+          z-index: 99;
+
+
+          @include lg{
+            background: none;
+            align-items: center;
+            flex-direction: row;
+            height: auto;
+            justify-content: space-between;
+            padding: 0px;
+            right: 0;
+            position: relative;
+          }
+
+          .fa-times {
+            align-self: flex-end;
+          }
+
+          .filtro-busca {
+            align-items: center;
+            display: flex;
+            gap: 8px;
+            margin-left: auto;
+
+            button {
+              height: 48px;
+              width: 90px;
+            }
+          }
+
+
+          input {
+            width: 25%;
+          }
+
+          :deep(.input-select),
+          :deep(.input)  {
+            margin-bottom: 0px;
+          }
+        }
+
+
       }
-    }
 
     .paginacao {
       display: grid;

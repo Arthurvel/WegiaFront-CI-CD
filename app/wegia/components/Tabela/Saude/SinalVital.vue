@@ -8,7 +8,7 @@
       :paginacao="sinalVitalPaginacao"
       :linhas="sinaisVitais"
       :cabecalhos="[
-          { nome: 'Funcionário', chave: 'nome', ordenavel: true },
+          { nome: 'Funcionário', chave: 'nome', ordenavel: false },
           { nome: 'Data', chave: 'data', ordenavel: true },
           { nome: 'Saturação', chave: 'saturacao', ordenavel: true },
           { nome: 'Pressão Arterial', chave: 'pressao_arterial', ordenavel: true },
@@ -18,11 +18,15 @@
           { nome: 'HGT', chave: 'hgt', ordenavel: true }
       ]"
       :atualizacao="atualizarPagina"
-      @click-linha="toggleModalDetalhado"
       @buscar="buscarSinaisVitais"
     >
       <template #botoes>
-        <butao class="cadastrar-sinal-vital" texto="Cadastrar Sinal Vital" @click-botao="toggleAbrirModal" />
+        <butao
+          v-if="pessoaStore.possuiPermissao(Permissao.CRIAR_SINAIS_VITAIS)"
+          class="cadastrar-sinal-vital"
+          texto="Cadastrar Sinal Vital"
+          @click-botao="toggleAbrirModal"
+        />
       </template>
 
     </tabela-schema>
@@ -35,13 +39,6 @@
     @buscar="atualizarPagina++"
   />
 
-  <modal-saude-medicamento-detalhes
-    v-if="medicacaoAberta"
-    :medicacao="medicacaoAberta"
-    @fechar-modal="toggleModalDetalhado"
-    @buscar="buscarSinaisVitais"
-  />
-
 </template>
 
 <script setup lang="ts">
@@ -52,10 +49,10 @@ const props = defineProps<{
 }>()
 
 const saudeSinalVitalStore = useSaudeSinalVitalStore()
+const pessoaStore = usePessoaStore()
 
 const isLoading = ref(true)
 const atualizarPagina = ref(1)
-const medicacaoAberta = ref<SaudeMedicacaoInterface | null>(null)
 const abrirModal = ref(false)
 
 const sinalVitalPaginacao = computed(() => saudeSinalVitalStore.getSinaisVitais)
@@ -70,7 +67,6 @@ const sinaisVitais = computed(() => {
   })
 })
 
-const toggleModalDetalhado = (medicacao: SaudeMedicacaoInterface | null = null) => { medicacaoAberta.value = medicacao }
 const toggleAbrirModal = () => { abrirModal.value = !abrirModal.value }
 
 const buscarSinaisVitais = async (params: Partial<SaudeSinalVitalBuscarTodosParamsInterface> = {}) => {

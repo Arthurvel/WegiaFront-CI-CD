@@ -1,6 +1,6 @@
 <template>
-
-  <div class="saude-cadastrar-ficha-medica">
+   <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.CRIAR_FICHA_MEDICA)">Você não possui permissão!</h2>
+  <div class="saude-cadastrar-ficha-medica" v-else>
 
     <Forms
       v-if="!isLoading"
@@ -17,10 +17,10 @@
 
 import { cadastrarFichaMedica, enviarFichaMedica } from '~/forms/Saude/CadastrarFichaMedica';
 
-//definePageMeta({
-//  middleware: ['permissao'],
-//  permission: Permissao.CRIAR_PET
-//})
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.CRIAR_FICHA_MEDICA
+})
 
 const menuSectionStore = useMenuSectionStore()
 const pessoaStore = usePessoaStore()

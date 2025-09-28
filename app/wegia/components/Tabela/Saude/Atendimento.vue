@@ -15,7 +15,12 @@
     >
 
       <template #botoes>
-        <butao class="cadastrar-exames" texto="Cadastrar Atendimento" @click-botao="toggleAbrirModal" />
+        <butao
+          v-if="pessoaStore.possuiPermissao(Permissao.CRIAR_ATENDIMENTO) && pessoaStore.possuiPermissao(Permissao.VISUALIZAR_MEDICO)"
+          class="cadastrar-exames"
+          texto="Cadastrar Atendimento"
+          @click-botao="toggleAbrirModal"
+        />
       </template>
 
     </tabela-schema>
@@ -44,6 +49,7 @@ const props = defineProps<{
 }>()
 
 const saudeAtendimentoStore = useSaudeAtendimentoStore()
+const pessoaStore = usePessoaStore()
 
 const isLoading = ref(true)
 const atualizarPagina = ref(1)

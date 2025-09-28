@@ -11,7 +11,7 @@
           { nome: 'Descrição', chave: 'descricao', ordenavel: true },
           { nome: 'Acoes', chave: 'acao', ordenavel: false },
       ]"
-      :acao="['baixar', 'deletar']"
+      :acao="acao"
       :atualizacao="atualizarPagina"
       @buscar="buscarExames"
       @baixar="baixarArquivo"
@@ -19,7 +19,12 @@
     >
 
       <template #botoes>
-        <butao class="cadastrar-exames" texto="Cadastrar Exames" @click-botao="toggleAbrirModal" />
+        <butao
+          v-if="pessoaStore.possuiPermissao(Permissao.CRIAR_EXAME) && pessoaStore.possuiPermissao(Permissao.VISUALIZAR_TIPO_EXAME)"
+          class="cadastrar-exames"
+          texto="Cadastrar Exame"
+          @click-botao="toggleAbrirModal"
+        />
       </template>
 
     </tabela-schema>
@@ -43,6 +48,7 @@ const props = defineProps<{
 
 const saudeExameStore = useSaudeExameStore()
 const alertStore = useAlertStore()
+const pessoaStore = usePessoaStore()
 
 const isLoading = ref(true)
 const atualizarPagina = ref(1)
@@ -61,6 +67,14 @@ const exames = computed(() => {
     }
   })
 })
+const acao = computed(() => {
+  const a = ['baixar']
+
+  if(pessoaStore.possuiPermissao(Permissao.DELETAR_EXAME)) a.push('deletar')
+
+  return a
+})
+
 
 const toggleAbrirModal = () => { modalAberto.value = !modalAberto.value }
 

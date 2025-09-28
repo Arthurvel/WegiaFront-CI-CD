@@ -65,5 +65,51 @@ export const Permissao = {
 
   CRIAR_DESPACHO: 'Criar Despacho',
 
+  //Saude
+
+  CRIAR_FICHA_MEDICA: 'Criar Saúde Ficha Médica',
+  VISUALIZAR_FICHA_MEDICA: 'Visualizar Saúde Ficha Médica',
+  ATUALIZAR_FICHA_MEDICA: 'Atualizar Saúde Ficha Médica',
+  CRIAR_HISTORICO_PRONTUARIO: 'Criar Saúde Historico Prontuario',
+
+  VISUALIZAR_ENFERMIDADE: 'Visualizar Saúde Enfermidade',
+  CRIAR_ENFERMIDADE: 'Criar Saúde Enfermidade',
+  ATUALIZAR_ENFERMIDADE: 'Atualizar Saúde Enfermidade',
+
+  VISUALIZAR_CID: 'Visualizar Saúde CID',
+  CRIAR_CID: 'Criar Saúde CID',
+
+  VISUALIZAR_EXAME: 'Visualizar Saúde Exame',
+  CRIAR_EXAME: 'Criar Saúde Exame',
+  DELETAR_EXAME: 'Deletar Saúde Exame',
+
+  VISUALIZAR_TIPO_EXAME: 'Visualizar Saúde Tipos de Exame',
+  CRIAR_TIPO_EXAME: 'Criar Saúde Tipos de Exame',
+
+  VISUALIZAR_ATENDIMENTO: 'Visualizar Saúde Atendimento',
+  CRIAR_ATENDIMENTO: 'Criar Saúde Atendimento',
+
+  VISUALIZAR_MEDICO: 'Visualizar Saúde Medico',
+  CRIAR_MEDICO: 'Criar Saúde Medico',
+
+  VISUALIZAR_MEDICACAO: 'Visualizar Saúde Medicação',
+  ATUALIZAR_MEDICACAO: 'Atualizar Saúde Medicação',
+
+  VISUALIZAR_MEDICAMENTO_ADMINISTRACAO: 'Visualizar Saúde Medicamento Administração',
+  CRIAR_MEDICAMENTO_ADMINISTRACAO: 'Criar Saúde Medicamento Administração',
+
+  VISUALIZAR_SINAIS_VITAIS: 'Visualizar Saúde Sinais Vitais',
+  CRIAR_SINAIS_VITAIS: 'Criar Saúde Sinais Vitais',
+
+  VISUALIZAR_INTERCORRENCIA: 'Visualizar Saúde Intercorrência',
+  CRIAR_INTERCORRENCIA: 'Criar Saúde Intercorrência',
+
+  CADASTRAR_ALERGIA_NA_FICHA_MEDICA: 'Cadastrar Saúde alergia na ficha medica',
+  VISUALIZAR_ALERGIA_NA_FICHA_MEDICA: 'Visualizar Saúde alergia na ficha medica',
+  DELETAR_ALERGIA_NA_FICHA_MEDICA: 'Deletar Saúde alergia na ficha medica',
+
+  CRIAR_ALERGIA: 'Criar Saúde alergia',
+  VISUALIZAR_ALERGIA: 'Visualizar Saúde alergia',
+
   ATUALIZAR_SENHA_DE_OUTRAS_PESSOAS: 'Atualizar senha de outras pessoas',
 };

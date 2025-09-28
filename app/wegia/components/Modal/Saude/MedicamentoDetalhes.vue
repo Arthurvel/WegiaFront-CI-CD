@@ -15,35 +15,43 @@
             v-model="status"
             label="Status"
             :opcoes="opcoesStatus"
+            :bloqueado="!pessoaStore.possuiPermissao(Permissao.ATUALIZAR_MEDICACAO)"
           />
 
-          <div class="acoes">
+          <div class="acoes" v-if="pessoaStore.possuiPermissao(Permissao.ATUALIZAR_MEDICACAO)">
             <button class="btn salvar" @click="salvar">Salvar</button>
           </div>
         </div>
       </div>
 
-      <Butao class="botao-aplicacao" texto="Nova aplicação" @click-botao="toggleModal" v-if="medicacao.status == 'Tratamento'" />
+      <Butao
+        v-if="medicacao.status == 'Tratamento' && pessoaStore.possuiPermissao(Permissao.CRIAR_MEDICAMENTO_ADMINISTRACAO)"
+        class="botao-aplicacao"
+        texto="Nova aplicação"
+        @click-botao="toggleModal"
+      />
 
-      <Loading v-if="isLoading" />
+      <div v-if="pessoaStore.possuiPermissao(Permissao.VISUALIZAR_MEDICAMENTO_ADMINISTRACAO)">
+        <Loading v-if="isLoading" />
 
-      <div class="administracoes" v-else >
-        <tabela-schema
-          v-if="linhas.length"
-          titulo="Administrações"
-          :linhas="linhas"
-          :paginacao="administracao"
-          :mostrarTextoPaginacao="false"
-          :mostrarFiltros="false"
-          :atualizacao="atualizacao"
-          :cabecalhos="[
-            { nome: 'Aplicação', chave: 'aplicacao', ordenavel: false },
-            { nome: 'Funcionário', chave: 'nome', ordenavel: false }
-          ]"
-          @buscar="buscarAdministracao"
-        />
+        <div class="administracoes">
+          <tabela-schema
+            v-if="linhas.length"
+            titulo="Administrações"
+            :linhas="linhas"
+            :paginacao="administracao"
+            :mostrarTextoPaginacao="false"
+            :mostrarFiltros="false"
+            :atualizacao="atualizacao"
+            :cabecalhos="[
+              { nome: 'Aplicação', chave: 'aplicacao', ordenavel: false },
+              { nome: 'Funcionário', chave: 'nome', ordenavel: false }
+            ]"
+            @buscar="buscarAdministracao"
+          />
 
-        <p v-else class="nenhuma-aplicacao" >Nenhuma aplicação feita até o momento!</p>
+          <p v-else class="nenhuma-aplicacao" >Nenhuma aplicação feita até o momento!</p>
+        </div>
       </div>
     </div>
 
@@ -66,6 +74,7 @@ const emit = defineEmits(['fechar-modal', 'buscar'])
 
 const saudeMedicacaoStore = useSaudeMedicacaoStore()
 const alertStore = useAlertStore()
+const pessoaStore = usePessoaStore()
 
 const status = ref(props.medicacao.status)
 const opcoesStatus = ref([

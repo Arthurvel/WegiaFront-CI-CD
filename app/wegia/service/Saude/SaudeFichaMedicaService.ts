@@ -103,5 +103,24 @@ class SaudeFichaMedicaService  extends BaseService <SaudeFichaMedicaCadastrarInt
         });
     }
 
+    // Alergia
+
+
+    async buscarFichaMedicaAlergias(id: number, params: Partial<SaudeFichaMedicaAlergiaBuscarTodosParamsInterface>) {
+        const query = params ? `?${new URLSearchParams(params).toString()}` : '';
+        return await useHttp(`${this.baseRoute}/${id}/alergia${query}`);
+    }
+
+    async cadastrarFichaMedicaAlergias(id: number, id_alergia: number) {
+        return await useHttp(`${this.baseRoute}/${id}/alergia/${id_alergia}`, {
+            method: 'POST'
+        });
+    }
+
+    async excluirFichaMedicaAlergias(id: number) {
+        return await useHttp(`${this.baseRoute}/alergia/${id}`, {
+            method: 'Delete'
+        });
+    }
 }
 export default new SaudeFichaMedicaService();

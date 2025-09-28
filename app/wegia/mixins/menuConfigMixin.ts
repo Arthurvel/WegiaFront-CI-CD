@@ -56,8 +56,8 @@ export const menuConfigMixin = ref([
         submenu: [
             {  nome: 'Paciente', icone: 'fa-solid fa-user-injured', link: '', permissao: '', submenu:
                 [
-                    {nome: 'Cadastrar Ficha Médica', icone: '', link: '/saude/cadastrar/ficha-medica', permissao: '' },
-                    {nome: 'Fichas Médica', icone: '', link: '/saude/ficha-medica', permissao: '' }
+                    {nome: 'Cadastrar Ficha Médica', icone: '', link: '/saude/cadastrar/ficha-medica', permissao: Permissao.CRIAR_FICHA_MEDICA },
+                    {nome: 'Fichas Médica', icone: '', link: '/saude/ficha-medica', permissao: Permissao.VISUALIZAR_FICHA_MEDICA }
                 ]
             }
         ]

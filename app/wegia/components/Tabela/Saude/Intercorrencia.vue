@@ -17,7 +17,12 @@
       @buscar="buscarIntercorrencias"
     >
       <template #botoes>
-        <butao class="cadastrar-intercorrencia" texto="Cadastrar Intercorrencia" @click-botao="toggleAbrirModal" />
+        <butao
+          v-if="pessoaStore.possuiPermissao(Permissao.CRIAR_INTERCORRENCIA)"
+          class="cadastrar-intercorrencia"
+          texto="Cadastrar Intercorrencia"
+          @click-botao="toggleAbrirModal"
+        />
       </template>
 
     </tabela-schema>
@@ -47,6 +52,7 @@ const props = defineProps<{
 }>()
 
 const saudeIntercorrenciaStore = useSaudeIntercorrenciaStore()
+const pessoaStore = usePessoaStore()
 
 const isLoading = ref(true)
 const atualizarPagina = ref(1)
