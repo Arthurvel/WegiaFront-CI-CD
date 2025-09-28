@@ -45,7 +45,7 @@
     v-if="medicacaoAberta"
     :medicacao="medicacaoAberta"
     @fechar-modal="toggleModalDetalhado"
-    @buscar="buscarMedicacao"
+    @buscar="atualizarPagina++"
   />
 
 </template>

@@ -117,6 +117,7 @@ const salvar = async () => {
 
     await saudeMedicacaoStore.fetchAtualizar(props.medicacao.id_medicacao, body)
     emit('buscar')
+    emit('fechar-modal')
     alertStore.mostrarAlerta('success', 'Medicação atualizada com sucesso!')
   } catch (e) {
     alertStore.mostrarAlerta('error', 'Erro ao atualizar medicação!')
