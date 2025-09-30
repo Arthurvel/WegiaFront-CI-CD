@@ -26,6 +26,7 @@ export interface PessoaInterface {
     sobrenome: string;
     telefone: string;
     tipo_sanguineo: string;
+    arquivos: PessoaArquivoInterface[] | null;
     funcionario: FuncionarioInterface | null;
     avisos: AvisoInterface[] | null
 }

@@ -16,15 +16,28 @@
           </div>
           <div class="linha">
             <span class="label">Sexo:</span>
-            <span class="valor">{{ ficha?.pessoa?.sexo ?? 'Não cadastrado' }}</span>
+            <span class="valor">{{ sexo }}</span>
           </div>
           <div class="linha">
             <span class="label">Data de Nascimento:</span>
-            <span class="valor">{{ ficha?.pessoa?.data_nascimento ?? 'Não cadastrado' }}</span>
+            <span class="valor">
+              {{ ficha?.pessoa?.data_nascimento ?? 'Não cadastrado' }}
+              <span v-if="idade"> ({{ idade }} anos)</span>
+            </span>
           </div>
           <div class="linha">
             <span class="label">Tipo Sanguíneo:</span>
-            <span class="valor">{{ ficha?.pessoa?.tipo_sanguineo ?? 'Não cadastrado' }}</span>
+            <span class="valor">{{ ficha?.pessoa?.tipo_sanguineo || 'Não cadastrado' }}</span>
+          </div>
+          <div class="linha" v-if="ficha?.pessoa?.arquivos?.length">
+            <div
+              class="download"
+              v-for="arquivo in ficha?.pessoa?.arquivos"
+              @click="baixarImagem(arquivo.arquivo, arquivo.extensao_arquivo, arquivo.nome_arquivo)"
+            >
+              {{ arquivo?.tipo?.descricao ?? '' }}
+              <i class="fas fa-download"></i>
+            </div>
           </div>
         </div>
       </transition>
@@ -83,6 +96,35 @@ const mostrar = ref(true);
 const bloqueado = ref(true);
 const modalAberto = ref(false);
 const prontuario = ref(props.ficha?.prontuario || '');
+
+const idade = computed(() =>{
+  const [dia, mes, ano] = props.ficha.pessoa?.data_nascimento?.split('/').map(Number);
+  const nascimento = new Date(ano, mes - 1, dia);
+  const hoje = new Date();
+
+  let idade = hoje.getFullYear() - nascimento.getFullYear();
+  const mesDif = hoje.getMonth() - nascimento.getMonth();
+  const diaDif = hoje.getDate() - nascimento.getDate();
+
+  if (mesDif < 0 || (mesDif === 0 && diaDif < 0)) {
+    idade--;
+  }
+
+  return idade;
+})
+
+const sexo = computed(() => {
+  const s = {
+    M: 'Masculino',
+    m: 'Masculino',
+    F: 'Feminino',
+    f: 'Feminino',
+  }
+
+  const valor = props.ficha?.pessoa?.sexo ?? ''
+
+  return s[valor as keyof typeof s] ?? 'Não cadastrado'
+})
 
 const toggleBloqueado = () => { bloqueado.value = !bloqueado.value; }
 const toggleModalAberto = () => { modalAberto.value = !modalAberto.value; }
@@ -205,6 +247,17 @@ const cancelarProntuario = () => {
     display: flex;
     gap: 0.5rem;
     padding: 0.6rem 0.8rem;
+
+    .download {
+      align-items: center;
+      background-color: $color-primary;
+      border-radius: 8px;
+      color: $color-white;
+      cursor: pointer;
+      display: flex;
+      gap: 8px;
+      padding: 8px;
+    }
   }
 
   .label {
