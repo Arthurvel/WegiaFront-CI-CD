@@ -32,7 +32,7 @@ export const criarFormData = (
           formData.append(campo.nome, valor, valor.name);
         }
         else {
-          formData.append(campo.nome, valor);
+          formData.append(campo.nome, String(valor));
         }
       });
     });
@@ -41,20 +41,23 @@ export const criarFormData = (
   };
 
 
-export const preencherFormulario = (dadosApi: any, formulario: { titulo: string; itens: FormularioInterface[] }[]) => {
-
+  export const preencherFormulario = (
+    dadosApi: any,
+    formulario: { titulo: string; itens: FormularioInterface[] }[]
+  ) => {
     formulario.forEach(section => {
-        section.itens.forEach(item => {
-            if (dadosApi[item.nome]) {
-                let valor = dadosApi[item.nome]
-                if(item.formatarParaAdicionarNoForm) {
-                    valor = item.formatarParaAdicionarNoForm(valor)
-                }
-                item.value = valor;
-            }
-        });
+      section.itens.forEach(item => {
+        if (dadosApi[item.nome] !== undefined && dadosApi[item.nome] !== null) {
+          let valor = dadosApi[item.nome];
+          if (item.formatarParaAdicionarNoForm) {
+            valor = item.formatarParaAdicionarNoForm(valor);
+          }
+          item.value = valor;
+        }
+      });
     });
-}
+  };
+
 
 export const preecherFormularioComCep = (endereco: CepInterface, formulario: { titulo: string; itens: FormularioInterface[] }[]) => {
 

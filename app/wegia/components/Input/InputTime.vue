@@ -5,7 +5,7 @@
           {{ label }}
           <span v-if="obrigatorio">*</span>
         </label>
-  
+
         <div class="input-container">
           <input
             v-model="tempoFormatado"
@@ -17,14 +17,14 @@
             maxlength="5"
           />
         </div>
-  
+
         <p v-if="erro" class="erro">{{ erro }}</p>
       </div>
     </div>
   </template>
-  
+
 <script setup lang="ts">
-  
+
 const props = defineProps({
     modelValue: String,
     label: String,
@@ -36,43 +36,43 @@ const props = defineProps({
       default: false
     }
 });
-  
+
 const emit = defineEmits(['update:modelValue']);
-  
+
 const tempoFormatado = ref<string>('');
-  
+
 const inserindoTempo = () => {
     let value = tempoFormatado.value;
-    
+
     let tempoLimpo = value.replace(/\D/g, '');
-    
+
     if (tempoLimpo.length > 4) {
         tempoLimpo = tempoLimpo.substring(0, 4);
     }
-    
+
     if (tempoLimpo.length >= 2) {
         const horas = parseInt(tempoLimpo.substring(0, 2), 10);
         if (horas > 23) {
-            tempoLimpo = '23' + tempoLimpo.substring(2); 
+            tempoLimpo = '23' + tempoLimpo.substring(2);
         }
     }
-    
+
     if (tempoLimpo.length >= 4) {
         const minutos = parseInt(tempoLimpo.substring(2), 10);
         if (minutos > 59) {
-            tempoLimpo = tempoLimpo.substring(0, 2) + '59'; 
+            tempoLimpo = tempoLimpo.substring(0, 2) + '59';
         }
     }
-    
+
     let tempoFormatadoFinal = tempoLimpo;
     if (tempoLimpo.length > 2) {
         tempoFormatadoFinal = `${tempoLimpo.substring(0, 2)}:${tempoLimpo.substring(2)}`;
     }
-    
+
     tempoFormatado.value = tempoFormatadoFinal;
     emit('update:modelValue', tempoFormatadoFinal);
 };
-  
+
 onMounted(() => {
     if (props.modelValue) {
         tempoFormatado.value = props.modelValue;
@@ -87,31 +87,31 @@ watch(
   }
 )
 </script>
-  
+
   <style scoped lang="scss">
   .input-time {
     margin-bottom: 16px;
-  
+
     .input-container {
         align-items: center;
         display: flex;
         flex-direction: row;
         gap: 8px;
-    
+
         .input-time-label {
             color: $color-octonary;
             display: block;
             margin-bottom: 8px;
-            
+
             @include md {
               width: 136px;
             }
-    
+
             span {
             color: $color-error;
             }
         }
-    
+
         input {
             appearance: none;
             background-color: $color-tertiary;
@@ -122,21 +122,21 @@ watch(
             padding: 0 16px;
             transition: border 0.2s, box-shadow 0.2s;
             width: 100%;
-    
+
             &:focus {
             border-color: $color-primary;
             outline: none;
             }
         }
     }
-  
+
     .erro {
+        font-size: 14px;
         color: $color-error;
     }
-  
+
     .bloqueado {
         cursor: not-allowed;
     }
   }
   </style>
-  

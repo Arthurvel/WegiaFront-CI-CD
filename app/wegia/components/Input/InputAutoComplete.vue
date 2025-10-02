@@ -104,9 +104,6 @@ onMounted(() => {
   if (props.storeOpcoes) {
     const { store, stateProp } = props.storeOpcoes
     sugestoes.value = store()[stateProp] || []
-    console.log(store)
-    console.log(stateProp)
-    console.log(sugestoes.value)
   }
 })
 </script>
@@ -209,6 +206,7 @@ onMounted(() => {
   }
 
   p {
+    font-size: 14px;
     color: $color-error;
     margin-left: 8px;
   }

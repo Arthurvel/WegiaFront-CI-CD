@@ -235,6 +235,7 @@ watch(() => props.modelValue, (newVal) => {
 
   .erro {
     color: $color-error;
+    font-size: 14px;
   }
 }
 </style>

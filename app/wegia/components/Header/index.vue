@@ -5,7 +5,7 @@
       <div class="dados" v-if="pessoa">
         <div class="notificacoes" ref="dropdownRef">
           <div class="notificacoes-botao" @click="toggleDropdown">
-            <span class="intercorrencias">Intercorrências</span>
+            <span class="intercorrencias">Avisos</span>
             <i class="fa fa-bell"></i>
             <span v-if="pessoa.avisos && pessoa?.avisos?.length > 0" class="quantiade">
               {{ pessoa?.avisos?.length <= 9 ? pessoa?.avisos?.length : '+9' }}

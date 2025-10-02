@@ -6,25 +6,25 @@
         </label>
 
         <div class="radio-opcoes">
-            <label 
-                v-for="o in opcoes" 
-                :key="o.value" 
+            <label
+                v-for="o in opcoes"
+                :key="o.value"
                 class="radio-label"
                 :class="{'bloqueado': bloqueado || desabilitado}"
             >
-                <input 
-                    type="radio" 
-                    :value="o.value" 
-                    :checked="o.value === modelValue" 
-                    :disabled="bloqueado || desabilitado" 
+                <input
+                    type="radio"
+                    :value="o.value"
+                    :checked="o.value === modelValue"
+                    :disabled="bloqueado || desabilitado"
                     :class="{'bloqueado': bloqueado || desabilitado}"
-                    @change="handleChange(o.value)" 
+                    @change="handleChange(o.value)"
                 />
-                
+
                 <span v-if="o.icon" class="icon">
                     <i :class="o.icon"></i>
                 </span>
-                
+
                 <span v-if="o.texto">{{ o.texto }}</span>
             </label>
         </div>
@@ -123,7 +123,7 @@ const handleChange = (value: string) => {
 
     .erro {
         color: $color-error;
-        font-size: 12px;
+        font-size: 14px;
     }
 }
 
