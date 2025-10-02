@@ -113,6 +113,7 @@ const onCheckboxChange = (value: string | number) => {
     }
 
     .erro {
+      font-size: 14px;
       color: $color-error;
     }
 

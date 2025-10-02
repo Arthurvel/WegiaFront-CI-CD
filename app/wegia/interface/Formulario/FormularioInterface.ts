@@ -9,10 +9,12 @@ export interface FormularioInterface {
     type?: string
     mask?: string
     regex?: RegExp
-    value: string | Array<any>
+    value: string | Array<any> | number | File
     erro: string
     blur?: Function
     validacao?: Function
+    tiposAceitos?: String
+    tamanho?: number
     formatarParaAdicionarNoForm?: Function
     formatarParaEnviar?: Array<string | RegExp>
     obrigatorio?: boolean
@@ -21,7 +23,7 @@ export interface FormularioInterface {
 }
 
 interface Opcoes {
-    value: string,
+    value: string | number,
     icon?: string,
     texto?: string
 }

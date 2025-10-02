@@ -1,5 +1,14 @@
 <template>
-    <button :type="type" @click="handleClick" :class="{'bloqueado': bloqueado, classExtra}" :disabled="bloqueado">{{ texto }}</button>
+
+    <button
+        :type="type"
+        @click="handleClick"
+        :class="['botao', { bloqueado }, classExtra]"
+        :disabled="bloqueado"
+    >
+        {{ texto }}
+    </button>
+
 </template>
 
 <script setup lang="ts">
@@ -37,6 +46,10 @@ button {
 
 button.erro {
     background: $color-error;
+}
+
+button.sucesso {
+    background: $color-success;
 }
 
 .bloqueado {

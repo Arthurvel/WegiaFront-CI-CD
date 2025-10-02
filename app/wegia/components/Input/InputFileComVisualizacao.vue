@@ -96,6 +96,7 @@ const previewImage = (event: Event) => {
 
     .erro {
         color: $color-error;
+        font-size: 14px;
     }
 
     label {

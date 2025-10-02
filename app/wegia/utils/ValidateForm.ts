@@ -63,17 +63,72 @@ class ValidateForm {
         return "";
     }
 
+    dataValida(value: string) {
+        if (!value) return "Data inválida.";
+        const partes = value.split('/');
+        if (partes.length !== 3) return "Data inválida. Use o formato DD/MM/AAAA.";
+
+        const [diaStr, mesStr, anoStr] = partes;
+        const dia = parseInt(diaStr, 10);
+        const mes = parseInt(mesStr, 10);
+        const ano = parseInt(anoStr, 10);
+
+        if (isNaN(dia) || isNaN(mes) || isNaN(ano)) {
+            return "Data inválida. Dia, mês e ano devem ser números.";
+        }
+
+        if (ano < 1900 || ano > 2100 || mes < 1 || mes > 12 || dia < 1 || dia > 31) {
+            return "Data inválida. Ano deve estar entre 1900 e 2100, mês entre 1 e 12, dia entre 1 e 31.";
+        }
+
+        const dataInformada = new Date(ano, mes - 1, dia);
+
+        if (dataInformada.getFullYear() !== ano || dataInformada.getMonth() + 1 !== mes || dataInformada.getDate() !== dia) {
+            return "Data inválida. Dia, mês ou ano incorretos.";
+        }
+
+        return ''
+    }
+
     /**
      * Valida o Se a data enviada é maior que a de hoje
      * @param value - O value deve ser a string da data no padrao dd/mm/aaaa
      * @returns string - Retorna a mensagem de erro para o usuario
      */
     dataMenorQueHoje(value: string) {
+        const valida = new ValidateForm().dataValida(value);
+
+        if (valida.length) return valida;
+
         const hoje = new Date();
 
         const dataInformada = new Date(value?.split('/').reverse().join('-'));
 
         return dataInformada > hoje ? "A data não pode ser maior que hoje!" : "";
+    }
+
+    /**
+     * Valida se a data e hora enviadas são maiores que a data/hora atual
+     * @param value - O value deve ser a string no padrão DD/MM/AAAA HH:MM
+     * @returns string - Retorna a mensagem de erro para o usuário
+     */
+    dataMenorQueHojeComHorario(value: string) {
+        const valida = new ValidateForm().dataValida(value.split(' ')[0]);
+        if (valida.length) return valida;
+
+        const agora = new Date();
+
+        const [data, hora] = value.split(' ');
+        const [dia, mes, ano] = data.split('/').map(Number);
+        const [horaNum, minutoNum] = hora.split(':').map(Number);
+
+        if (horaNum < 0 || horaNum > 23 || minutoNum < 0 || minutoNum > 59) {
+            return "Hora inválida!";
+        }
+
+        const dataInformada = new Date(ano, mes - 1, dia, horaNum, minutoNum, 0);
+
+        return dataInformada > agora ? "A data e hora não podem ser maiores que agora!" : "";
     }
 
 
@@ -165,12 +220,33 @@ class ValidateForm {
             for (const obj of a.itens) {
                 obj.erro = '';
 
-                if (obj.obrigatorio && !obj.value.length) {
+                if (obj.obrigatorio && !obj.value) {
                     obj.erro = "Campo Obrigatório!";
                 }
 
-                if (obj.validacao) {
+                if (!obj.erro && obj.validacao) {
                     obj.erro = await obj.validacao(obj.value);
+                }
+
+                if (!obj.erro && obj.type === 'file' && obj.value) {
+                    const arquivos = obj.value instanceof FileList ? Array.from(obj.value) : [obj.value];
+
+                    for (const arquivo of arquivos) {
+                        if (obj.tiposAceitos) {
+                            const extensoesPermitidas = obj.tiposAceitos.split('|').map(ext => ext.toLowerCase());
+                            const extensaoArquivo = arquivo.name.split('.').pop()?.toLowerCase();
+
+                            if (!extensaoArquivo || !extensoesPermitidas.includes(extensaoArquivo)) {
+                                obj.erro = `Tipo de arquivo inválido. Apenas arquivos: ${obj.tiposAceitos.replace(/\|/g, ', ')} são permitidos.`;
+                                break;
+                            }
+                        }
+
+                        if (obj.tamanho && arquivo.size > obj.tamanho) {
+                            obj.erro = `Arquivo muito grande. Tamanho máximo permitido: ${obj.tamanho / (1024*1024)} MB.`;
+                            break;
+                        }
+                    }
                 }
 
                 if (obj.erro.length > 0) {
@@ -180,6 +256,17 @@ class ValidateForm {
         }
 
         return tudoCerto
+    }
+
+    /**
+     * Valida um CID-10
+     * @param cid - String do CID
+     * @returns string - Retorna vazio se válido, ou mensagem de erro
+     */
+    cidValido(cid: string): string {
+        const regex = /^[A-Z][0-9]{2}(\.[0-9]{1,2})?$/;
+
+        return regex.test(cid.toUpperCase()) ? "" : "CID inválido!";
     }
 }
 

@@ -196,6 +196,7 @@ const emitirAlteracao = () => {
 
   p.erro {
     color: $color-error;
+    font-size: 14px;
     margin-left: 8px;
   }
 }

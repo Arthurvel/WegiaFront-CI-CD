@@ -50,6 +50,19 @@ export const menuConfigMixin = ref([
         ]
     },
     {
+        nome: 'Saúde',
+        icone: 'fa-solid fa-heart-pulse',
+        link: '',
+        submenu: [
+            {  nome: 'Paciente', icone: 'fa-solid fa-user-injured', link: '', permissao: '', submenu:
+                [
+                    {nome: 'Cadastrar Ficha Médica', icone: '', link: '/saude/cadastrar/ficha-medica', permissao: Permissao.CRIAR_FICHA_MEDICA },
+                    {nome: 'Fichas Médica', icone: '', link: '/saude/ficha-medica', permissao: Permissao.VISUALIZAR_FICHA_MEDICA }
+                ]
+            }
+        ]
+    },
+    {
         nome: 'Configuração',
         icone: 'fa-solid fa-gear',
         link: '',
@@ -58,3 +71,4 @@ export const menuConfigMixin = ref([
         ]
     }
 ]);
+
