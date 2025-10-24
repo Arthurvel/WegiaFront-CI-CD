@@ -17,6 +17,8 @@
               :obrigatorio="item.obrigatorio"
               v-model="item.value"
           />
+
+          <slot name="form-manual" />
       </section>
       <template #botao>
           <slot name="botao" />

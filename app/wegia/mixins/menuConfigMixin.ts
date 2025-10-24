@@ -39,6 +39,32 @@ export const menuConfigMixin = ref([
         ]
     },
     {
+        nome: 'Material e Patrimônio',
+        icone: 'fa-solid fa-copy',
+        link: '',
+        permissao: '',
+        submenu: [
+            { nome: 'Entrada', icone: 'fas fa-circle-arrow-down', link: '', submenu: [
+                { nome: 'Cadastrar Entrada', icone: '', link: '/material/entrada/cadastrar', submenu: [], permissao: '' },
+                { nome: 'Lista de Entrada', icone: '', link: '/material/entrada', submenu: [], permissao: '' }
+            ], permissao: '' },
+            { nome: 'Saida', icone: 'fas fa-circle-arrow-up', link: '', submenu: [
+                { nome: 'Cadastrar Saida', icone: '', link: '/material/saida/cadastrar', submenu: [], permissao: '' },
+                { nome: 'Lista de Saida', icone: '', link: '/material/saida', submenu: [], permissao: '' }
+            ], permissao: '' },
+            { nome: 'Estoque', icone: 'fa-solid fa-boxes', link: '', submenu: [
+                { nome: 'Produtos', icone: '', link: '', submenu: [
+                    { nome: 'Lista de Produtos', icone: 'fas fa-boxes-stacked', link: '/material/produto', submenu: [], permissao: '' },
+                    { nome: 'Lista de Unidades', icone: 'fas fa-ruler-combined', link: '/material/unidade', submenu: [], permissao: '' },
+                    { nome: 'Lista de Categorias', icone: 'fas fa-tags', link: '/material/categoria', submenu: [], permissao: '' },
+                    { nome: 'Lista de Tipos', icone: 'fas fa-layer-group', link: '/material/tipo', submenu: [], permissao: '' },
+                    { nome: 'Lista de Origem e Saida', icone: 'fas fa-right-left', link: '/material/origem-saida', submenu: [], permissao: '' },
+                ], permissao: '' },
+                { nome: 'Almoxarifado', icone: 'fas fa-warehouse', link: '/material/almoxarifado', submenu: [], permissao: '' }
+            ], permissao: '' }
+        ]
+    },
+    {
         nome: 'Memorando',
         icone: 'fa-solid fa-file-lines',
         link: '',
@@ -54,7 +80,7 @@ export const menuConfigMixin = ref([
         icone: 'fa-solid fa-heart-pulse',
         link: '',
         submenu: [
-            {  nome: 'Paciente', icone: 'fa-solid fa-user-injured', link: '', permissao: '', submenu:
+            {  nome: 'Paciente', icone: 'fa-solid fa-user-injured', link: '', permissao: [Permissao.CRIAR_FICHA_MEDICA, Permissao.VISUALIZAR_FICHA_MEDICA], submenu:
                 [
                     {nome: 'Cadastrar Ficha Médica', icone: '', link: '/saude/cadastrar/ficha-medica', permissao: Permissao.CRIAR_FICHA_MEDICA },
                     {nome: 'Fichas Médica', icone: '', link: '/saude/ficha-medica', permissao: Permissao.VISUALIZAR_FICHA_MEDICA }

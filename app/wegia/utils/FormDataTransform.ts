@@ -41,23 +41,22 @@ export const criarFormData = (
   };
 
 
-  export const preencherFormulario = (
-    dadosApi: any,
-    formulario: { titulo: string; itens: FormularioInterface[] }[]
-  ) => {
-    formulario.forEach(section => {
-      section.itens.forEach(item => {
-        if (dadosApi[item.nome] !== undefined && dadosApi[item.nome] !== null) {
-          let valor = dadosApi[item.nome];
-          if (item.formatarParaAdicionarNoForm) {
-            valor = item.formatarParaAdicionarNoForm(valor);
-          }
-          item.value = valor;
+export const preencherFormulario = (
+  dadosApi: any,
+  formulario: { titulo: string; itens: FormularioInterface[] }[]
+) => {
+  formulario.forEach(section => {
+    section.itens.forEach(item => {
+      if (dadosApi[item.nome] !== undefined && dadosApi[item.nome] !== null) {
+        let valor = dadosApi[item.nome];
+        if (item.formatarParaAdicionarNoForm) {
+          valor = item.formatarParaAdicionarNoForm(valor);
         }
-      });
+        item.value = valor;
+      }
     });
-  };
-
+  });
+};
 
 export const preecherFormularioComCep = (endereco: CepInterface, formulario: { titulo: string; itens: FormularioInterface[] }[]) => {
 
@@ -131,4 +130,40 @@ export const limparCampos = (formulario: { titulo: string; itens: FormularioInte
 
         });
     });
+}
+
+export const setItemDesabilitadoPorNome = (
+  formulario: { titulo: string; itens: FormularioInterface[] },
+  nome: string,
+  desabilitado: boolean
+) => {
+  const item = formulario.itens.find(i => i.nome === nome);
+  if (item) {
+    item.desabilitado = desabilitado;
+  }
+}
+
+export const setErroPorNome = (
+  formulario: { titulo: string; itens: FormularioInterface[] },
+  nome: string,
+  erro: string
+) => {
+  const item = formulario.itens.find(i => i.nome === nome);
+  if (item) {
+    item.erro = erro;
+  }
+}
+
+export const mudandoCampoNoForm = <T extends FormularioInterface, K extends keyof T> (
+  formulario: { titulo: string; itens: T[] },
+  nome: string,
+  campo: K,
+  novoNome: T[K]
+) => {
+
+  const item = formulario.itens.find(i => i.nome === nome);
+  if (item && campo in item) {
+    item[campo] = novoNome;
+  }
+
 }
