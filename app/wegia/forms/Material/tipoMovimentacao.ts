@@ -47,3 +47,25 @@ export const enviarTipoMovimentacao = async (formulario: { titulo: string; itens
     throw e as FetchError<ErroApiInterface>
   }
 }
+
+export const enviarAtualizacaoTipoMovimentacao = async (
+  id: number,
+  formulario: { titulo: string; itens: FormularioInterface[] }
+) => {
+
+  const materialTipoMovimentacaoStore = useMaterialTipoMovimentacaoStore()
+
+  const validacao = await ValidateForm.validate([formulario])
+
+  if(!validacao) return {status: 422, json: {}}
+
+  const data = formatFormToJson([formulario])
+
+  try {
+    await materialTipoMovimentacaoStore.fetchAtualizarTipoMovimentacao(id, data)
+
+  } catch (e) {
+    throw e as FetchError<ErroApiInterface>
+  }
+}
+

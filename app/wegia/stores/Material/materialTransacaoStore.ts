@@ -3,12 +3,17 @@ export const useMaterialTransacaoStore = defineStore('materialTransacao', {
   state: () => {
     return {
       transacoes: {} as PaginacaoInterface<MaterialTransacaoInterface>,
+      responsaveis: [] as MaterialTransacaoResponsavelInterface[],
       modalAberto: false
     }
   },
 
   getters: {
     getTransacoes: state => state.transacoes,
+    getResponsaveisParaSelect: state => state.responsaveis.map(r => ({
+      texto: r.nome,
+      value: r.id_pessoa
+    })),
     getModalAberto: state => state.modalAberto
   },
 
@@ -30,10 +35,14 @@ export const useMaterialTransacaoStore = defineStore('materialTransacao', {
         }
       },
 
-
-      // existeCategoria(descricao: string) {
-      //   return this.categoriasParaFiltros.find((categoria) => categoria.descricao.toLowerCase() === descricao.toLowerCase())
-      // },
+      async fetchTransacaoResponsaveis() {
+        try {
+            const { data } = await MaterialTransacaoService.buscarResponsaveis() as { data: MaterialTransacaoResponsavelInterface[] };
+            this.responsaveis = data;
+        } catch (e) {
+            throw e;
+        }
+    },
 
       setAbrirModal() {
         this.modalAberto = !this.modalAberto

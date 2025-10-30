@@ -22,8 +22,10 @@
 
   <modal-material-detalhe-transacao
     v-if="transacaoAberta"
+    :isLoading="isLoading"
     :transacao="transacaoAberta"
     @fechar-modal="toggleModal"
+    @buscar="atualizarPagina++"
   />
 
 </template>

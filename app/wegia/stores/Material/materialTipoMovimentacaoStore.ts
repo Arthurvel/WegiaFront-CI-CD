@@ -2,6 +2,7 @@
 export const useMaterialTipoMovimentacaoStore = defineStore('materialTipoMovimentacao', {
   state: () => {
     return {
+      tipos: {} as PaginacaoInterface<MaterialTipoMovimentacaoInterface>,
       tipoParaFiltros: [] as MaterialTipoMovimentacaoInterface[],
       tipoDeMovimentacaoFiltros: '' as 's' | 'e',
       modalAberto: false
@@ -13,6 +14,7 @@ export const useMaterialTipoMovimentacaoStore = defineStore('materialTipoMovimen
       texto: m.nome,
       value: m.id_tipo_movimentacao
     })),
+    getTipos: state => state.tipos,
     getTipoDeMovimentacaoFiltros: (state) => state.tipoDeMovimentacaoFiltros,
     getModalAberto: state => state.modalAberto
   },
@@ -27,6 +29,15 @@ export const useMaterialTipoMovimentacaoStore = defineStore('materialTipoMovimen
           }
       },
 
+      async fetchTipos(params: Partial<PaginacaoDefaultParamsInterface>) {
+        try {
+            const { data } = await MaterialTipoMovimentacaoService.listar(params) as { data: PaginacaoInterface<MaterialTipoMovimentacaoInterface> };
+            this.tipos = data;
+        } catch (e) {
+            throw e;
+        }
+    },
+
       async fetchCadastrarTipoMovimentacao(body: TipoMovimentacaoCadastrarInterface) {
         try {
           await MaterialTipoMovimentacaoService.criar(body)
@@ -35,10 +46,13 @@ export const useMaterialTipoMovimentacaoStore = defineStore('materialTipoMovimen
         }
       },
 
-
-      // existeCategoria(descricao: string) {
-      //   return this.categoriasParaFiltros.find((categoria) => categoria.descricao.toLowerCase() === descricao.toLowerCase())
-      // },
+      async fetchAtualizarTipoMovimentacao(id: number, body: Partial<TipoMovimentacaoCadastrarInterface>) {
+        try {
+          await MaterialTipoMovimentacaoService.atualizar(id, body)
+        } catch (e) {
+          throw e;
+        }
+      },
 
       setAbrirModal() {
         this.modalAberto = !this.modalAberto

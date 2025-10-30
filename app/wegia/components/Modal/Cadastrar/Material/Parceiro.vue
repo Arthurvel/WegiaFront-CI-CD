@@ -14,10 +14,11 @@
 <script setup lang="ts">
 
 import type { FetchError } from 'ofetch'
-import { cadastrarParceiro, enviarParceiro } from '~/forms/Material/Parceiro'
+import { cadastrarParceiro, enviarParceiro, enviarAtualizarParceiro } from '~/forms/Material/Parceiro'
 
 const props = defineProps<{
-  titulo: String
+  titulo: String,
+  parceiro?: MaterialParceiroInterface | null
 }>()
 
 const alertStore = useAlertStore()
@@ -28,7 +29,13 @@ const formulario = ref<{ titulo: string; itens: FormularioInterface[] }>(cadastr
 
 const enviar = async () => {
   try {
-    let data = await enviarParceiro(formulario.value)
+    let data;
+
+    if(props.parceiro) {
+      data = await enviarAtualizarParceiro(props.parceiro.id_parceiro, formulario.value)
+    } else {
+      data = await enviarParceiro(formulario.value)
+    }
 
     if(data?.status == 422) return
 
@@ -45,6 +52,10 @@ const enviar = async () => {
 
   }
 }
+
+onMounted(() => {
+  if(props.parceiro) preencherFormulario(props.parceiro, [formulario.value])
+})
 
 onUnmounted(() => {
   limparCampos([formulario.value])

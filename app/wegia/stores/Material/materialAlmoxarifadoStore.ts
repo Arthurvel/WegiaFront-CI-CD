@@ -52,10 +52,6 @@ export const useMaterialAlmoxarifadoStore = defineStore('materialAlmoxarifado', 
         }
       },
 
-      // existeCategoria(descricao: string) {
-      //   return this.categoriasParaFiltros.find((categoria) => categoria.descricao.toLowerCase() === descricao.toLowerCase())
-      // },
-
       setAbrirModal() {
         this.modalAberto = !this.modalAberto
       }

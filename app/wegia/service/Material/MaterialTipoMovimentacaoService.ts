@@ -1,6 +1,6 @@
 import BaseService from '../Base/BaseService'
 
-class MaterialTipoMovimentacaoService extends BaseService <TipoMovimentacaoCadastrarInterface, any, any> {
+class MaterialTipoMovimentacaoService extends BaseService <TipoMovimentacaoCadastrarInterface, TipoMovimentacaoCadastrarInterface, any> {
 
     constructor() {
         super('/material/tipo-movimentacao')

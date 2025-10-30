@@ -60,7 +60,8 @@ export const menuConfigMixin = ref([
                     { nome: 'Lista de Tipos', icone: 'fas fa-layer-group', link: '/material/tipo', submenu: [], permissao: '' },
                     { nome: 'Lista de Origem e Saida', icone: 'fas fa-right-left', link: '/material/origem-saida', submenu: [], permissao: '' },
                 ], permissao: '' },
-                { nome: 'Almoxarifado', icone: 'fas fa-warehouse', link: '/material/almoxarifado', submenu: [], permissao: '' }
+                { nome: 'Almoxarifado', icone: 'fas fa-warehouse', link: '/material/almoxarifado', submenu: [], permissao: '' },
+                { nome: 'Gerar Relatório', icone: 'fa fa-clipboard', link: '/material/relatorio', submenu: [], permissao: '' }
             ], permissao: '' }
         ]
     },

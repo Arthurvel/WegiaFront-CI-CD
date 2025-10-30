@@ -6,5 +6,9 @@ class MaterialTransacaoService extends BaseService <any, any, any> {
         super('/material/transacao')
     }
 
+    async buscarResponsaveis() {
+        return await useHttp(`${this.baseRoute}/responsavel`);
+    }
+
 }
 export default new MaterialTransacaoService();

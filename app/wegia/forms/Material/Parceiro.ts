@@ -48,7 +48,8 @@ export const cadastrarParceiro = {
         value: '',
         erro: '',
         regex: /\D/g,
-        formatarParaEnviar: [/\D/g, '']
+        formatarParaEnviar: [/\D/g, ''],
+        formatarParaAdicionarNoForm: FormatarParaForm.formatarTelefone
       }
   ]
 }
@@ -71,6 +72,33 @@ export const enviarParceiro = async (formulario: { titulo: string; itens: Formul
 
   try {
     await materialParceiroStore.fetchCadastrarParceiro(data)
+
+  } catch (e) {
+    throw e as FetchError<ErroApiInterface>
+  }
+}
+
+export const enviarAtualizarParceiro = async (
+  id: number,
+  formulario: { titulo: string; itens: FormularioInterface[] }
+) => {
+
+  const materialParceiroStore = useMaterialParceiroStore()
+  const alertStore = useAlertStore()
+
+  const validacao = await ValidateForm.validate([formulario])
+
+  if(!validacao) return {status: 422, json: {}}
+
+  const data = formatFormToJson([formulario])
+
+  if(!data.cpf.length && !data.cnpj.length) {
+    alertStore.mostrarAlerta('error', 'Adicione pelo menos o cpf ou o cpnj!')
+    return {status: 422, json: {}}
+  }
+
+  try {
+    await materialParceiroStore.fetchAtualizarParceiro(id, data)
 
   } catch (e) {
     throw e as FetchError<ErroApiInterface>

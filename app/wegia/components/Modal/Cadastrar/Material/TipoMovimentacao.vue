@@ -14,12 +14,13 @@
 <script setup lang="ts">
 
 import type { FetchError } from 'ofetch'
-import { cadastrarTipoMovimentacao, enviarTipoMovimentacao } from '~/forms/Material/tipoMovimentacao'
+import { cadastrarTipoMovimentacao, enviarTipoMovimentacao, enviarAtualizacaoTipoMovimentacao } from '~/forms/Material/tipoMovimentacao'
 import { TipoMovimentacaoEnum } from '~/constants/Material/TipoMovimentacaoEnum'
 
 const props = defineProps<{
   titulo: String,
-  tipo?: TipoMovimentacaoEnum | null
+  tipo?: TipoMovimentacaoEnum | null,
+  tipoMovimentacao?: MaterialTipoMovimentacaoInterface | null
 }>()
 
 const alertStore = useAlertStore()
@@ -30,13 +31,21 @@ const formulario = ref<{ titulo: string; itens: FormularioInterface[] }>(cadastr
 
 const enviar = async () => {
   try {
-    let data = await enviarTipoMovimentacao(formulario.value)
+    let data
+    let msg = `cadastrado`
+
+    if(props.tipoMovimentacao) {
+      data = await enviarAtualizacaoTipoMovimentacao(props.tipoMovimentacao.id_tipo_movimentacao, formulario.value)
+      msg = 'atualizado'
+    } else {
+      data = await enviarTipoMovimentacao(formulario.value)
+    }
 
     if(data?.status == 422) return
 
     emit('buscar')
     emit('fechar-modal')
-    alertStore.mostrarAlerta('success', `${props.titulo} cadastrado com sucesso!`)
+    alertStore.mostrarAlerta('success', `${props.titulo} ${msg} com sucesso!`)
   } catch(e) {
     const err = e as FetchError<ErroApiInterface>
 
@@ -46,6 +55,11 @@ const enviar = async () => {
 }
 
 onMounted(() => {
+
+  if(props.tipoMovimentacao) {
+    preencherFormulario(props.tipoMovimentacao, [formulario.value])
+  }
+
   if(props.tipo) {
     setItemDesabilitadoPorNome(formulario.value, 'tipo', true)
     preencherFormulario({tipo: props.tipo}, [formulario.value])
