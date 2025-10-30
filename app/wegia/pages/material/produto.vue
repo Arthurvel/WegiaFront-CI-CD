@@ -19,6 +19,7 @@
     >
       <template #botoes>
         <butao
+          v-if="pessoaStore.possuiPermissao(Permissao.CRIAR_MATERIAL_PRODUTO)"
           class="cadastrar-produto"
           texto="Cadastrar Produto"
           @click-botao="toggleAbrirModal"
@@ -39,7 +40,13 @@
 
 <script setup lang="ts">
 
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.VISUALIZAR_MATERIAL_PRODUTO
+})
+
 const materialProdutoStore = useMaterialProdutoStore()
+const pessoaStore          = usePessoaStore()
 
 const isLoading = ref(true)
 const atualizarPagina = ref(1)
@@ -61,7 +68,7 @@ const produtos = computed(() => {
 const acoes = computed(() => {
   const a = []
 
-  a.push('editar')
+  if(pessoaStore.possuiPermissao(Permissao.ATUALIZAR_MATERIAL_PRODUTO)) a.push('editar')
 
   return a
 })

@@ -78,7 +78,9 @@ const enviarCategoria = async (descricao: string) => {
 
     await materialCategoriaStore.fetchCategoriasParaFiltros()
     materialCategoriaStore.setAbrirModal()
+    alertStore.mostrarAlerta('success', 'Categoria cadastrada com sucesso!')
   } catch(e) {
+    alertStore.mostrarAlerta('error', 'Erro ao cadastrar categoria!')
     throw e
   }
 }
@@ -91,7 +93,9 @@ const enviarUnidade = async (descricao: string) => {
 
     await materialUnidadeStore.fetchUnidadesParaFiltros()
     materialUnidadeStore.setAbrirModal()
+    alertStore.mostrarAlerta('success', 'Unidade cadastrada com sucesso!')
   } catch(e) {
+    alertStore.mostrarAlerta('error', 'Erro ao cadastrar unidade!')
     throw e
   }
 }

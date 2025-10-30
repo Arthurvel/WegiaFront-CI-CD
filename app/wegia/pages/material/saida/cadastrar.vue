@@ -12,6 +12,11 @@
 
 import { TipoMovimentacaoEnum } from '~/constants/Material/TipoMovimentacaoEnum'
 
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.CRIAR_MATERIAL_SAIDA
+})
+
 </script>
 
 <style scoped>

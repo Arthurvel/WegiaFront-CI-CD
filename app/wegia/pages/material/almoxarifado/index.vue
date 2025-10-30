@@ -16,6 +16,7 @@
     >
       <template #botoes>
         <butao
+          v-if="pessoaStore.possuiPermissao(Permissao.CRIAR_MATERIAL_ALMOXARIFADO)"
           class="cadastrar-almoxarifado"
           texto="Cadastrar Almoxarifado"
           @click-botao="toggleAbrirModal"
@@ -39,7 +40,13 @@
 
 import type { FetchError } from 'ofetch'
 
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.VISUALIZAR_MATERIAL_ALMOXARIFADO
+})
+
 const materialAlmoxarifadoStore = useMaterialAlmoxarifadoStore()
+const pessoaStore = usePessoaStore()
 const alertStore = useAlertStore()
 
 const isLoading = ref(true)
@@ -52,7 +59,7 @@ const almoxarifado = computed(() => materialAlmoxarifadoStore?.getAlmoxarifados?
 const acoes = computed(() => {
   const a = []
 
-  if(true) a.push('editar')
+  if(pessoaStore.possuiPermissao(Permissao.ATUALIZAR_MATERIAL_ALMOXARIFADO)) a.push('editar')
 
   return a
 })

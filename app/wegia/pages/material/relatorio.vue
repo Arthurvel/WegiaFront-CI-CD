@@ -39,6 +39,12 @@
 
 const tipoRelatorio = ref<string | number>("")
 
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.VISUALIZAR_MATERIAL_RELATORIO
+})
+
+
 </script>
 
 <style scoped lang="scss">

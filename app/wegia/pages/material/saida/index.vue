@@ -8,4 +8,9 @@
 
 import { TipoMovimentacaoEnum } from '~/constants/Material/TipoMovimentacaoEnum'
 
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.VISUALIZAR_MATERIAL_SAIDA
+})
+
 </script>

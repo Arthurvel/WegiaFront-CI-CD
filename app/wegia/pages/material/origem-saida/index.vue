@@ -19,6 +19,7 @@
     >
       <template #botoes>
         <butao
+          v-if="pessoaStore.possuiPermissao(Permissao.CRIAR_MATERIAL_ORIGEM_SAIDA)"
           class="cadastrar-parceiro"
           texto="Cadastrar Origem/Saida"
           @click-botao="toggleAbrirModal"
@@ -40,7 +41,14 @@
 
 <script setup lang="ts">
 
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.VISUALIZAR_MATERIAL_ORIGEM_SAIDA
+})
+
+
 const materialParceiroStore = useMaterialParceiroStore()
+const pessoaStore = usePessoaStore()
 
 const isLoading = ref(true)
 const atualizarPagina = ref(1)
@@ -52,7 +60,7 @@ const parceiros = computed(() => materialParceiroStore?.getParceiros?.items ?? [
 const acoes = computed(() => {
   const a = []
 
-  if(true) a.push('editar')
+  if(pessoaStore.possuiPermissao(Permissao.ATUALIZAR_MATERIAL_ORIGEM_SAIDA)) a.push('editar')
 
   return a
 })

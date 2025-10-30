@@ -29,7 +29,8 @@ export const cadastrarProduto = {
         storeOpcoes: {
           store: useMaterialCategoriaStore,
           stateProp: 'getCategoriasParaFiltrosParaSelect',
-          abrirModal: 'setAbrirModal'
+          abrirModal: 'setAbrirModal',
+          permissao: Permissao.CRIAR_MATERIAL_CATEGORIA
         },
         value: '',
         erro: '',
@@ -43,7 +44,8 @@ export const cadastrarProduto = {
         storeOpcoes: {
           store: useMaterialUnidadeStore,
           stateProp: 'getUnidadesParaFiltrosParaSelect',
-          abrirModal: 'setAbrirModal'
+          abrirModal: 'setAbrirModal',
+          permissao: Permissao.CRIAR_MATERIAL_UNIDADE
         },
         value: '',
         erro: '',
@@ -81,7 +83,8 @@ export const atualizarProduto = {
         storeOpcoes: {
           store: useMaterialCategoriaStore,
           stateProp: 'getCategoriasParaFiltrosParaSelect',
-          abrirModal: 'setAbrirModal'
+          abrirModal: 'setAbrirModal',
+          permissao: Permissao.CRIAR_MATERIAL_CATEGORIA
         },
         value: '',
         erro: '',
@@ -95,7 +98,8 @@ export const atualizarProduto = {
         storeOpcoes: {
           store: useMaterialUnidadeStore,
           stateProp: 'getUnidadesParaFiltrosParaSelect',
-          abrirModal: 'setAbrirModal'
+          abrirModal: 'setAbrirModal',
+          permissao: Permissao.CRIAR_MATERIAL_UNIDADE
         },
         value: '',
         erro: '',

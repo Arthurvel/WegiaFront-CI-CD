@@ -52,6 +52,7 @@
 
   const materialTransacaoProdutoStore = useMaterialTransacaoProdutoStore()
   const alertStore = useAlertStore()
+  const pessoaStore = usePessoaStore()
 
   const transacaoLocal = ref(props.transacao)
   const transacaoProdutoEditar = ref<MaterialTransacaoProdutoInterface | null>(null)
@@ -59,8 +60,14 @@
   const acoes = computed(() => {
     const a = []
 
-    if(true) a.push('editar')
-    if(true) a.push('deletar')
+    if(props.transacao.tipo_movimentacao.tipo === TipoMovimentacaoEnum.ENTRADA) {
+      if(pessoaStore.possuiPermissao(Permissao.ATUALIZAR_MATERIAL_ENTRADA_PRODUTO)) a.push('editar')
+      if(pessoaStore.possuiPermissao(Permissao.DELETAR_MATERIAL_ENTRADA_PRODUTO)) a.push('deletar')
+    } else if (props.transacao.tipo_movimentacao.tipo === TipoMovimentacaoEnum.SAIDA) {
+      if(pessoaStore.possuiPermissao(Permissao.ATUALIZAR_MATERIAL_ENTRADA_SAIDA)) a.push('editar')
+      if(pessoaStore.possuiPermissao(Permissao.DELETAR_MATERIAL_ENTRADA_SAIDA)) a.push('deletar')
+    }
+
 
     return a
   })
@@ -112,7 +119,7 @@
       }
 
       if (atualizar.valor_unitario !== undefined) {
-        produto.valor_unitario = atualizar.valor_unitario
+        produto.valor_unitario = atualizar.valor_unitario.replace(',', '.')
       }
     }
 

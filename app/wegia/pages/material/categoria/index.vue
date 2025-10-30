@@ -16,6 +16,7 @@
     >
       <template #botoes>
         <butao
+          v-if="pessoaStore.possuiPermissao(Permissao.CRIAR_MATERIAL_CATEGORIA)"
           class="cadastrar-categoria"
           texto="Cadastrar Categoria"
           @click-botao="toggleAbrirModal"
@@ -39,7 +40,13 @@
 
 import type { FetchError } from 'ofetch'
 
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.VISUALIZAR_MATERIAL_CATEGORIA
+})
+
 const materialCategoriaStore = useMaterialCategoriaStore()
+const pessoaStore = usePessoaStore()
 const alertStore = useAlertStore()
 
 const isLoading = ref(true)
@@ -52,7 +59,7 @@ const categorias = computed(() => materialCategoriaStore?.getCategorias?.items ?
 const acoes = computed(() => {
   const a = []
 
-  if(true) a.push('editar')
+  if(pessoaStore.possuiPermissao(Permissao.ATUALIZAR_MATERIAL_CATEGORIA)) a.push('editar')
 
   return a
 })

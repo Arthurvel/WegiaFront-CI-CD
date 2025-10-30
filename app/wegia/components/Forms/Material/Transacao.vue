@@ -53,7 +53,7 @@
 
   <modal-cadastrar-material-parceiro
     v-if="modalParceiro"
-    titulo="Origem"
+    :titulo="tipoMovimentacao === 'e' ? 'Origem' : 'Saída'"
     @fechar-modal="materialParceiroStore.setAbrirModal"
     @buscar="materialParceiroStore.fetchParceiroParaFiltros"
   />
@@ -158,7 +158,10 @@ const enviar = async () => {
   try {
     const data = await enviarTransacoes(formulario.value, produtosAdicionados.value)
 
-    if(data.status === 200) return etapaAtual.value = 1
+    if(data.status === 200) {
+      materialProdutoStore.setZerarProdutosUsados()
+      return etapaAtual.value = 1
+    }
 
   } catch (e) {
     const err = e as FetchError<ErroApiInterface>

@@ -42,6 +42,8 @@ export const enviarAtualizarTransacaoProduto = async (
 
   const data = formatFormToJson([formulario])
 
+  data.valor_unitario = data.valor_unitario.replace(",", ".")
+
   try {
     await materialTransacaoProdutoStore.fetchAtualizarTransacaoProduto(id, data)
 

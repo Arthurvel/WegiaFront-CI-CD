@@ -111,5 +111,43 @@ export const Permissao = {
   CRIAR_ALERGIA: 'Criar Saúde alergia',
   VISUALIZAR_ALERGIA: 'Visualizar Saúde alergia',
 
+  // Material
+
+  VISUALIZAR_MATERIAL_ENTRADA: 'Visualizar Entrada de material',
+  CRIAR_MATERIAL_ENTRADA: 'Criar entrada de material',
+  ATUALIZAR_MATERIAL_ENTRADA_PRODUTO: 'Atualizar produto após entrada de material',
+  DELETAR_MATERIAL_ENTRADA_PRODUTO: 'Deletar produto após entrada de material',
+
+  VISUALIZAR_MATERIAL_SAIDA: 'Visualizar saída de material',
+  CRIAR_MATERIAL_SAIDA: 'Criar saida de material',
+  ATUALIZAR_MATERIAL_ENTRADA_SAIDA:'Atualizar produto após saída de material',
+  DELETAR_MATERIAL_ENTRADA_SAIDA: 'Deletar produto após saída de material',
+
+  CRIAR_MATERIAL_ORIGEM_SAIDA: 'Criar origem e saida de material',
+  VISUALIZAR_MATERIAL_ORIGEM_SAIDA: 'Visualizar origem e saida de material',
+  ATUALIZAR_MATERIAL_ORIGEM_SAIDA: 'Atualizar origem e saida de material',
+
+  CRIAR_MATERIAL_ALMOXARIFADO: 'Criar almoxarifado do material',
+  VISUALIZAR_MATERIAL_ALMOXARIFADO: 'Visualizar almoxarifado do material',
+  ATUALIZAR_MATERIAL_ALMOXARIFADO: 'Atualizar almoxarifado do material',
+
+  VISUALIZAR_MATERIAL_TIPO_MOVIMENTACAO: 'Visualizar tipo de movimentação do material',
+  CRIAR_MATERIAL_TIPO_MOVIMENTACAO: 'Criar tipo de movimentação do material',
+  ATUALIZAR_MATERIAL_TIPO_MOVIMENTACAO: 'Atualizar tipo de movimentação do material',
+
+  VISUALIZAR_MATERIAL_PRODUTO: 'Visualizar produto material',
+  CRIAR_MATERIAL_PRODUTO: 'Criar produto material',
+  ATUALIZAR_MATERIAL_PRODUTO: 'Atualizar produto material',
+
+  VISUALIZAR_MATERIAL_CATEGORIA: 'Visualizar categoria material',
+  CRIAR_MATERIAL_CATEGORIA: 'Criar categoria material',
+  ATUALIZAR_MATERIAL_CATEGORIA: 'Atualizar categoria material',
+
+  VISUALIZAR_MATERIAL_UNIDADE: 'Visualizar unidade material',
+  CRIAR_MATERIAL_UNIDADE: 'Criar unidade material',
+  ATUALIZAR_MATERIAL_UNIDADE: 'Atualizar unidade material',
+
+  VISUALIZAR_MATERIAL_RELATORIO: 'Visualizar relatorio material',
+
   ATUALIZAR_SENHA_DE_OUTRAS_PESSOAS: 'Atualizar senha de outras pessoas',
 };

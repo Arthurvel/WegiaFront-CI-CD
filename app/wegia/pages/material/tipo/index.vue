@@ -17,6 +17,7 @@
     >
       <template #botoes>
         <butao
+          v-if="pessoaStore.possuiPermissao(Permissao.CRIAR_MATERIAL_TIPO_MOVIMENTACAO)"
           class="cadastrar-tipos"
           texto="Cadastrar Tipos"
           @click-botao="toggleAbrirModal"
@@ -38,7 +39,13 @@
 
 <script setup lang="ts">
 
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.VISUALIZAR_MATERIAL_TIPO_MOVIMENTACAO
+})
+
 const materialTipoMovimentacaoStore = useMaterialTipoMovimentacaoStore()
+const pessoaStore = usePessoaStore()
 
 const isLoading = ref(true)
 const atualizarPagina = ref(1)
@@ -61,7 +68,7 @@ const tipos = computed(() => {
 const acoes = computed(() => {
   const a = []
 
-  if(true) a.push('editar')
+  if(pessoaStore.possuiPermissao(Permissao.ATUALIZAR_MATERIAL_TIPO_MOVIMENTACAO)) a.push('editar')
 
   return a
 })

@@ -11,7 +11,8 @@ export const cadastrarTransacao = {
         storeOpcoes: {
           store: useMaterialParceiroStore,
           stateProp: 'getParceiroParaFiltrosParaSelect',
-          abrirModal: 'setAbrirModal'
+          abrirModal: 'setAbrirModal',
+          permissao: Permissao.CRIAR_MATERIAL_ORIGEM_SAIDA
         },
         value: '',
         erro: '',
@@ -25,7 +26,8 @@ export const cadastrarTransacao = {
         storeOpcoes: {
           store: useMaterialAlmoxarifadoStore,
           stateProp: 'getAlmoxarifadoParaFiltrosParaSelect',
-          abrirModal: 'setAbrirModal'
+          abrirModal: 'setAbrirModal',
+          permissao: Permissao.CRIAR_MATERIAL_ALMOXARIFADO
         },
         value: '',
         erro: '',
@@ -39,7 +41,8 @@ export const cadastrarTransacao = {
         storeOpcoes: {
           store: useMaterialTipoMovimentacaoStore,
           stateProp: 'getTipoMovimentacaoParaFiltrosParaSelect',
-          abrirModal: 'setAbrirModal'
+          abrirModal: 'setAbrirModal',
+          permissao: Permissao.CRIAR_MATERIAL_TIPO_MOVIMENTACAO
         },
         value: '',
         erro: '',
@@ -59,7 +62,8 @@ export const cadastrarTransacaoProduto = {
         storeOpcoes: {
           store: useMaterialProdutoStore,
           stateProp: 'getProdutoParaFiltrosParaSelect',
-          abrirModal: 'setAbrirModal'
+          abrirModal: 'setAbrirModal',
+          permissao: Permissao.CRIAR_MATERIAL_PRODUTO
         },
         value: '',
         erro: '',

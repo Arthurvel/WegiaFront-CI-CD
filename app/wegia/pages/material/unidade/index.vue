@@ -16,6 +16,7 @@
     >
       <template #botoes>
         <butao
+          v-if="pessoaStore.possuiPermissao(Permissao.CRIAR_MATERIAL_UNIDADE)"
           class="cadastrar-unidade"
           texto="Cadastrar Unidade"
           @click-botao="toggleAbrirModal"
@@ -39,8 +40,14 @@
 
 import type { FetchError } from 'ofetch'
 
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.VISUALIZAR_MATERIAL_UNIDADE
+})
+
 const materialUnidadeStore = useMaterialUnidadeStore()
 const alertStore = useAlertStore()
+const pessoaStore = usePessoaStore()
 
 const isLoading = ref(true)
 const atualizarPagina = ref(1)
@@ -52,7 +59,7 @@ const unidades = computed(() => materialUnidadeStore?.getUnidades?.items ?? [])
 const acoes = computed(() => {
   const a = []
 
-  if(true) a.push('editar')
+  if(pessoaStore.possuiPermissao(Permissao.ATUALIZAR_MATERIAL_UNIDADE)) a.push('editar')
 
   return a
 })
