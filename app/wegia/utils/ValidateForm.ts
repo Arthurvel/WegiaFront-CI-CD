@@ -42,6 +42,40 @@ class ValidateForm {
     }
 
     /**
+     * Valida um CNPJ (formato e dígitos verificadores)
+     * @param cnpj - O CNPJ a ser validado (com ou sem máscara)
+     * @returns string - Retorna vazio ("") se for válido, ou mensagem de erro se for inválido
+     */
+    cnpjValidacao(cnpj: string): string {
+        const cnpjLimpo = cnpj.replace(/\D/g, '');
+
+        if (cnpjLimpo.length !== 14 || /^(\d)\1{13}$/.test(cnpjLimpo)) {
+            return "CNPJ precisa ter 14 dígitos válidos.";
+        }
+
+        const validarDigito = (base: string, pesoInicial: number): number => {
+            let soma = 0;
+            let peso = pesoInicial;
+
+            for (let i = 0; i < base.length; i++) {
+                soma += parseInt(base.charAt(i)) * peso--;
+                if (peso < 2) peso = 9;
+            }
+
+            const resto = soma % 11;
+            return resto < 2 ? 0 : 11 - resto;
+        };
+
+        const base = cnpjLimpo.slice(0, 12);
+        const digito1 = validarDigito(base, 5);
+        const digito2 = validarDigito(base + digito1, 6);
+
+        const cnpjValido = base + digito1.toString() + digito2.toString();
+
+        return cnpjValido === cnpjLimpo ? "" : "CNPJ inválido!";
+    }
+
+    /**
      * Valida o tipo de um arquivo com base nos tipos aceitos
      * @param file - O arquivo a ser validado
      * @param tiposAceitos - String com os tipos permitidos separados por '|', ex: "png|jpg|jpeg"
@@ -223,6 +257,8 @@ class ValidateForm {
                 if (obj.obrigatorio && !obj.value) {
                     obj.erro = "Campo Obrigatório!";
                 }
+
+                if(!obj.obrigatorio && !obj.value) break
 
                 if (!obj.erro && obj.validacao) {
                     obj.erro = await obj.validacao(obj.value);

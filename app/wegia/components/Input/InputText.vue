@@ -189,6 +189,7 @@ const aplicarMascara = (value: string, mask: string): string => {
         color: $color-error;
         font-size: 14px;
         margin-left: 8px;
+        white-space: break-spaces;
     }
 }
 

@@ -38,6 +38,7 @@ const fechar = () =>  {
         background-color: $color-white;
         border-radius: 8px;
         margin: auto;
+        overflow: auto;
         padding: 24px;
         position: relative;
 

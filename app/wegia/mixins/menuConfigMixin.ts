@@ -39,6 +39,41 @@ export const menuConfigMixin = ref([
         ]
     },
     {
+        nome: 'Material e Patrimônio',
+        icone: 'fa-solid fa-copy',
+        link: '',
+        permissao: [
+            Permissao.CRIAR_MATERIAL_ENTRADA, Permissao.VISUALIZAR_MATERIAL_ENTRADA, Permissao.CRIAR_MATERIAL_SAIDA,
+            Permissao.VISUALIZAR_MATERIAL_SAIDA, Permissao.VISUALIZAR_MATERIAL_PRODUTO, Permissao.VISUALIZAR_MATERIAL_ALMOXARIFADO,
+            Permissao.VISUALIZAR_MATERIAL_RELATORIO, Permissao.VISUALIZAR_MATERIAL_UNIDADE, Permissao.VISUALIZAR_MATERIAL_CATEGORIA,
+            Permissao.VISUALIZAR_MATERIAL_TIPO_MOVIMENTACAO, Permissao.VISUALIZAR_MATERIAL_ORIGEM_SAIDA
+        ],
+        submenu: [
+            { nome: 'Entrada', icone: 'fas fa-circle-arrow-down', link: '', submenu: [
+                { nome: 'Cadastrar Entrada', icone: '', link: '/material/entrada/cadastrar', submenu: [], permissao: Permissao.CRIAR_MATERIAL_ENTRADA },
+                { nome: 'Lista de Entrada', icone: '', link: '/material/entrada', submenu: [], permissao: Permissao.VISUALIZAR_MATERIAL_ENTRADA }
+            ], permissao: [Permissao.CRIAR_MATERIAL_ENTRADA, Permissao.VISUALIZAR_MATERIAL_ENTRADA] },
+
+            { nome: 'Saida', icone: 'fas fa-circle-arrow-up', link: '', submenu: [
+                { nome: 'Cadastrar Saida', icone: '', link: '/material/saida/cadastrar', submenu: [], permissao: Permissao.CRIAR_MATERIAL_SAIDA },
+                { nome: 'Lista de Saida', icone: '', link: '/material/saida', submenu: [], permissao: Permissao.VISUALIZAR_MATERIAL_SAIDA }
+            ], permissao: [Permissao.CRIAR_MATERIAL_SAIDA, Permissao.VISUALIZAR_MATERIAL_SAIDA] },
+
+            { nome: 'Estoque', icone: 'fa-solid fa-boxes', link: '', submenu: [
+                { nome: 'Produtos', icone: 'fas fa-boxes-stacked', link: '/material/produto', submenu: [], permissao: Permissao.VISUALIZAR_MATERIAL_PRODUTO },
+                { nome: 'Almoxarifado', icone: 'fas fa-warehouse', link: '/material/almoxarifado', submenu: [], permissao: Permissao.VISUALIZAR_MATERIAL_ALMOXARIFADO },
+                { nome: 'Gerar Relatório', icone: 'fa fa-clipboard', link: '/material/relatorio', submenu: [], permissao: Permissao.VISUALIZAR_MATERIAL_RELATORIO },
+            ], permissao: [Permissao.VISUALIZAR_MATERIAL_PRODUTO, Permissao.VISUALIZAR_MATERIAL_ALMOXARIFADO, Permissao.VISUALIZAR_MATERIAL_RELATORIO] },
+
+            { nome: 'Outros', icone: 'fas fa-toolbox', link: '', submenu: [
+                { nome: 'Unidades', icone: 'fas fa-ruler-combined', link: '/material/unidade', submenu: [], permissao: Permissao.VISUALIZAR_MATERIAL_UNIDADE },
+                { nome: 'Categorias', icone: 'fas fa-tags', link: '/material/categoria', submenu: [], permissao: Permissao.VISUALIZAR_MATERIAL_CATEGORIA },
+                { nome: 'Tipos', icone: 'fas fa-layer-group', link: '/material/tipo', submenu: [], permissao: Permissao.VISUALIZAR_MATERIAL_TIPO_MOVIMENTACAO },
+                { nome: 'Origem e Saida', icone: 'fas fa-right-left', link: '/material/origem-saida', submenu: [], permissao: Permissao.VISUALIZAR_MATERIAL_ORIGEM_SAIDA },
+            ], permissao: [Permissao.VISUALIZAR_MATERIAL_UNIDADE, Permissao.VISUALIZAR_MATERIAL_CATEGORIA, Permissao.VISUALIZAR_MATERIAL_TIPO_MOVIMENTACAO, Permissao.VISUALIZAR_MATERIAL_ORIGEM_SAIDA ] },
+        ]
+    },
+    {
         nome: 'Memorando',
         icone: 'fa-solid fa-file-lines',
         link: '',
@@ -54,7 +89,7 @@ export const menuConfigMixin = ref([
         icone: 'fa-solid fa-heart-pulse',
         link: '',
         submenu: [
-            {  nome: 'Paciente', icone: 'fa-solid fa-user-injured', link: '', permissao: '', submenu:
+            {  nome: 'Paciente', icone: 'fa-solid fa-user-injured', link: '', permissao: [Permissao.CRIAR_FICHA_MEDICA, Permissao.VISUALIZAR_FICHA_MEDICA], submenu:
                 [
                     {nome: 'Cadastrar Ficha Médica', icone: '', link: '/saude/cadastrar/ficha-medica', permissao: Permissao.CRIAR_FICHA_MEDICA },
                     {nome: 'Fichas Médica', icone: '', link: '/saude/ficha-medica', permissao: Permissao.VISUALIZAR_FICHA_MEDICA }

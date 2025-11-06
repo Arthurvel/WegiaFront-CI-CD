@@ -172,7 +172,6 @@
   const atualizarOrderBy = async (value: { orderBy: string, tipoOrderBy: 'asc' | 'desc' | 'ASC' | 'DESC' }) => {
     orderBy.value = value.orderBy
     tipoOrderBy.value = value.tipoOrderBy
-    console.log(orderBy.value, tipoOrderBy.value)
     buscarDados()
   }
 
