@@ -15,16 +15,20 @@
 
 <script setup lang="ts">
 
-defineProps({
+const props = defineProps({
     texto: String,
     placeholder: String,
     semPermissao: {
         type: Boolean,
         default: false
+    },
+    valorExistente: {
+        type: String,
+        default: ''
     }
 })
 
-const valor = ref('')
+const valor = ref(props.valorExistente)
 const emit = defineEmits(['enviar-modal', 'fechar-modal'])
 
 const enviar = async () => {

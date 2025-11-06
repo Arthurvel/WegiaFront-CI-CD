@@ -5,10 +5,10 @@ export default class BaseService<TCriar, TAtualizar, TParams> {
       this.baseRoute = baseRoute;
   }
 
-  async criar(body: TCriar) {
+    criar(body: TCriar) {
         const ehFormData = body instanceof FormData
 
-        return await useHttp(`${this.baseRoute}`, {
+        return useHttp(`${this.baseRoute}`, {
             method: 'POST',
             body: ehFormData ? body : JSON.stringify(body)
         });
