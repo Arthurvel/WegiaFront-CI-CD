@@ -119,6 +119,7 @@ const trocarSenha = async (body: PessoaAtualizarSenhaInterface) => {
         alertStore.mostrarAlerta('success', 'Senha alterada!')
         toggleModal()
     } catch (e) {
+        console.error('Erro:', e)
         alertStore.mostrarAlerta('error', 'Erro ao alterar as senhas!')
     }
 }

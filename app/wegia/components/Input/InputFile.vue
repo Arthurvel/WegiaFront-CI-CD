@@ -1,7 +1,7 @@
 <template>
     <div class="input">
         <div class="input-text">
-            <label v-if="label">{{ label }}<span v-if="obrigatorio">*</span></label>
+            <label for="arquivo-imagem" v-if="label">{{ label }}<span v-if="obrigatorio">*</span></label>
             <div class="file-container" :class="styleInput">
                 <input
                     type="file"
@@ -10,6 +10,7 @@
                     :disabled="bloqueado || desabilitado"
                     @change="handleFileChange"
                     :accept="accept"
+                    id="arquivo-imagem"
                 />
                 <span class="file-placeholder">
                     {{ nomeArquivo || placeholder }}

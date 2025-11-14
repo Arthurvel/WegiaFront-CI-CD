@@ -1,13 +1,13 @@
 <template>
     <div class="input-select">
         <div class="input-container">
-            <label v-if="label" class="input-select-label">
+            <label :for="label" v-if="label" class="input-select-label">
                 {{ label }}
                 <span v-if="obrigatorio">*</span>
             </label>
 
             <div class="select-container">
-                <select v-model="selectedValue" @change="selectChange" :disabled="desabilitado || bloqueado" :class="{'bloqueado': desabilitado || bloqueado}">
+                <select :id=label  v-model="selectedValue" @change="selectChange" :disabled="desabilitado || bloqueado" :class="{'bloqueado': desabilitado || bloqueado}">
                     <option value="">{{ opcaoDefault }}</option>
                     <option
                         v-for="o in opcoesLocal"

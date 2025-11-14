@@ -62,6 +62,7 @@ const enviar = async () => {
     emit('fechar-modal')
     alertStore.mostrarAlerta('success', 'Produto cadastrado com sucesso!')
   } catch(e) {
+    console.error('Erro:', e)
     const err = e as FetchError<ErroApiInterface>
 
     if (err.response?._data?.errors?.descricao?.some((msg : string) => msg.includes('único'))) {
@@ -80,6 +81,7 @@ const enviarCategoria = async (descricao: string) => {
     materialCategoriaStore.setAbrirModal()
     alertStore.mostrarAlerta('success', 'Categoria cadastrada com sucesso!')
   } catch(e) {
+    console.error('Erro:', e)
     alertStore.mostrarAlerta('error', 'Erro ao cadastrar categoria!')
     throw e
   }
@@ -95,6 +97,7 @@ const enviarUnidade = async (descricao: string) => {
     materialUnidadeStore.setAbrirModal()
     alertStore.mostrarAlerta('success', 'Unidade cadastrada com sucesso!')
   } catch(e) {
+    console.error('Erro:', e)
     alertStore.mostrarAlerta('error', 'Erro ao cadastrar unidade!')
     throw e
   }

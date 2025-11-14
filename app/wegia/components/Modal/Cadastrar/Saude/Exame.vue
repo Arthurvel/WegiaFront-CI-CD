@@ -47,6 +47,7 @@ const enviarTipo = async (valor: string) => {
     alertStore.mostrarAlerta('success', 'Tipo de exame cadastrado com sucesso!')
     saudeExameTipoStore.setToggleModal()
   } catch(e) {
+    console.error('Erro:', e)
     alertStore.mostrarAlerta('error', 'Erro ao cadastrar tipo de exame!')
     throw e
   }
@@ -61,6 +62,7 @@ const enviar = async () => {
       emit('fechar-modal')
     }
   } catch(e) {
+    console.error('Erro:', e)
     throw e
   }
 }

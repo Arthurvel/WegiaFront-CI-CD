@@ -1,10 +1,11 @@
 <template>
   <div class="input">
     <div class="input-auto-complete">
-      <label v-if="label">{{ label }}<span v-if="obrigatorio">*</span></label>
+      <label :for="textoVisualizado" v-if="label">{{ label }}<span v-if="obrigatorio">*</span></label>
       <div class="container-input">
         <input
           type="text"
+          :id="textoVisualizado"
           :placeholder="placeholder"
           :class="styleInput"
           :value="textoVisualizado"

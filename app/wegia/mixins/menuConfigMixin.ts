@@ -88,6 +88,7 @@ export const menuConfigMixin = ref([
         nome: 'Saúde',
         icone: 'fa-solid fa-heart-pulse',
         link: '',
+        permissao: [Permissao.CRIAR_FICHA_MEDICA, Permissao.VISUALIZAR_FICHA_MEDICA],
         submenu: [
             {  nome: 'Paciente', icone: 'fa-solid fa-user-injured', link: '', permissao: [Permissao.CRIAR_FICHA_MEDICA, Permissao.VISUALIZAR_FICHA_MEDICA], submenu:
                 [
@@ -95,6 +96,17 @@ export const menuConfigMixin = ref([
                     {nome: 'Fichas Médica', icone: '', link: '/saude/ficha-medica', permissao: Permissao.VISUALIZAR_FICHA_MEDICA }
                 ]
             }
+        ]
+    },
+    {
+        nome: 'Contribuição',
+        icone: 'fa-solid fa-hand-holding-heart',
+        link: '',
+        permissao: '',
+        submenu: [
+            {  nome: 'Gateway de pagamento', icone: 'fa-solid fa-building', link: '/contribuicao/gateway', submenu: [], permissao: '' },
+            {  nome: 'Meio de pagamento', icone: 'fa-regular fa-credit-card', link: '/contribuicao/meio', submenu: [], permissao: '' },
+            {  nome: 'Regras de pagamento', icone: 'fa-solid fa-circle-exclamation', link: '/contribuicao/regras', submenu: [], permissao: '' }
         ]
     },
     {

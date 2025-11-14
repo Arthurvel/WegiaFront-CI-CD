@@ -177,7 +177,7 @@ export const enviarTransacoes = async (
   const produtos = produtosAdicionados.map((produto) => ({
     id_produto: produto.id_produto,
     quantidade: Number(produto.quantidade),
-    valor_unitario: parseFloat(produto.valor_unitario.replace(",", ".")),
+    valor_unitario: Number.parseFloat(produto.valor_unitario.replace(",", ".")),
   }))
 
   const payload = {

@@ -73,6 +73,7 @@ const enviar = async () => {
     emit('fechar-modal')
 
   } catch(e) {
+    console.error('Erro:', e)
     alertStore.mostrarAlerta('error', 'Erro ao cadastrar alergia!')
     throw e
   }

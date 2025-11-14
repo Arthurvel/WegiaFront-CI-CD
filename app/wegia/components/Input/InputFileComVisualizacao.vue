@@ -1,8 +1,8 @@
 <template>
     <div class="input-file-com-visualizacao">
       <div class="preview">
-        <img v-if="modelValue" :src=previewSrc alt="Imagem escolhida">
-        <img v-else src='@/assets/img/sem_foto.png' alt="Imagem escolhida">
+        <img v-if="modelValue" :src=previewSrc alt="arquivo escolhido">
+        <img v-else src='@/assets/img/sem_foto.png' alt="arquivo escolhido">
       </div>
 
       <input

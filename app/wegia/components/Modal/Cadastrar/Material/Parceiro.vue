@@ -43,6 +43,7 @@ const enviar = async () => {
     emit('fechar-modal')
     alertStore.mostrarAlerta('success', `${props.titulo} cadastrado com sucesso!`)
   } catch(e) {
+    console.error('Erro:', e)
     const err = e as FetchError<ErroApiInterface>
 
     if (err.response?._data?.errors?.nome?.some((msg : string) => msg.includes('único'))) alertStore.mostrarAlerta('error', `Nome ja existe!`)

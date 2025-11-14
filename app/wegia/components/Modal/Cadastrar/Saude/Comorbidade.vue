@@ -49,6 +49,7 @@ const enviar = async () => {
       emit('fechar-modal')
     }
   } catch(e) {
+    console.error('Erro:', e)
     throw e
   }
 }
@@ -63,6 +64,7 @@ const atualizar = async () => {
       emit('fechar-modal')
     }
   } catch(e) {
+    console.error('Erro:', e)
     throw e
   }
 }
