@@ -1,12 +1,19 @@
 export const useContribuicaoGatewayStore = defineStore('contribuicaoGatewayStore', {
   state: () => {
     return {
-      gateways: {} as PaginacaoInterface<ContribuicaoGatewayInterface>
+      gateways: {} as PaginacaoInterface<ContribuicaoGatewayInterface>,
+      gatewaysFiltros: [] as ContribuicaoGatewayInterface[]
     }
   },
 
   getters: {
-    getGateways: (state) => state.gateways
+    getGateways: (state) => state.gateways,
+    getGatewaysFiltros: (state) => state.gatewaysFiltros.map((g) => {
+      return  {
+        value: g.id,
+        texto: g.plataforma
+      }
+    })
   },
 
   actions: {
@@ -14,6 +21,15 @@ export const useContribuicaoGatewayStore = defineStore('contribuicaoGatewayStore
       try {
           const { data } = await ContribuicaoGatewayService.listar(params) as { data: PaginacaoInterface<ContribuicaoGatewayInterface> };
           this.gateways = data;
+      } catch (e) {
+          throw e;
+      }
+    },
+
+    async fetchGatewaysFiltro() {
+      try {
+          const { data } = await ContribuicaoGatewayService.filtro() as { data: ContribuicaoGatewayInterface[] };
+          this.gatewaysFiltros = data;
       } catch (e) {
           throw e;
       }

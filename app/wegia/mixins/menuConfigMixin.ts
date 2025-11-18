@@ -105,8 +105,8 @@ export const menuConfigMixin = ref([
         permissao: '',
         submenu: [
             {  nome: 'Gateway de pagamento', icone: 'fa-solid fa-building', link: '/contribuicao/gateway', submenu: [], permissao: '' },
-            {  nome: 'Meio de pagamento', icone: 'fa-regular fa-credit-card', link: '/contribuicao/meio', submenu: [], permissao: '' },
-            {  nome: 'Regras de pagamento', icone: 'fa-solid fa-circle-exclamation', link: '/contribuicao/regras', submenu: [], permissao: '' }
+            {  nome: 'Meio de pagamento', icone: 'fa-regular fa-credit-card', link: '/contribuicao/meio-pagamento', submenu: [], permissao: '' },
+            {  nome: 'Regras de pagamento', icone: 'fa-solid fa-circle-exclamation', link: '/contribuicao/meio-pagamento/regra', submenu: [], permissao: '' }
         ]
     },
     {
