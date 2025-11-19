@@ -102,11 +102,11 @@ export const menuConfigMixin = ref([
         nome: 'Contribuição',
         icone: 'fa-solid fa-hand-holding-heart',
         link: '',
-        permissao: '',
+        permissao: [ Permissao.VISUALIZAR_GATEWAY_DE_CONTRIBUICAO, Permissao.VISUALIZAR_MEIO_PAGAMENTO_DE_CONTRIBUICAO, Permissao.VISUALIZAR_REGRAS_PAGAMENTO_DE_CONTRIBUICAO ],
         submenu: [
-            {  nome: 'Gateway de pagamento', icone: 'fa-solid fa-building', link: '/contribuicao/gateway', submenu: [], permissao: '' },
-            {  nome: 'Meio de pagamento', icone: 'fa-regular fa-credit-card', link: '/contribuicao/meio-pagamento', submenu: [], permissao: '' },
-            {  nome: 'Regras de pagamento', icone: 'fa-solid fa-circle-exclamation', link: '/contribuicao/meio-pagamento/regra', submenu: [], permissao: '' }
+            {  nome: 'Gateway de pagamento', icone: 'fa-solid fa-building', link: '/contribuicao/gateway', submenu: [], permissao: Permissao.VISUALIZAR_GATEWAY_DE_CONTRIBUICAO },
+            {  nome: 'Meio de pagamento', icone: 'fa-regular fa-credit-card', link: '/contribuicao/meio-pagamento', submenu: [], permissao: Permissao.VISUALIZAR_MEIO_PAGAMENTO_DE_CONTRIBUICAO },
+            {  nome: 'Regras de pagamento', icone: 'fa-solid fa-circle-exclamation', link: '/contribuicao/meio-pagamento/regra', submenu: [], permissao: Permissao.VISUALIZAR_REGRAS_PAGAMENTO_DE_CONTRIBUICAO }
         ]
     },
     {

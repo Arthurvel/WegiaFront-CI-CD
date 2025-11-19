@@ -20,7 +20,7 @@
     >
       <template #botoes>
         <butao
-          v-if="true"
+          v-if="pessoaStore.possuiPermissao(Permissao.CRIAR_REGRAS_PAGAMENTO_DE_CONTRIBUICAO)"
           class="cadastrar-regra-meio-pagamento"
           texto="Cadastrar Regra"
           @click-botao="toggleAbrirModal"
@@ -44,7 +44,7 @@
 
 definePageMeta({
   middleware: ['permissao'],
-  permission: Permissao.VISUALIZAR_MATERIAL_CATEGORIA
+  permission: Permissao.VISUALIZAR_REGRAS_PAGAMENTO_DE_CONTRIBUICAO
 })
 
 const pessoaStore = usePessoaStore()
@@ -74,7 +74,7 @@ const regrasMeiosPagamento = computed(() => {
 const acoes = computed(() => {
   const a = []
 
-  if(true) a.push('editar')
+  if(pessoaStore.possuiPermissao(Permissao.ATUALIZAR_REGRAS_PAGAMENTO_DE_CONTRIBUICAO)) a.push('editar')
 
   return a
 })
