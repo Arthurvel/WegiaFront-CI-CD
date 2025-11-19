@@ -2,7 +2,7 @@
   <div class="input-multi-select">
     <div class="input-container">
       <div class="label-button">
-        <label v-if="label" class="input-multi-select-label">
+        <label :for="label" v-if="label" class="input-multi-select-label">
           {{ label }}
           <span v-if="obrigatorio">*</span>
         </label>
@@ -25,6 +25,7 @@
           <select
             v-model="localValores[index]"
             @change="selectChange($event, index)"
+            :id="label"
             :disabled="desabilitado"
             :class="{ 'bloqueado': desabilitado }"
           >

@@ -184,6 +184,7 @@ const cadastrarAlmoxarifado = async (descricao: string) => {
     await materialAlmoxarifadoStore.fetchAlmoxarifadoParaFiltros()
     materialAlmoxarifadoStore.setAbrirModal()
   } catch(e) {
+    console.error('Erro:', e)
     const err = e as FetchError<ErroApiInterface>
 
     if (err.response?._data?.errors?.descricao?.some((msg : string) => msg.includes('único'))) {

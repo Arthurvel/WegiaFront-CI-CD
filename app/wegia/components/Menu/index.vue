@@ -44,13 +44,10 @@ onBeforeUnmount(() => {
   height: 100vh;
   position: fixed;
   left: 0;
+  transform: translateX(-100%);
   transition: width 0.3s ease;
   width: 100%;
   z-index: 1000;
-
-  transition: transform 0.3s ease;
-
-  transform: translateX(-100%);
 
   &.menu-fechado {
     transform: translateX(-100%);

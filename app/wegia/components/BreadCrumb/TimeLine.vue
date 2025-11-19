@@ -85,10 +85,10 @@ const navigate = (index: number) => {
                     color: $color-white;
 
                     &::after {
-                        border-left-color: $color-primary;;
+                        border-left-color: $color-primary;
 
                         &:hover {
-                            border-left-color: $color-primary;;
+                            border-left-color: $color-primary;
                         }
                     }
                 }

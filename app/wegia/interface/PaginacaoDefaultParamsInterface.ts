@@ -1,7 +1,7 @@
 export interface PaginacaoDefaultParamsInterface {
-  buscar: String
-  ordenacao: String
-  tipoOrdenacao: String
-  pagina: String
-  itensPorPagina: String
+  buscar: string
+  ordenacao: string
+  tipoOrdenacao: string
+  pagina: string
+  itensPorPagina: string
 }

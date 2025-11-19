@@ -83,7 +83,8 @@ const cadastrarEspecie = async (especie: string) => {
       await especieStore.fetchEspecies()
       alertStore.mostrarAlerta('success', 'Especie Criada com sucesso!')
   } catch (e) {
-      alertStore.mostrarAlerta('success', 'Erro na criacao da especie!')
+        console.error('Erro:', e)
+      alertStore.mostrarAlerta('error', 'Erro na criacao da especie!')
   }
 
   especieStore.setToggleModal()
@@ -102,7 +103,8 @@ const cadastrarRaca = async (especie: string) => {
         await racaStore.fetchRacas()
         alertStore.mostrarAlerta('success', 'Raça Criada com sucesso!')
     } catch (e) {
-        alertStore.mostrarAlerta('success', 'Erro na criacao da raça!')
+        console.error('Erro:', e)
+        alertStore.mostrarAlerta('error', 'Erro na criacao da raça!')
     }
 
     racaStore.setToggleModal()
