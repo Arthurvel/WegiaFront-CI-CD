@@ -44,7 +44,7 @@ const materialRelatorioStore = useMaterialRelatorioStore()
 const valorTotal = computed(() => {
   return relatorio.value.reduce((soma, item) => {
     const valor = Number(item.valor_total) || 0
-    return soma + (isNaN(valor) ? 0 : valor)
+    return soma + (Number.isNaN(valor) ? 0 : valor)
   }, 0)
 })
 const relatorio = computed(() => {

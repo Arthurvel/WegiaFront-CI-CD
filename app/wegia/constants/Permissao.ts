@@ -149,5 +149,19 @@ export const Permissao = {
 
   VISUALIZAR_MATERIAL_RELATORIO: 'Visualizar relatorio material',
 
+  // Contribuicao
+
+  CRIAR_GATEWAY_DE_CONTRIBUICAO: 'Criar Gateway de contribuição',
+  VISUALIZAR_GATEWAY_DE_CONTRIBUICAO: 'Visualizar Gateway de contribuição',
+  ATUALIZAR_GATEWAY_DE_CONTRIBUICAO: 'Atualizar Gateway de contribuição',
+
+  CRIAR_MEIO_PAGAMENTO_DE_CONTRIBUICAO: 'Criar meio de pagamento de contribuição',
+  VISUALIZAR_MEIO_PAGAMENTO_DE_CONTRIBUICAO: 'Visualizar meio de pagamento de contribuição',
+  ATUALIZAR_MEIO_PAGAMENTO_DE_CONTRIBUICAO: 'Atualizar meio de pagamento de contribuição',
+
+  CRIAR_REGRAS_PAGAMENTO_DE_CONTRIBUICAO: 'Criar regras de pagamento de contribuição',
+  VISUALIZAR_REGRAS_PAGAMENTO_DE_CONTRIBUICAO: 'Visualizar regras de pagamento de contribuição',
+  ATUALIZAR_REGRAS_PAGAMENTO_DE_CONTRIBUICAO: 'Atualizar regras de pagamento de contribuição',
+
   ATUALIZAR_SENHA_DE_OUTRAS_PESSOAS: 'Atualizar senha de outras pessoas',
 };

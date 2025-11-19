@@ -1,13 +1,14 @@
 <template>
     <div class="input-time">
       <div class="input-container">
-        <label v-if="label" class="input-time-label">
+        <label :for="label" v-if="label" class="input-time-label">
           {{ label }}
           <span v-if="obrigatorio">*</span>
         </label>
 
         <div class="input-container">
           <input
+            :id="label"
             v-model="tempoFormatado"
             :disabled="bloqueado"
             :class="{'bloqueado': bloqueado}"
@@ -51,14 +52,14 @@ const inserindoTempo = () => {
     }
 
     if (tempoLimpo.length >= 2) {
-        const horas = parseInt(tempoLimpo.substring(0, 2), 10);
+        const horas = Number.parseInt(tempoLimpo.substring(0, 2), 10);
         if (horas > 23) {
             tempoLimpo = '23' + tempoLimpo.substring(2);
         }
     }
 
     if (tempoLimpo.length >= 4) {
-        const minutos = parseInt(tempoLimpo.substring(2), 10);
+        const minutos = Number.parseInt(tempoLimpo.substring(2), 10);
         if (minutos > 59) {
             tempoLimpo = tempoLimpo.substring(0, 2) + '59';
         }

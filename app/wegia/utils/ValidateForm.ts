@@ -22,23 +22,23 @@ class ValidateForm {
 
         let soma = 0;
         for (let i = 0; i < 9; i++) {
-            soma += parseInt(cpfLimpo.charAt(i)) * (10 - i);
+            soma += Number.parseInt(cpfLimpo.charAt(i)) * (10 - i);
         }
         let restante = (soma * 10) % 11;
         if (restante === 10) restante = 0;
 
-        if (restante !== parseInt(cpfLimpo.charAt(9))) {
+        if (restante !== Number.parseInt(cpfLimpo.charAt(9))) {
             return "Cpf inválido!";
         }
 
         soma = 0;
         for (let i = 0; i < 10; i++) {
-            soma += parseInt(cpfLimpo.charAt(i)) * (11 - i);
+            soma += Number.parseInt(cpfLimpo.charAt(i)) * (11 - i);
         }
         restante = (soma * 10) % 11;
         if (restante === 10) restante = 0;
 
-        return restante === parseInt(cpfLimpo.charAt(10)) ? "" : "CPF inválido!";
+        return restante === Number.parseInt(cpfLimpo.charAt(10)) ? "" : "CPF inválido!";
     }
 
     /**
@@ -58,7 +58,7 @@ class ValidateForm {
             let peso = pesoInicial;
 
             for (let i = 0; i < base.length; i++) {
-                soma += parseInt(base.charAt(i)) * peso--;
+                soma += Number.parseInt(base.charAt(i)) * peso--;
                 if (peso < 2) peso = 9;
             }
 
@@ -103,11 +103,11 @@ class ValidateForm {
         if (partes.length !== 3) return "Data inválida. Use o formato DD/MM/AAAA.";
 
         const [diaStr, mesStr, anoStr] = partes;
-        const dia = parseInt(diaStr, 10);
-        const mes = parseInt(mesStr, 10);
-        const ano = parseInt(anoStr, 10);
+        const dia = Number.parseInt(diaStr, 10);
+        const mes = Number.parseInt(mesStr, 10);
+        const ano = Number.parseInt(anoStr, 10);
 
-        if (isNaN(dia) || isNaN(mes) || isNaN(ano)) {
+        if (Number.isNaN(dia) || Number.isNaN(mes) || Number.isNaN(ano)) {
             return "Data inválida. Dia, mês e ano devem ser números.";
         }
 
@@ -205,13 +205,13 @@ class ValidateForm {
 
         let soma = 0;
         for (let i = 0; i < 10; i++) {
-            soma += parseInt(pisLimpo.charAt(i)) * pesos[i];
+            soma += Number.parseInt(pisLimpo.charAt(i)) * pesos[i];
         }
 
         const resto = soma % 11;
         const digitoVerificador = resto === 0 || resto === 1 ? 0 : 11 - resto;
 
-        if (parseInt(pisLimpo.charAt(10)) !== digitoVerificador) {
+        if (Number.parseInt(pisLimpo.charAt(10)) !== digitoVerificador) {
             return 'PIS inválido. O dígito verificador está incorreto.';
         }
 

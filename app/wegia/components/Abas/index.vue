@@ -28,7 +28,6 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount, watch } from 'vue'
 
 const props = defineProps<{
   modelValue: string | number

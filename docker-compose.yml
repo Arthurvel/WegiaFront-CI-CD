@@ -17,4 +17,4 @@ services:
 
 networks:
   wegia-network:
-    driver: bridge
+    external: true

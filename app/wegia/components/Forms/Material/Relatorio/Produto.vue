@@ -90,7 +90,7 @@ const gerarRelatorio = async () => {
     const [dia, mes, ano] = periodoInicial.value.split('/')
     dataInicio = new Date(`${ano}-${mes}-${dia}`)
 
-    if (isNaN(dataInicio.getTime())) {
+    if (Number.isNaN(dataInicio.getTime())) {
       erroPeriodoInicial.value = 'O período inicial é inválido.'
       return
     }
@@ -100,7 +100,7 @@ const gerarRelatorio = async () => {
     const [dia, mes, ano] = periodoFinal.value.split('/')
     dataFim = new Date(`${ano}-${mes}-${dia}`)
 
-    if (isNaN(dataFim.getTime())) {
+    if (Number.isNaN(dataFim.getTime())) {
       erroPeriodoInicial.value = 'O período final é inválido.'
       return
     }

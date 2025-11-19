@@ -1,8 +1,9 @@
 <template>
     <div class="input">
         <div class="input-text">
-            <label v-if="label">{{ label }}<span v-if="obrigatorio">*</span></label>
+            <label :for="label" v-if="label">{{ label }}<span v-if="obrigatorio">*</span></label>
             <input
+                :id="label"
                 :type="type"
                 :placeholder="placeholder"
                 :class="styleInput"

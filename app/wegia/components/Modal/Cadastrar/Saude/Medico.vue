@@ -28,6 +28,7 @@ const enviar = async () => {
       emit('fechar-modal')
     }
   } catch(e) {
+    console.error('Erro:', e)
     throw e
   }
 }
