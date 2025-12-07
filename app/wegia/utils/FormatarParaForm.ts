@@ -75,6 +75,15 @@ class FormatarParaForm {
     formatarDinheiro(valor: string): string {
         return valor.replace('.', ',');
     }
+
+    formatarDataParaBR(data: string): string {
+        if (!data) return '';
+
+        const [ano, mes, dia] = data.split('-');
+        if (!ano || !mes || !dia) return data;
+
+        return `${dia}/${mes}/${ano}`;
+    }
 }
 
 export default new FormatarParaForm()

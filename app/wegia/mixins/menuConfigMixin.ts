@@ -90,12 +90,34 @@ export const menuConfigMixin = ref([
         link: '',
         permissao: [Permissao.CRIAR_FICHA_MEDICA, Permissao.VISUALIZAR_FICHA_MEDICA],
         submenu: [
-            {  nome: 'Paciente', icone: 'fa-solid fa-user-injured', link: '', permissao: [Permissao.CRIAR_FICHA_MEDICA, Permissao.VISUALIZAR_FICHA_MEDICA], submenu:
+            {
+                nome: 'Paciente', icone: 'fa-solid fa-user-injured', link: '', permissao: [Permissao.CRIAR_FICHA_MEDICA, Permissao.VISUALIZAR_FICHA_MEDICA], submenu:
                 [
                     {nome: 'Cadastrar Ficha Médica', icone: '', link: '/saude/cadastrar/ficha-medica', permissao: Permissao.CRIAR_FICHA_MEDICA },
                     {nome: 'Fichas Médica', icone: '', link: '/saude/ficha-medica', permissao: Permissao.VISUALIZAR_FICHA_MEDICA }
                 ]
             }
+        ]
+    },
+    {
+        nome: 'Socios',
+        icone: 'fa fa-users',
+        link: '',
+        permissao: '',
+        submenu: [
+            {  nome: 'Lista de Sócios', icone: 'fa fa-users', link: '/socio', permissao: '', submenu: [] },
+            {  nome: 'Relatórios Sócios', icone: 'fa fa-clipboard', link: '', permissao: '', submenu: [] },
+            {  nome: 'Contribuições', icone: 'fa fa-money-bill', link: '', permissao: '', submenu:
+                [
+                    { nome: 'Gerar carnê/boleto para sócio', icone: '', link: '/saude/cadastrar/ficha-medica', permissao: '', submenu: [] },
+                    { nome: 'Controle de Contribuições', icone: '', link: '/saude/ficha-medica', permissao: '', submenu: [] }
+                ]
+            },
+            {  nome: 'Extra', icone: 'far fa-plus-square', link: '', permissao: '', submenu:
+                [
+                    { nome: 'Tags', icone: '', link: '/socio/tag', permissao: '', submenu: [] },
+                ]
+            },
         ]
     },
     {

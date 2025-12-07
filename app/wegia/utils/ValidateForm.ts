@@ -2,10 +2,12 @@ import type { FormularioInterface } from "~/interface/Formulario/FormularioInter
 
 class ValidateForm {
 
-    obrigatorio(value: string) : string {
-        if(value) return ''
+    obrigatorio(value: any): string {
+        if (value === null || value === undefined || value === '') {
+            return 'Campo Obrigatório!'
+        }
 
-        return "Campo Obrigatorio!"
+        return ''
     }
 
     /**
@@ -73,6 +75,22 @@ class ValidateForm {
         const cnpjValido = base + digito1.toString() + digito2.toString();
 
         return cnpjValido === cnpjLimpo ? "" : "CNPJ inválido!";
+    }
+
+    cpfOuCnpjValidacao(valor: string): string {
+        const documento = valor.replace(/\D/g, '');
+
+        if (!documento) return "Documento obrigatório.";
+
+        if (documento.length <= 11) {
+            return this.cpfValidacao(documento);
+        }
+
+        if (documento.length <= 14) {
+            return this.cnpjValidacao(documento);
+        }
+
+        return "CPF ou CNPJ inválido!";
     }
 
     /**
@@ -181,7 +199,6 @@ class ValidateForm {
             }
         }).catch(() => erro =  "Cep Inválido")
 
-        console.log('erro => ', erro)
         return erro
     }
 
@@ -241,6 +258,12 @@ class ValidateForm {
         return ''
     }
 
+    estaVazio = (value: any) => {
+        if (value === null || value === undefined) return true
+        if (typeof value === 'string' && value.trim() === '') return true
+        return false
+    }
+
 
     /**
      * Valida o Formulario com um padrao de objeto enviado
@@ -254,11 +277,11 @@ class ValidateForm {
             for (const obj of a.itens) {
                 obj.erro = '';
 
-                if (obj.obrigatorio && !obj.value) {
+                if (obj.obrigatorio && this.estaVazio(obj.value)) {
                     obj.erro = "Campo Obrigatório!";
                 }
 
-                if(!obj.obrigatorio && !obj.value) break
+                if(!obj.obrigatorio && this.estaVazio(obj.value)) break
 
                 if (!obj.erro && obj.validacao) {
                     obj.erro = await obj.validacao(obj.value);
@@ -304,6 +327,48 @@ class ValidateForm {
 
         return regex.test(cid.toUpperCase()) ? "" : "CID inválido!";
     }
+
+    /**
+    * Valida um e-mail
+    * @param email - String do email
+    * @returns string - Retorna vazio se válido, ou mensagem de erro se inválido
+    */
+    emailValido(email: string): string {
+        if (!email) return "Email obrigatório.";
+
+        const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!regex.test(email)) {
+            return "Email inválido.";
+        }
+
+        return '';
+    }
+
+    /**
+     * Valida telefone brasileiro (fixo ou celular)
+     * @param telefone - Telefone com ou sem máscara
+     * @returns string - Vazio se válido ou mensagem de erro
+     */
+    telefoneValido(telefone: string): string {
+        if (!telefone) return "Telefone obrigatório.";
+
+        const telLimpo = telefone.replace(/\D/g, '');
+
+        if (telLimpo.length !== 10 && telLimpo.length !== 11) {
+            return "Telefone inválido.";
+        }
+        if (!/^[1-9]{2}/.test(telLimpo)) {
+            return "DDD inválido.";
+        }
+
+        if (telLimpo.length === 11 && telLimpo.charAt(2) !== '9') {
+            return "Celular inválido.";
+        }
+
+        return '';
+    }
+
 }
 
 export default new ValidateForm()

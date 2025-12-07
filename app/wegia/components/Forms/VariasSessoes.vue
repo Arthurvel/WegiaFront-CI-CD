@@ -3,7 +3,7 @@
 <SectionSimplesForm :titulo=titulo @enviar-formulario="enviar" class="forms-varias-sessoes">
     <section v-for="(form, index1) in formulario" :key="index1">
         <h2>{{ form.titulo }}</h2>
-        <Input 
+        <Input
             v-for="(item, index2) in form.itens"
             :key="index2"
             :placeholder=item.placeholder
@@ -16,6 +16,7 @@
             :storeOpcoes="item.storeOpcoes"
             :desabilitado="item.desabilitado"
             :obrigatorio="item.obrigatorio"
+            :blur="item.blur"
             v-model="item.value"
         />
     </section>

@@ -7,7 +7,7 @@ export interface FormularioInterface {
     opcoes?: Opcoes[]
     storeOpcoes?: StoreOpcoes
     type?: string
-    mask?: string
+    mask?: string | ((valor: string, casasDecimais?: number) => string)
     regex?: RegExp
     value: string | Array<any> | number | File
     erro: string

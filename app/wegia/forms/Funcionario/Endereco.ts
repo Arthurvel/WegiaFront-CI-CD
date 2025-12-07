@@ -38,8 +38,7 @@ export const endereco = [
                 label: "Bairro",
                 type: 'text',
                 value: '',
-                erro: '',
-                obrigatorio: true
+                erro: ''
             },
             {
                 nome: 'logradouro',
@@ -71,7 +70,7 @@ export const endereco = [
             },
         ]
     }
-        
+
 ];
 
 export const enviarEndereco = async (formulario: { titulo: string; itens: FormularioInterface[] }[], id_pessoa: number) => {
