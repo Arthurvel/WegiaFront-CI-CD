@@ -1,6 +1,6 @@
 <template>
 
-  <SectionSimplesForm :titulo=titulo :bloqueado="bloqueado" @enviar-formulario="enviar" class="forms">
+  <SectionSimplesForm :titulo=titulo :bloqueado="bloqueado" :textoBotao="textoBotao" @enviar-formulario="enviar" class="forms">
       <section :class="sectionClass">
           <Input
               v-for="(item, index2) in formulario.itens"
@@ -35,6 +35,10 @@ defineProps({
   formulario: {
     type: Object as PropType<{ titulo: string; itens: FormularioInterface[] }>,
     required: true
+  },
+  textoBotao: {
+    type: String,
+    default: 'Enviar'
   },
   titulo: String,
   sectionClass: String,

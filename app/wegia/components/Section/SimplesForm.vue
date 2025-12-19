@@ -7,7 +7,7 @@
 
             <div class="botoes">
                 <slot name="botao" />
-                <Butao 
+                <Butao
                     :texto="textoBotao"
                     :bloqueado="bloqueado"
                     class="botao"
@@ -33,7 +33,7 @@ defineProps({
     }
 })
 
-const emit = defineEmits(['enviar-formulario']); 
+const emit = defineEmits(['enviar-formulario']);
 
 const handleClick = () => {
   emit('enviar-formulario');
@@ -73,7 +73,8 @@ const handleClick = () => {
                 font-weight: 700;
                 height: 40px;
                 text-transform: capitalize;
-                width: 80px;
+                padding: 0 8px;
+                width: auto;
             }
         }
 

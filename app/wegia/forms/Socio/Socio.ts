@@ -143,6 +143,54 @@ export const cadastrarSocio = {
   ]
 }
 
+export const cadastrarSocioFormExterno = {
+  titulo: '',
+  itens: [
+      {
+        nome: 'nome',
+        label: "Nome",
+        type: 'text',
+        value: '',
+        erro: '',
+        validacao: ValidateForm.obrigatorio,
+        obrigatorio: true
+      },
+      {
+        nome: 'data_nascimento',
+        label: "Data de nascimento",
+        type: 'text',
+        value: '',
+        erro: '',
+        regex: /\D/g,
+        mask: Mascara.data,
+        formatarParaEnviar: [/(^\d{2})\/(\d{2})\/(\d{4})$/, '$3-$2-$1'],
+        validacao: ValidateForm.dataMenorQueHoje,
+        obrigatorio: true
+      },
+      {
+        nome: 'email',
+        label: "E-mail",
+        type: 'text',
+        value: '',
+        erro: '',
+        validacao: ValidateForm.emailValido,
+        obrigatorio: true,
+        desabilitado: false
+      },
+      {
+        nome: 'telefone',
+        label: "Telefone",
+        type: 'text',
+        value: '',
+        erro: '',
+        regex: /\D/g,
+        mask: '(##) #####-####',
+        validacao: ValidateForm.telefoneValido,
+        obrigatorio: true
+      },
+
+  ]
+}
 
 export const enviarCadastrarGateway = async (formulario: { titulo: string; itens: FormularioInterface[] }) => {
 

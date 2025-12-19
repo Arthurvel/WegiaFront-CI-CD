@@ -1,6 +1,6 @@
 <template>
 
-<SectionSimplesForm :titulo=titulo @enviar-formulario="enviar" class="forms-varias-sessoes">
+<SectionSimplesForm :textoBotao=textoBotao :titulo=titulo @enviar-formulario="enviar" class="forms-varias-sessoes">
     <section v-for="(form, index1) in formulario" :key="index1">
         <h2>{{ form.titulo }}</h2>
         <Input
@@ -36,7 +36,11 @@ defineProps({
         type: Array<{titulo: string, itens: FormularioInterface[]}>,
         required: true
     },
-    titulo: String
+    titulo: String,
+    textoBotao: {
+        type: String,
+        default: 'Enviar'
+    }
 })
 
 const emit = defineEmits(['enviarFormulario']);

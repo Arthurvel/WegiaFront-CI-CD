@@ -1,12 +1,18 @@
 export const useSocioStore = defineStore('socioStore', {
   state: () => {
     return {
-      socios: {} as PaginacaoInterface<SocioInterface>
+      socios: {} as PaginacaoInterface<SocioInterface>,
+      sociosRelatorio: [] as SocioInterface[],
+
+      socioPublico: null as SocioPublicoInterface | null
     }
   },
 
   getters: {
-    getSocios: (state) => state.socios
+    getSocios: (state) => state.socios,
+    getSociosRelatorio: state => state.sociosRelatorio,
+
+    getSocioPulico: (state) => state.socioPublico
   },
 
   actions: {
@@ -14,6 +20,24 @@ export const useSocioStore = defineStore('socioStore', {
       try {
           const { data } = await SocioService.listar(params) as { data: PaginacaoInterface<SocioInterface> };
           this.socios = data;
+      } catch (e) {
+          throw e;
+      }
+    },
+
+    async fetchSociosRelatorio(params: Partial<SocioRelatorioInterface>) {
+      try {
+          const { data } = await SocioService.buscarSociosRelatorio(params) as { data: SocioInterface[] };
+          this.sociosRelatorio = data;
+      } catch (e) {
+          throw e;
+      }
+    },
+
+    async fetchSocioPublico(cpfCnpj: string) {
+      try {
+          const { data } = await SocioService.buscarSocioPublico(cpfCnpj) as { data: SocioPublicoInterface };
+          this.socioPublico = data;
       } catch (e) {
           throw e;
       }
@@ -42,6 +66,10 @@ export const useSocioStore = defineStore('socioStore', {
           throw e;
       }
     },
+
+    setSocioPublico(socioPublico: SocioPublicoInterface | null = null) {
+      this.socioPublico = socioPublico
+    }
 
   },
 })

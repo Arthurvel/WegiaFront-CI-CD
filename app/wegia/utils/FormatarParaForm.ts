@@ -22,6 +22,18 @@ class FormatarParaForm {
         );
     }
 
+    formatarCpfOuCnpj(valor: string) {
+
+        const valorLimpo = valor.replace(/\D/g, '');
+
+        if(valor.length > 11) {
+            return this.formatarCnpj(valor)
+        }
+
+        return this.formatarCpf(valor)
+
+    }
+
     formatarRg(rg: string): string {
         const rgLimpo = rg.replace(/\D/g, '');
 
