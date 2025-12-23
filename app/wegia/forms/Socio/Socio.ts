@@ -1,6 +1,3 @@
-import type { FormularioInterface } from "~/interface/Formulario/FormularioInterface";
-import type { FetchError } from 'ofetch'
-
 export const cadastrarPessoaSocio = {
   titulo: '',
   itens: [
@@ -16,11 +13,15 @@ export const cadastrarPessoaSocio = {
       {
         nome: 'cpf',
         label: "Cpf/Cnpj",
+        placeholder: "Ex. 000.000.000-00",
         type: 'text',
         value: '',
         erro: '',
         mask: Mascara.cpfCnpj,
-        validacao: ValidateForm.obrigatorio,
+        regex: /\D/g,
+        formatarParaEnviar: [/\D/g, ''],
+        formatarParaAdicionarNoForm: FormatarParaForm.formatarCpf,
+        validacao: ValidateForm.cpfValidacao,
         obrigatorio: true,
         desabilitado: true
       },
@@ -190,47 +191,4 @@ export const cadastrarSocioFormExterno = {
       },
 
   ]
-}
-
-export const enviarCadastrarGateway = async (formulario: { titulo: string; itens: FormularioInterface[] }) => {
-
-  const contribuicaoGatewayStore = useContribuicaoGatewayStore()
-  const alertStore = useAlertStore()
-
-  const validacao = await ValidateForm.validate([formulario])
-
-  if(!validacao) return {status: 422, json: {}}
-
-  const data = formatFormToJson([ formulario])
-
-  try {
-    await contribuicaoGatewayStore.fetchCadastrarGateways(data)
-    alertStore.mostrarAlerta('success', 'Sucesso ao cadastrar Gateway!')
-  } catch (e) {
-    alertStore.mostrarAlerta('error', 'Erro ao cadastrar Gateway!')
-    throw e as FetchError<ErroApiInterface>
-  }
-}
-
-export const enviarAtualizarGateway = async (
-  id: number,
-  formulario: { titulo: string; itens: FormularioInterface[] }
-) => {
-
-  const contribuicaoGatewayStore = useContribuicaoGatewayStore()
-  const alertStore = useAlertStore()
-
-  const validacao = await ValidateForm.validate([formulario])
-
-  if(!validacao) return {status: 422, json: {}}
-
-  const data = formatFormToJson([formulario])
-
-  try {
-    await contribuicaoGatewayStore.fetchAtualizarGateways(id, data)
-    alertStore.mostrarAlerta('success', 'Sucesso ao atualizar Gateway!')
-  } catch (e) {
-    alertStore.mostrarAlerta('error', 'Erro ao atualizar Gateway!')
-    throw e as FetchError<ErroApiInterface>
-  }
 }

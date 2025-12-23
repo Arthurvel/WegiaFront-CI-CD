@@ -11,6 +11,15 @@ class SocioService  extends BaseService <SocioCadastrarInterface, any, Paginacao
         return useHttp(`${this.baseRoute}/relatorio${query}`);
     }
 
+    buscarSociosGraficosTipos() {
+        return useHttp(`${this.baseRoute}/tipo/estatistica`);
+    }
+
+    buscarSociosAniversariantes(params?: Partial<PaginacaoDefaultParamsInterface>) {
+        const query = params ? `?${new URLSearchParams(params).toString()}` : '';
+        return useHttp(`${this.baseRoute}/aniversariante${query}`);
+    }
+
     async atualizarSocioPessoa(id: number, id_pessoa: number, body: Partial<SocioAtualizarInterface>) {
         return await useHttp(`/socio/${id}/pessoa/${id_pessoa}`, {
           method: 'PUT',

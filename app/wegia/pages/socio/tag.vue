@@ -5,10 +5,7 @@
       :isLoading="isLoading"
       :paginacao="tags"
       :linhas="tags?.items ?? []"
-      :cabecalhos="[
-          { nome: 'Tag (grupo)', chave: 'tag', ordenavel: true },
-          { nome: 'Ações', chave: 'acao', ordenavel: false }
-      ]"
+      :cabecalhos="cabecalhos"
       :acao="acoes"
       :atualizacao="atualizarPagina"
       @buscar="buscarTags"
@@ -16,7 +13,7 @@
     >
       <template #botoes>
         <butao
-          v-if="pessoaStore.possuiPermissao(Permissao.CRIAR_GATEWAY_DE_CONTRIBUICAO)"
+          v-if="pessoaStore.possuiPermissao(Permissao.CRIAR_TAG_SOCIO)"
           class="cadastrar-tag"
           texto="Cadastrar Tag"
           @click-botao="toggleAbrirModal"
@@ -41,10 +38,10 @@
 
 import type { FetchError } from 'ofetch'
 
-//definePageMeta({
-//  middleware: ['permissao'],
-//  permission: Permissao.VISUALIZAR_GATEWAY_DE_CONTRIBUICAO
-//})
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.VISUALIZAR_TAG_SOCIO
+})
 
 const pessoaStore = usePessoaStore()
 const socioTagStore = useSocioTagStore()
@@ -57,10 +54,20 @@ const abrirModal = ref(false)
 
 const tags = computed(() => socioTagStore?.getTags ?? {})
 
+const cabecalhos = computed(() => {
+  const c = [
+    { nome: 'Tag (grupo)', chave: 'tag', ordenavel: true }
+  ]
+
+  if(pessoaStore.possuiPermissao(Permissao.ATUALIZAR_TAG_SOCIO)) c.push({ nome: 'Ações', chave: 'acao', ordenavel: false })
+
+  return c
+})
+
 const acoes = computed(() => {
   const a = []
 
-  if(pessoaStore.possuiPermissao(Permissao.ATUALIZAR_GATEWAY_DE_CONTRIBUICAO)) a.push('editar')
+  if(pessoaStore.possuiPermissao(Permissao.ATUALIZAR_TAG_SOCIO)) a.push('editar')
 
   return a
 })

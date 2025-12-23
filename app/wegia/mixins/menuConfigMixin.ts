@@ -105,17 +105,17 @@ export const menuConfigMixin = ref([
         link: '',
         permissao: '',
         submenu: [
-            {  nome: 'Lista de Sócios', icone: 'fa fa-users', link: '/socio', permissao: '', submenu: [] },
-            {  nome: 'Relatórios Sócios', icone: 'fa fa-clipboard', link: '/socio/relatorio', permissao: '', submenu: [] },
+            {  nome: 'Lista de Sócios', icone: 'fa fa-users', link: '/socio', permissao: Permissao.VISUALIZAR_SOCIO, submenu: [] },
+            {  nome: 'Relatórios Sócios', icone: 'fa fa-clipboard', link: '/socio/relatorio', permissao: Permissao.VISUALIZAR_SOCIO_RELATORIO, submenu: [] },
             {  nome: 'Contribuições', icone: 'fa fa-money-bill', link: '', permissao: '', submenu:
                 [
                     { nome: 'Gerar carnê/boleto para sócio', icone: '', link: '/saude/cadastrar/ficha-medica', permissao: '', submenu: [] },
-                    { nome: 'Controle de Contribuições', icone: '', link: '/socio/controle-contribuicao', permissao: '', submenu: [] }
+                    { nome: 'Controle de Contribuições', icone: '', link: '/socio/controle-contribuicao', permissao: Permissao.VISUALIZAR_CONTRIBUICOES, submenu: [] }
                 ]
             },
-            {  nome: 'Extra', icone: 'far fa-plus-square', link: '', permissao: '', submenu:
+            {  nome: 'Extra', icone: 'far fa-plus-square', link: '', permissao: [Permissao.VISUALIZAR_TAG_SOCIO], submenu:
                 [
-                    { nome: 'Tags', icone: '', link: '/socio/tag', permissao: '', submenu: [] },
+                    { nome: 'Tags', icone: '', link: '/socio/tag', permissao: Permissao.VISUALIZAR_TAG_SOCIO, submenu: [] },
                 ]
             },
         ]
@@ -126,7 +126,6 @@ export const menuConfigMixin = ref([
         link: '',
         permissao: [ Permissao.VISUALIZAR_GATEWAY_DE_CONTRIBUICAO, Permissao.VISUALIZAR_MEIO_PAGAMENTO_DE_CONTRIBUICAO, Permissao.VISUALIZAR_REGRAS_PAGAMENTO_DE_CONTRIBUICAO ],
         submenu: [
-            {  nome: 'Gateway de pagamento', icone: 'fa-solid fa-building', link: '/contribuicao/gateway', submenu: [], permissao: Permissao.VISUALIZAR_GATEWAY_DE_CONTRIBUICAO },
             {  nome: 'Meio de pagamento', icone: 'fa-regular fa-credit-card', link: '/contribuicao/meio-pagamento', submenu: [], permissao: Permissao.VISUALIZAR_MEIO_PAGAMENTO_DE_CONTRIBUICAO },
             {  nome: 'Regras de pagamento', icone: 'fa-solid fa-circle-exclamation', link: '/contribuicao/meio-pagamento/regra', submenu: [], permissao: Permissao.VISUALIZAR_REGRAS_PAGAMENTO_DE_CONTRIBUICAO }
         ]

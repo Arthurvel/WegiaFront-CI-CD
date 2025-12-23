@@ -2,6 +2,8 @@ export const useSocioStore = defineStore('socioStore', {
   state: () => {
     return {
       socios: {} as PaginacaoInterface<SocioInterface>,
+      sociosAniversariantes: {} as PaginacaoInterface<SocioInterface>,
+      sociosGraficosTipos: [] as SocioTipoEstatisticaInterface[],
       sociosRelatorio: [] as SocioInterface[],
 
       socioPublico: null as SocioPublicoInterface | null
@@ -10,7 +12,9 @@ export const useSocioStore = defineStore('socioStore', {
 
   getters: {
     getSocios: (state) => state.socios,
+    getSociosAniversariantes: (state) => state.sociosAniversariantes,
     getSociosRelatorio: state => state.sociosRelatorio,
+    getSociosGraficosTipos: state => state.sociosGraficosTipos,
 
     getSocioPublico: (state) => state.socioPublico
   },
@@ -20,6 +24,24 @@ export const useSocioStore = defineStore('socioStore', {
       try {
           const { data } = await SocioService.listar(params) as { data: PaginacaoInterface<SocioInterface> };
           this.socios = data;
+      } catch (e) {
+          throw e;
+      }
+    },
+
+    async fetchSociosAniversariantes(params: Partial<PaginacaoDefaultParamsInterface>) {
+      try {
+          const { data } = await SocioService.buscarSociosAniversariantes(params) as { data: PaginacaoInterface<SocioInterface> };
+          this.sociosAniversariantes = data;
+      } catch (e) {
+          throw e;
+      }
+    },
+
+    async fetchSociosGraficosTipos() {
+      try {
+          const { data } = await SocioService.buscarSociosGraficosTipos() as { data: SocioTipoEstatisticaInterface[] };
+          this.sociosGraficosTipos = data;
       } catch (e) {
           throw e;
       }

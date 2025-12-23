@@ -1,18 +1,17 @@
 <template>
   <section class="tabela-socio">
+
+    <div class="container-botoes">
+      <i v-if="pessoaStore.possuiPermissao(Permissao.VISUALIZAR_SOCIO_ANIVERSARIANTE)" class="fa fa-birthday-cake" @click="abrirModalAniversario = true"></i>
+      <i v-if="pessoaStore.possuiPermissao(Permissao.VISUALIZAR_SOCIO_GRAFICO)" class="fa fa-chart-area" @click="abrirModalGrafico = true"></i>
+    </div>
+
     <tabela-schema
       titulo="Tag"
       :isLoading="isLoading"
       :paginacao="socios"
       :linhas="socios?.items ?? []"
-      :cabecalhos="[
-          { nome: 'Nome', chave: 'nome', ordenavel: true },
-          { nome: 'Email', chave: 'email', ordenavel: true },
-          { nome: 'Telefone', chave: 'telefone', ordenavel: false },
-          { nome: 'Endereco', chave: 'endereco', ordenavel: false },
-          { nome: 'CPF/CNPJ', chave: 'cpf', ordenavel: true },
-          { nome: 'Ações', chave: 'acao', ordenavel: false }
-      ]"
+      :cabecalhos="cabecalhos"
       :acao="acoes"
       :atualizacao="atualizarPagina"
       @buscar="buscarSocios"
@@ -20,7 +19,7 @@
     >
       <template #botoes>
         <butao
-          v-if="pessoaStore.possuiPermissao(Permissao.CRIAR_GATEWAY_DE_CONTRIBUICAO)"
+          v-if="pessoaStore.possuiPermissao(Permissao.VISUALIZAR_GATEWAY_DE_CONTRIBUICAO)"
           class="cadastrar-socio"
           texto="Cadastrar Socio"
           @click-botao="toggleAbrirModal"
@@ -44,22 +43,49 @@
     @buscar="atualizarPagina++"
   />
 
+  <modal-socio-aniversariantes
+    v-if="abrirModalAniversario"
+    @fechar-modal="abrirModalAniversario = false"
+  />
+
+  <modal-socio-grafico-tipo
+    v-if="abrirModalGrafico"
+    @fechar-modal="abrirModalGrafico = false"
+  />
+
+
 </template>
 
 <script setup lang="ts">
 
-//definePageMeta({
-//  middleware: ['permissao'],
-//  permission: Permissao.VISUALIZAR_GATEWAY_DE_CONTRIBUICAO
-//})
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.VISUALIZAR_SOCIO
+})
 
 const pessoaStore = usePessoaStore()
 const socioStore = useSocioStore()
 
-const isLoading = ref(true)
-const atualizarPagina = ref(1)
-const socioEditar = ref<SocioInterface | null>(null)
-const abrirModal = ref(false)
+const isLoading             = ref(true)
+const atualizarPagina       = ref(1)
+const socioEditar           = ref<SocioInterface | null>(null)
+const abrirModal            = ref(false)
+const abrirModalAniversario = ref(false)
+const abrirModalGrafico     = ref(false)
+
+const cabecalhos = computed(() => {
+  const c = [
+    { nome: 'Nome', chave: 'nome', ordenavel: true },
+    { nome: 'Email', chave: 'email', ordenavel: true },
+    { nome: 'Telefone', chave: 'telefone', ordenavel: false },
+    { nome: 'Endereco', chave: 'endereco', ordenavel: false },
+    { nome: 'CPF/CNPJ', chave: 'cpf', ordenavel: true },
+  ]
+
+  if(pessoaStore.possuiPermissao(Permissao.ATUALIZAR_SOCIO)) c.push({ nome: 'Ações', chave: 'acao', ordenavel: false })
+
+  return c
+})
 
 const socios = computed(() => {
   const s = socioStore?.getSocios ?? {}
@@ -68,7 +94,7 @@ const socios = computed(() => {
     return {
       ...item,
       nome: item.pessoa.nome,
-      cpf: item.pessoa.cpf,
+      cpf: FormatarParaForm.formatarCpfOuCnpj(item.pessoa.cpf),
       telefone: item.pessoa.telefone,
       endereco: item.pessoa.logradouro
     }
@@ -83,7 +109,7 @@ const socios = computed(() => {
 const acoes = computed(() => {
   const a = []
 
-  if(pessoaStore.possuiPermissao(Permissao.ATUALIZAR_GATEWAY_DE_CONTRIBUICAO)) a.push('editar')
+  if(pessoaStore.possuiPermissao(Permissao.ATUALIZAR_SOCIO)) a.push('editar')
 
   return a
 })
@@ -124,6 +150,22 @@ onMounted(async () => {
   .cadastrar-socio {
     height: 40px;
     width: 200px;
+  }
+
+  .container-botoes {
+    display: flex;
+    gap: 24px;
+    justify-content: flex-start;
+    padding: 15px 48px;
+
+    i {
+      border: 2px dashed $color-secondary;
+      border-radius: 8px;
+      color: $color-primary;
+      cursor: pointer;
+      font-size: 24px;
+      padding: 16px;
+    }
   }
 }
 

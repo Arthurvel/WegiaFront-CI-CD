@@ -51,14 +51,11 @@
 
 <script setup lang="ts">
 
-import type { FetchError } from 'ofetch'
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.VISUALIZAR_CONTRIBUICOES
+})
 
-//definePageMeta({
-//  middleware: ['permissao'],
-//  permission: Permissao.VISUALIZAR_GATEWAY_DE_CONTRIBUICAO
-//})
-
-const pessoaStore = usePessoaStore()
 const contribuicaoStore = useContribuicaoStore()
 
 const isLoading = ref(true)

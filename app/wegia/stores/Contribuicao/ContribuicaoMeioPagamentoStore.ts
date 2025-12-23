@@ -13,7 +13,7 @@ export const useContribuicaoMeioPagamentoStore = defineStore('contribuicaoMeioPa
     getMeiosFiltros: (state) => state.meiosFiltros.map((meio => {
       return {
         value: meio.id,
-        texto: `${meio.meio} | ${meio.gateway.plataforma} | ${meio.gateway.endPoint}`
+        texto: `${meio.meio} | ${meio.gateway.plataforma}`
       }
     })),
   },
@@ -41,14 +41,6 @@ export const useContribuicaoMeioPagamentoStore = defineStore('contribuicaoMeioPa
       try {
           const { data } = await ContribuicaoMeioPagamentoService.ativo() as { data: ContribuicaoMeioPagamentoAtivoInterface[] };
           this.meiosAtivos = data;
-      } catch (e) {
-          throw e;
-      }
-    },
-
-    async fetchCadastrarMeio(body: ContribuicaoMeioPagamentoCadastrarInterface) {
-      try {
-        await ContribuicaoMeioPagamentoService.criar(body)
       } catch (e) {
           throw e;
       }

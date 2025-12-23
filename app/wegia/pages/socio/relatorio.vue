@@ -23,6 +23,11 @@
 
 import { gerarRelatorioSocio } from '~/forms/Socio/RelatorioSocio';
 
+definePageMeta({
+  middleware: ['permissao'],
+  permission: Permissao.VISUALIZAR_SOCIO_RELATORIO
+})
+
 const socioTagStore    = useSocioTagStore()
 const socioStatusStore = useSocioStatusStore()
 const socioStore       = useSocioStore()

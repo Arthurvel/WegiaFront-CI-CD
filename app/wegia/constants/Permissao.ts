@@ -151,9 +151,7 @@ export const Permissao = {
 
   // Contribuicao
 
-  CRIAR_GATEWAY_DE_CONTRIBUICAO: 'Criar Gateway de contribuição',
   VISUALIZAR_GATEWAY_DE_CONTRIBUICAO: 'Visualizar Gateway de contribuição',
-  ATUALIZAR_GATEWAY_DE_CONTRIBUICAO: 'Atualizar Gateway de contribuição',
 
   CRIAR_MEIO_PAGAMENTO_DE_CONTRIBUICAO: 'Criar meio de pagamento de contribuição',
   VISUALIZAR_MEIO_PAGAMENTO_DE_CONTRIBUICAO: 'Visualizar meio de pagamento de contribuição',
@@ -162,6 +160,21 @@ export const Permissao = {
   CRIAR_REGRAS_PAGAMENTO_DE_CONTRIBUICAO: 'Criar regras de pagamento de contribuição',
   VISUALIZAR_REGRAS_PAGAMENTO_DE_CONTRIBUICAO: 'Visualizar regras de pagamento de contribuição',
   ATUALIZAR_REGRAS_PAGAMENTO_DE_CONTRIBUICAO: 'Atualizar regras de pagamento de contribuição',
+
+  VISUALIZAR_CONTRIBUICOES: 'Visualizar as contribuições',
+
+  VISUALIZAR_SOCIO: 'Visualizar os Socios',
+  VISUALIZAR_SOCIO_ANIVERSARIANTE: 'Visualizar os Socios Aniversariante',
+  VISUALIZAR_SOCIO_GRAFICO: 'Visualizar os Socios Gráfico',
+  VISUALIZAR_SOCIO_RELATORIO: 'Visualizar os Socios Relatorio',
+
+  ATUALIZAR_SOCIO: 'Atualizar o Socio',
+
+  CRIAR_TAG_SOCIO: 'Criar Tag de Socio',
+  VISUALIZAR_TAG_SOCIO: 'Visualizar Tag de Socio',
+  ATUALIZAR_TAG_SOCIO: 'Atualizar Tag de Socio',
+
+  // Permissoes
 
   ATUALIZAR_SENHA_DE_OUTRAS_PESSOAS: 'Atualizar senha de outras pessoas',
 };
