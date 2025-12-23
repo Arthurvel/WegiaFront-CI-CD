@@ -67,20 +67,23 @@
 
 import type { FetchError } from 'ofetch'
 import { cadastrarPessoaSocio, cadastrarSocioFormExterno } from '~/forms/Socio/Socio';
-import { cadastrarValor, cadastrarCarne } from '~/forms/Contribuicao/Pagamento';
+import { cadastrarValor, cadastrarCarne, cadastrarCartaoCredito } from '~/forms/Contribuicao/Pagamento';
 import { enderecoSocio } from '~/forms/Funcionario/Endereco';
 
 const emit = defineEmits(['fechar-modal', 'buscar', 'enviar'])
 
 const props = defineProps<{
   regras: ContribuicaoRegraMeioPagamentoInterface[] | null,
-  meioPagamento: ContribuicaoMeioPagamentoAtivoInterface
+  meioPagamento: ContribuicaoMeioPagamentoAtivoInterface,
+  gateway: string,
+  periodicidade: string
 }>()
 
 const pessoaStore = usePessoaStore()
 const socioStore = useSocioStore()
 const socioTipoStore = useSocioTipoStore()
 const cepStore = useCepStore()
+const contribuicaoPagamentoStore = useContribuicaoPagamentoStore()
 const alertStore = useAlertStore()
 
 const etapas = [
@@ -175,7 +178,7 @@ const enviarSegundoFormulario = async () => {
     socioStore.setSocioPublico(null)
     await socioStore.fetchSocioPublico(cpfCnpjLimpo)
 
-    const socioPublico = socioStore.getSocioPulico
+    const socioPublico = socioStore.getSocioPublico
     preencherFormulario(socioPublico, [terceiroForm])
     preencherFormulario(socioPublico, [quartoForm])
     desabilitarCampos([terceiroForm])
@@ -197,11 +200,20 @@ const enviarSegundoFormulario = async () => {
     if(!socioPublico.email) {
       mudandoCampoNoForm(terceiroForm, 'email', 'desabilitado', false)
     } else {
+      if(
+        props.meioPagamento?.meio.toLowerCase() === 'cartaocredito' ||
+        props.meioPagamento?.meio.toLowerCase() === 'recorrencia'
+      ) {
+        await envioCartaoCredito()
+      }
+
       emit('enviar', {
         informacoes: formatFormToJson([primeiroForm.value]),
-        socio: socioPublico
+        socio: socioPublico,
+        token_cartao: contribuicaoPagamentoStore.getCartaoHash
       })
-      alertStore.mostrarAlerta('success', 'Gere seu boleto na próxima etapa')
+
+      alertStore.mostrarAlerta('success', 'Gere seu pagamento na próxima etapa')
       fecharModal()
     }
 
@@ -239,13 +251,23 @@ const enviarQuartoFormulario = async () => {
 
   try {
 
-    const socioPublico = socioStore.getSocioPulico
+    const socioPublico = socioStore.getSocioPublico
 
     const primeiroFormJson = formatFormToJson([primeiroForm.value])
 
+    const tipoPessoa = cpfCnpj.value.replace(/\D/g, '').length <= 11 ? 'Física' : 'Jurídica'
+
+    socioTipoStore.setTipoPessoa(tipoPessoa)
+
+    let id_socioTipo = socioTipoStore.encontrarTipo(props.periodicidade, props.meioPagamento?.meio)?.id_sociotipo
+
+    if(id_socioTipo === null) {
+      id_socioTipo = socioTipoStore.encontrarTipo(props.periodicidade, 'Outros')?.id_sociotipo
+    }
+
     const data = {
       id_sociostatus: 4,
-      id_sociotipo: 1,
+      id_sociotipo: id_socioTipo ?? 1,
       id_sociotag: 1,
       email: dataFormularioTerceiro.email,
       valor_periodo: primeiroFormJson.valor.replace(',', '.'),
@@ -276,11 +298,19 @@ const enviarQuartoFormulario = async () => {
 
     alertStore.mostrarAlerta('success', 'Socio cadastrado com sucesso')
 
+    if(
+      props.meioPagamento?.meio.toLowerCase() === 'cartaocredito' ||
+      props.meioPagamento?.meio.toLowerCase() === 'recorrencia'
+    ) {
+      await envioCartaoCredito()
+    }
+
     emit('enviar', {
       informacoes: primeiroFormJson,
-      socio: socioStore.getSocioPulico
+      socio: socioStore.getSocioPublico,
+      token_cartao: contribuicaoPagamentoStore.getCartaoHash
     })
-    alertStore.mostrarAlerta('success', 'Gere seu boleto na próxima etapa')
+
     fecharModal()
   } catch (error) {
 
@@ -296,12 +326,23 @@ const handleStepChange = (index: number) => {
 }
 
 const fecharModal = () => {
+    limparCampos([primeiroForm.value])
     limparCampos([segundoForm])
     limparCampos([terceiroForm])
     limparCampos([quartoForm])
     pessoaStore.setPessoaPorCpf()
     cepStore.resetEndereco()
     emit('fechar-modal')
+}
+
+const envioCartaoCredito = async () => {
+  try {
+    const primeiroFormJson = formatFormToJson([primeiroForm.value])
+    await contribuicaoPagamentoStore.fetchPagamentoNoGatewayPublico(primeiroFormJson, props.gateway)
+  } catch (error) {
+    alertStore.mostrarAlerta('error', 'Erro ao processar pagamento. Verifique o cartão enviado.')
+    throw error;
+  }
 }
 
 watch(
@@ -314,10 +355,13 @@ watch(
 
 onMounted(async () => {
 
-
   switch(props.meioPagamento?.meio.toLowerCase()) {
     case 'carne':
       primeiroForm.value = cadastrarCarne
+      break;
+    case 'cartaocredito':
+    case 'recorrencia':
+      primeiroForm.value = cadastrarCartaoCredito
       break;
     default:
       primeiroForm.value = cadastrarValor

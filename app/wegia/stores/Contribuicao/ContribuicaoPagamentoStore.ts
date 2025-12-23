@@ -1,12 +1,16 @@
+import ContribuicaoGatewayFactory from "~/service/Contribuicao/ContribuicaoGatewayFactory";
+
 export const useContribuicaoPagamentoStore = defineStore('contribuicaoPagamentoStore', {
   state: () => {
     return {
-      contribuicaoPagamento: [] as ContribuicaoPagamentoAposCriadoInterface[]
+      contribuicaoPagamento: [] as ContribuicaoPagamentoAposCriadoInterface[],
+      cartao_hash: '' as string
     }
   },
 
   getters: {
-    getContribuicaoPagamento: state => state.contribuicaoPagamento
+    getContribuicaoPagamento: state => state.contribuicaoPagamento,
+    getCartaoHash: state => state.cartao_hash
   },
 
   actions: {
@@ -16,6 +20,15 @@ export const useContribuicaoPagamentoStore = defineStore('contribuicaoPagamentoS
           this.contribuicaoPagamento = data
       } catch (e) {
           throw e;
+      }
+    },
+
+    async fetchPagamentoNoGatewayPublico(config: PagamentoGatewayConfigInterface, gateway: string) {
+      try {
+          const data = await ContribuicaoGatewayFactory.realizarPagamento(config, gateway)
+          this.cartao_hash = data
+      } catch (e) {
+        throw e;
       }
     }
 

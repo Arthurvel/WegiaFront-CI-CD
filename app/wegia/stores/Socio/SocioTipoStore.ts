@@ -12,6 +12,8 @@ export const useSocioTipoStore = defineStore('socioTipoStore', {
 
     getTipoPessoa: (state) => state.tipoPessoa,
 
+    getPeriodicidade: (state) => state.periodicidade,
+
     tiposPeriocidade: (state) => {
 
       const lista = state.tipos

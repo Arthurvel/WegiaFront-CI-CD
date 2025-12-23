@@ -81,6 +81,8 @@
     v-if="modalAberto && meioSelecionado"
     :regras="meioSelecionado?.regras"
     :meioPagamento="meioSelecionado"
+    :periodicidade="tipoSelecionado === 'unica' ? 'Casual' : 'Mensal'"
+    :gateway="meioSelecionado?.gateway?.plataforma"
     @enviar="enviarCadastro"
     @fechar-modal="modalAberto = false"
   />
@@ -95,12 +97,15 @@ definePageMeta({
 
 const contribuicaoMeioPagamentoStore = useContribuicaoMeioPagamentoStore()
 const contribuicaoPagamentoStore = useContribuicaoPagamentoStore()
+const socioTipoStore = useSocioTipoStore()
+const alertStore = useAlertStore()
 
 const tipoSelecionado = ref<'unica' | 'mensal'>('unica')
 const modalAberto     = ref(false)
 const isLoading       = ref(false)
 const cobrancaGerada  = ref(false)
 const pix             = ref<ContribuicaoPagamentoAposCriadoInterface | null>(null)
+const token_cartao    = ref<string | null>(null)
 const meioSelecionado = ref<ContribuicaoMeioPagamentoAtivoInterface | null>(null)
 const socio           = ref<SocioPublicoInterface | null>(null)
 const valor           = ref<number>(0)
@@ -147,48 +152,70 @@ const enviarCadastro = (payload: {
     valor: string,
     parcelas?: number,
     data_vencimento?: number
-  }
+  },
+  token_cartao: string | null
 }) => {
   socio.value = payload.socio
   valor.value = payload.informacoes.valor.replace(',', '.').toString() as unknown as number
   parcelas.value = payload.informacoes.parcelas || 1
   data_vencimento.value = payload.informacoes.data_vencimento || 25
+
+  console.log('Token do cartão recebido:', payload.token_cartao)
+  if(payload.token_cartao) {
+    console.log('Token do cartão recebido:', payload.token_cartao)
+    token_cartao.value = payload.token_cartao
+    alertStore.mostrarAlerta('info', 'Processando pagamento com cartão de crédito. Aguarde...')
+    realizarPagamento()
+  }
 }
 
 const realizarPagamento = async () => {
   isLoading.value = true
+  pix.value = null
   try {
     await contribuicaoPagamentoStore.fetchPagamento({
       id_socio: socio.value?.id_socio as number,
       id_contribuicao_meioPagamento: meioSelecionado.value?.id as number,
       valor: valor.value,
       parcelas: parcelas.value,
-      data_vencimento: data_vencimento.value
+      data_vencimento: data_vencimento.value,
+      cartao_hash: token_cartao.value
     })
 
     const c = contribuicaoPagamentoStore.getContribuicaoPagamento[0]
+    let tipoPagamento = ''
 
     switch(c.metodo.toLowerCase()) {
       case 'pix':
         pix.value = c
+        tipoPagamento = 'PIX'
         break
       case 'boleto':
         window.open(c.imagem, '_blank')
+        tipoPagamento = 'boleto'
         break
       case 'carne':
+        tipoPagamento = 'carnê'
         const urlCompleta = `${window.location.origin}${c.url_privada}`
-        console.log(urlCompleta)
         window.open(urlCompleta, '_blank')
         baixarImagem(urlCompleta, 'pdf', `carne_contribuicao_${socio.value?.nome.replace(/\s+/g, '_').toLowerCase()}.pdf`)
         break
+      case 'cartaocredito':
+      case 'recorrencia':
+        tipoPagamento = 'cartão de crédito'
+        break
     }
 
+    alertStore.mostrarAlerta('success', `Pagamento via ${tipoPagamento} realizado com sucesso!`)
     cobrancaGerada.value = true
 
   } catch (error) {
+    alertStore.mostrarAlerta('error', `Erro ao realizar pagamento. Tente novamente mais tarde.`)
     console.error('Erro ao realizar pagamento:', error)
   }
+
   isLoading.value = false
+  token_cartao.value = null
 }
 
 const voltar = () => {
@@ -202,6 +229,7 @@ const voltar = () => {
 
 onMounted(async () => {
   await contribuicaoMeioPagamentoStore.fetchMeiosAtivos()
+  await socioTipoStore.fetchTiposFiltro()
 })
 </script>
 

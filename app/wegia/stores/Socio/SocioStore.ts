@@ -12,7 +12,7 @@ export const useSocioStore = defineStore('socioStore', {
     getSocios: (state) => state.socios,
     getSociosRelatorio: state => state.sociosRelatorio,
 
-    getSocioPulico: (state) => state.socioPublico
+    getSocioPublico: (state) => state.socioPublico
   },
 
   actions: {

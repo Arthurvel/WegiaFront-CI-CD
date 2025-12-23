@@ -16,6 +16,64 @@ export const cadastrarValor = {
   ]
 }
 
+export const cadastrarCartaoCredito = {
+  titulo: '',
+  itens: [
+      {
+        nome: 'valor',
+        label: "Valor da Contribuição",
+        type: 'text',
+        value: '',
+        erro: '',
+        mask: Mascara.dinheiro,
+        validacao: ValidateForm.obrigatorio,
+        obrigatorio: true
+      },
+      {
+        nome: 'numeroCartao',
+        label: "Numero do Cartão",
+        type: 'text',
+        value: '',
+        erro: '',
+        mask: '#### #### #### ####',
+        regex: /\D/g,
+        validacao: ValidateForm.obrigatorio,
+        obrigatorio: true
+      },
+      {
+        nome: 'nomeTitular',
+        label: "Nome no Cartão",
+        type: 'text',
+        value: '',
+        erro: '',
+        validacao: ValidateForm.obrigatorio,
+        obrigatorio: true
+      },
+      {
+        nome: 'validadeCartao',
+        label: "Validade (MM/AA)",
+        type: 'text',
+        value: '',
+        erro: '',
+        mask: Mascara.vencimentoCartao,
+        regex: /\D/g,
+        validacao: ValidateForm.obrigatorio,
+        obrigatorio: true
+      },
+      {
+        nome: 'codigoSeguranca',
+        label: "CVV",
+        type: 'text',
+        value: '',
+        erro: '',
+        mask: '###',
+        regex: /\D/g,
+        validacao: ValidateForm.obrigatorio,
+        obrigatorio: true
+      }
+  ]
+}
+
 export const cadastrarCarne = {
   titulo: '',
   itens: [

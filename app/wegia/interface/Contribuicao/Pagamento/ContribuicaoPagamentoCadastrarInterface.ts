@@ -4,4 +4,5 @@ export interface ContribuicaoPagamentoCadastrarInterface {
   valor: number
   parcelas: number
   data_vencimento: number
+  cartao_hash: string | null
 }
