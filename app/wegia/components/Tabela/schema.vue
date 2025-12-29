@@ -60,24 +60,33 @@
 
       <loading v-if="isLoading" />
 
-      <tabela
+      <div
         v-else
-        :cabecalhos="cabecalhos"
-        :acao="acao"
-        :linhas="linhas"
-        :orderBy="orderBy"
-        :tipoOrderBy="tipoOrderBy"
-        @atualizar-orderBy="atualizarOrderBy"
-        @editar="(linha: any) => emit('editar', linha)"
-        @baixar="(linha: any) => emit('baixar', linha)"
-        @excluir="(linha: any) => emit('excluir', linha)"
-        @click-linha="(linha: any) => emit('click-linha', linha)"
+        class="tabela-container-scroll"
+        :style="habilitarScroll ? {
+          maxHeight: alturaMaximaTabela,
+          overflowY: 'auto',
+          overflowX: 'auto'
+        } : {}"
       >
-        <template #acao="{ linha }">
-          <slot name="acao" :linha="linha" />
-        </template>
+        <tabela
+          :cabecalhos="cabecalhos"
+          :acao="acao"
+          :linhas="linhas"
+          :orderBy="orderBy"
+          :tipoOrderBy="tipoOrderBy"
+          @atualizar-orderBy="atualizarOrderBy"
+          @editar="(linha: any) => emit('editar', linha)"
+          @baixar="(linha: any) => emit('baixar', linha)"
+          @excluir="(linha: any) => emit('excluir', linha)"
+          @click-linha="(linha: any) => emit('click-linha', linha)"
+        >
+          <template #acao="{ linha }">
+            <slot name="acao" :linha="linha" />
+          </template>
 
-      </tabela>
+        </tabela>
+      </div>
 
 
       <div class="paginacao" v-if="mostrarPaginacao">
@@ -125,6 +134,8 @@
     mostrarPaginacao?: boolean
     mostrarFiltros?: boolean
     mostrarTextoPaginacao?: boolean
+    habilitarScroll?: boolean
+    alturaMaximaTabela?: string
   }>(), {
     acao: () => [],
     opcoes: () => [
@@ -138,7 +149,9 @@
     mostrarFiltros: true,
     mostrarTextoPaginacao: true,
     paginacao: null,
-    atualizacao: 0
+    atualizacao: 0,
+    habilitarScroll: false,
+    alturaMaximaTabela: '500px'
   })
 
   const emit = defineEmits(['buscar', 'editar', 'baixar', 'excluir', 'click-linha'])
@@ -213,6 +226,30 @@
         margin-bottom: 16px;
         display: flex;
         gap: 8px;
+      }
+
+      .tabela-container-scroll {
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+
+        &::-webkit-scrollbar {
+          width: 10px;
+          height: 10px;
+        }
+
+        &::-webkit-scrollbar-track {
+          background: #f1f1f1;
+          border-radius: 5px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+          background: #888;
+          border-radius: 5px;
+
+          &:hover {
+            background: #555;
+          }
+        }
       }
 
       .filtros {

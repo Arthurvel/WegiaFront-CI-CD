@@ -5,15 +5,6 @@ export const cadastrarMeioPagamento = {
   titulo: '',
   itens: [
       {
-        nome: 'meio',
-        label: "Descrição",
-        type: 'text',
-        value: '',
-        erro: '',
-        validacao: ValidateForm.obrigatorio,
-        obrigatorio: true
-      },
-      {
         nome: 'id_plataforma',
         label: "Plataforma",
         type: 'select',
@@ -38,26 +29,6 @@ export const cadastrarMeioPagamento = {
         ]
       },
   ]
-}
-
-export const enviarCadastrarMeioPagamento = async (formulario: { titulo: string; itens: FormularioInterface[] }) => {
-
-  const contribuicaoMeioPagamento = useContribuicaoMeioPagamentoStore()
-  const alertStore = useAlertStore()
-
-  const validacao = await ValidateForm.validate([formulario])
-
-  if(!validacao) return {status: 422, json: {}}
-
-  const data = formatFormToJson([ formulario])
-
-  try {
-    await contribuicaoMeioPagamento.fetchCadastrarMeio(data)
-    alertStore.mostrarAlerta('success', 'Sucesso ao cadastrar meio de pagamento!')
-  } catch (e) {
-    alertStore.mostrarAlerta('error', 'Erro ao cadastrar meio de pagamento!')
-    throw e as FetchError<ErroApiInterface>
-  }
 }
 
 export const enviarAtualizarMeioPagamento = async (

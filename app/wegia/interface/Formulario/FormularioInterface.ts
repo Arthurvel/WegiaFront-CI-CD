@@ -7,7 +7,7 @@ export interface FormularioInterface {
     opcoes?: Opcoes[]
     storeOpcoes?: StoreOpcoes
     type?: string
-    mask?: string
+    mask?: string | ((valor: string) => string) | null
     regex?: RegExp
     value: string | Array<any> | number | File
     erro: string
@@ -20,6 +20,7 @@ export interface FormularioInterface {
     obrigatorio?: boolean
     max?: number
     desabilitado?: boolean
+    invisivel?: boolean
 }
 
 interface Opcoes {

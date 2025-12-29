@@ -8,7 +8,7 @@
                 </template>
             </InputFileComVisualizacao>
 
-            <Butao v-if="pessoaStore.possuiPermissao(Permissao.ATUALIZAR_SENHA_DE_OUTRAS_PESSOAS)" texto="Alterar senha" @click-botao="toggleModal" />
+            <Butao v-if="pessoaStore.possuiPermissao(Permissao.ATUALIZAR_SENHA_DE_OUTRAS_PESSOAS) && funcionario?.pessoa?.adm_configurado !== 1" texto="Alterar senha" @click-botao="toggleModal" />
         </aside>
 
         <div class="formularios">

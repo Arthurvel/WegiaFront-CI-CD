@@ -2,10 +2,12 @@ import type { FormularioInterface } from "~/interface/Formulario/FormularioInter
 
 class ValidateForm {
 
-    obrigatorio(value: string) : string {
-        if(value) return ''
+    obrigatorio(value: any): string {
+        if (value === null || value === undefined || value === '') {
+            return 'Campo Obrigatório!'
+        }
 
-        return "Campo Obrigatorio!"
+        return ''
     }
 
     /**
@@ -75,6 +77,22 @@ class ValidateForm {
         return cnpjValido === cnpjLimpo ? "" : "CNPJ inválido!";
     }
 
+    cpfOuCnpjValidacao(valor: string): string {
+        const documento = valor.replace(/\D/g, '');
+
+        if (!documento) return "Documento obrigatório.";
+
+        if (documento.length <= 11) {
+            return new ValidateForm().cpfValidacao(documento);
+        }
+
+        if (documento.length <= 14) {
+            return new ValidateForm().cnpjValidacao(documento);
+        }
+
+        return "CPF ou CNPJ inválido!";
+    }
+
     /**
      * Valida o tipo de um arquivo com base nos tipos aceitos
      * @param file - O arquivo a ser validado
@@ -88,7 +106,7 @@ class ValidateForm {
         if (!file && !obrigatorio) return "";
 
         const extensoesPermitidas = tiposAceitos.split('|').map(ext => ext.toLowerCase());
-        const extensaoArquivo = file.name.split('.').pop()?.toLowerCase();
+        const extensaoArquivo = file?.name.split('.').pop()?.toLowerCase();
 
         if (!extensaoArquivo || !extensoesPermitidas.includes(extensaoArquivo)) {
             return `Tipo de arquivo inválido. Apenas arquivos: ${tiposAceitos.replace(/\|/g, ', ')} são permitidos.`;
@@ -165,6 +183,25 @@ class ValidateForm {
         return dataInformada > agora ? "A data e hora não podem ser maiores que agora!" : "";
     }
 
+    /**
+     * Valida se a data enviada é menor que a de hoje
+     * @param value - O value deve ser a string da data no padrão dd/mm/aaaa
+     * @returns string - Retorna a mensagem de erro para o usuário
+     */
+    dataMaiorQueHoje(value: string) {
+        const valida = new ValidateForm().dataValida(value);
+
+        if (valida.length) return valida;
+
+        const hoje = new Date();
+        hoje.setHours(0, 0, 0, 0);
+
+        const dataInformada = new Date(value.split('/').reverse().join('-'));
+        dataInformada.setHours(0, 0, 0, 0);
+
+        return dataInformada < hoje ? "A data não pode ser menor que hoje!" : "";
+    }
+
 
     /**
      * Valida o cep por meio da cep ViaCep
@@ -181,7 +218,6 @@ class ValidateForm {
             }
         }).catch(() => erro =  "Cep Inválido")
 
-        console.log('erro => ', erro)
         return erro
     }
 
@@ -241,6 +277,12 @@ class ValidateForm {
         return ''
     }
 
+    estaVazio = (value: any) => {
+        if (value === null || value === undefined) return true
+        if (typeof value === 'string' && value.trim() === '') return true
+        return false
+    }
+
 
     /**
      * Valida o Formulario com um padrao de objeto enviado
@@ -254,11 +296,11 @@ class ValidateForm {
             for (const obj of a.itens) {
                 obj.erro = '';
 
-                if (obj.obrigatorio && !obj.value) {
+                if (obj.obrigatorio && this.estaVazio(obj.value)) {
                     obj.erro = "Campo Obrigatório!";
                 }
 
-                if(!obj.obrigatorio && !obj.value) break
+                if(!obj.obrigatorio && this.estaVazio(obj.value)) break
 
                 if (!obj.erro && obj.validacao) {
                     obj.erro = await obj.validacao(obj.value);
@@ -304,6 +346,114 @@ class ValidateForm {
 
         return regex.test(cid.toUpperCase()) ? "" : "CID inválido!";
     }
+
+    /**
+    * Valida um e-mail
+    * @param email - String do email
+    * @returns string - Retorna vazio se válido, ou mensagem de erro se inválido
+    */
+    emailValido(email: string): string {
+        if (!email) return "Email obrigatório.";
+
+        const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!regex.test(email)) {
+            return "Email inválido.";
+        }
+
+        return '';
+    }
+
+    /**
+     * Valida telefone brasileiro (fixo ou celular)
+     * @param telefone - Telefone com ou sem máscara
+     * @returns string - Vazio se válido ou mensagem de erro
+     */
+    telefoneValido(telefone: string): string {
+        if (!telefone) return "Telefone obrigatório.";
+
+        const telLimpo = telefone.replace(/\D/g, '');
+
+        if (telLimpo.length !== 10 && telLimpo.length !== 11) {
+            return "Telefone inválido.";
+        }
+        if (!/^[1-9]{2}/.test(telLimpo)) {
+            return "DDD inválido.";
+        }
+
+        if (telLimpo.length === 11 && telLimpo.charAt(2) !== '9') {
+            return "Celular inválido.";
+        }
+
+        return '';
+    }
+
+    validarCampoComRegras = ({
+        valor,
+        regras,
+        mensagens = {}
+    }: {
+        valor: string,
+        regras?: ContribuicaoRegraMeioPagamentoInterface[] | null,
+        mensagens?: Partial<Record<string, string>>
+    }) => {
+
+        if (!regras || regras.length === 0) {
+            return { valido: true }
+        }
+
+        if (!valor) {
+            return {
+                valido: false,
+                mensagem: mensagens.OBRIGATORIO ?? 'Campo obrigatório.'
+            }
+        }
+
+        const valorNumerico = parseFloat(
+            valor.replace(/[^\d,]/g, '').replace(',', '.')
+        )
+
+        if (valorNumerico === null || isNaN(valorNumerico)) {
+            return {
+                valido: false,
+                mensagem: mensagens.INVALIDO ?? 'Valor inválido.'
+            }
+        }
+
+        for (const regraWrapper of regras) {
+            const regra = regraWrapper?.regra?.regra
+            const limite = Number(regraWrapper.valor)
+
+            if (isNaN(limite)) continue
+
+            switch (regra) {
+            case 'MIN_VALUE':
+                if (valorNumerico < limite) {
+                    return {
+                        valido: false,
+                        mensagem:
+                        mensagens.MIN_VALUE ??
+                        `O valor mínimo permitido é ${limite}`
+                    }
+                }
+                break
+
+            case 'MAX_VALUE':
+                if (valorNumerico > limite) {
+                    return {
+                        valido: false,
+                        mensagem:
+                        mensagens.MAX_VALUE ??
+                        `O valor máximo permitido é ${limite}`
+                    }
+                }
+                break
+            }
+        }
+
+        return { valido: true }
+    }
+
 }
 
 export default new ValidateForm()

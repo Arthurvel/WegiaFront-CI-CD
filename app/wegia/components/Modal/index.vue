@@ -2,7 +2,7 @@
 
 <div class="modal-container" @click="fechar">
     <div class="modal" @click.stop="">
-        <i class="fas fa-times fechar-modal" @click="fechar"></i>
+        <i class="fas fa-times fechar-modal" @click="fechar" v-if="aparecerX"></i>
         <slot />
     </div>
 </div>
@@ -10,6 +10,15 @@
 </template>
 
 <script setup lang="ts">
+
+withDefaults(
+  defineProps<{
+    aparecerX?: boolean
+  }>(),
+  {
+    aparecerX: true
+  }
+)
 
 const emit = defineEmits(['fecharModal']);
 

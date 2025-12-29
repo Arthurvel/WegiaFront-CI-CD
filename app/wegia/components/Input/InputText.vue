@@ -50,7 +50,10 @@ const props = defineProps({
     obrigatorio: Boolean,
     icon: String,
     label: String,
-    mask: String,
+    mask: {
+        type: [String, Function] as any,
+        default: null
+    },
     regex: RegExp
 })
 
@@ -85,7 +88,7 @@ const handleInput = (event: Event) => {
     }
 
     if (props.mask) {
-        value = aplicarMascara(value, props.mask);
+        value = Mascara.aplicar(value, props.mask);
     }
 
     if (value === props.modelValue) {
@@ -94,24 +97,6 @@ const handleInput = (event: Event) => {
     } else {
         emit('update:modelValue', value);
     }
-};
-
-const aplicarMascara = (value: string, mask: string): string => {
-    let valorFormatado = '';
-    let i = 0;
-
-    for (const char of mask) {
-        if (i >= value.length) break;
-
-        if (char === '#') {
-            valorFormatado += value[i];
-            i++;
-        } else {
-            valorFormatado += char;
-        }
-    }
-
-    return valorFormatado;
 };
 
 </script>

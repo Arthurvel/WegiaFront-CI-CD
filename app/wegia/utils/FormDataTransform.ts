@@ -50,12 +50,14 @@ export const preencherFormulario = (
       if (dadosApi[item.nome] !== undefined && dadosApi[item.nome] !== null) {
         let valor = dadosApi[item.nome];
         if (item.formatarParaAdicionarNoForm) {
+          console.log(item.nome)
           valor = item.formatarParaAdicionarNoForm(valor);
         }
         item.value = valor;
       }
     });
   });
+  console.log(formulario)
 };
 
 export const preecherFormularioComCep = (endereco: CepInterface, formulario: { titulo: string; itens: FormularioInterface[] }[]) => {

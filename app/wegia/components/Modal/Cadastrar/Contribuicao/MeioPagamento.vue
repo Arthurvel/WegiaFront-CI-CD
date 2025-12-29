@@ -13,7 +13,7 @@
 
 <script setup lang="ts">
 
-import { cadastrarMeioPagamento, enviarCadastrarMeioPagamento, enviarAtualizarMeioPagamento } from '~/forms/Contribuicao/MeioPagamento'
+import { cadastrarMeioPagamento, enviarAtualizarMeioPagamento } from '~/forms/Contribuicao/MeioPagamento'
 
 const props = defineProps<{
   titulo: String,
@@ -27,13 +27,9 @@ const formulario = ref<{ titulo: string; itens: FormularioInterface[] }>(cadastr
 
 const enviar = async () => {
   try {
-    let data;
+    if(!props.meio) return
 
-    if(props.meio) {
-      data = await enviarAtualizarMeioPagamento(props.meio.id, formulario.value)
-    } else {
-      data = await enviarCadastrarMeioPagamento(formulario.value)
-    }
+    const data = await enviarAtualizarMeioPagamento(props.meio.id, formulario.value)
 
     if(data?.status == 422) return
 
@@ -46,7 +42,7 @@ const enviar = async () => {
 
 onMounted( async () => {
   if(props.meio) preencherFormulario(props.meio, [formulario.value])
-  await contribuicaoGatewayStore.fetchGatewaysFiltro()
+  if(!contribuicaoGatewayStore.getGatewaysFiltros.length) await contribuicaoGatewayStore.fetchGatewaysFiltro()
 })
 
 onUnmounted(() => {

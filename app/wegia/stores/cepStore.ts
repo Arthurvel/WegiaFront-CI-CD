@@ -19,6 +19,10 @@ export const useCepStore = defineStore('cep', {
           console.log(e)
           throw e;
         }
+      },
+
+      resetEndereco() {
+        this.endereco = {} as CepInterface
       }
     },
-  })
+})

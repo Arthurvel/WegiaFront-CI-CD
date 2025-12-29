@@ -1,7 +1,6 @@
 const useHttp = (endpoint: string, options: RequestInit = {}) => {
   const config = useRuntimeConfig();
   const baseURL = config.public.BASE_URL_API_WEGIA;
-  console.log(baseURL)
   const url = process.client ? `/api-wegia${endpoint}` : `${baseURL}/api${endpoint}`;
 
   const dataToken = buscarTokenCookie()
