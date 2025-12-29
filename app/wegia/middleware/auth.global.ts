@@ -3,6 +3,7 @@ export default defineNuxtRouteMiddleware((to, from) => {
 
     const publicRoutes = [
         '/contribuicao',
+        '/contribuicao/segunda-via',
         '/login'
     ]
 

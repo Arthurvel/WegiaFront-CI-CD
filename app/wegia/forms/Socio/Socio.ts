@@ -20,8 +20,8 @@ export const cadastrarPessoaSocio = {
         mask: Mascara.cpfCnpj,
         regex: /\D/g,
         formatarParaEnviar: [/\D/g, ''],
-        formatarParaAdicionarNoForm: FormatarParaForm.formatarCpf,
-        validacao: ValidateForm.cpfValidacao,
+        formatarParaAdicionarNoForm: FormatarParaForm.formatarCpfOuCnpj,
+        validacao: ValidateForm.cpfOuCnpjValidacao,
         obrigatorio: true,
         desabilitado: true
       },

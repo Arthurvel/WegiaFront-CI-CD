@@ -109,7 +109,7 @@ export const menuConfigMixin = ref([
             {  nome: 'Relatórios Sócios', icone: 'fa fa-clipboard', link: '/socio/relatorio', permissao: Permissao.VISUALIZAR_SOCIO_RELATORIO, submenu: [] },
             {  nome: 'Contribuições', icone: 'fa fa-money-bill', link: '', permissao: '', submenu:
                 [
-                    { nome: 'Gerar carnê/boleto para sócio', icone: '', link: '/saude/cadastrar/ficha-medica', permissao: '', submenu: [] },
+                    { nome: 'Gerar carnê/boleto para sócio', icone: '', link: '/socio/gerar-carne-boleto', permissao: '', submenu: [] },
                     { nome: 'Controle de Contribuições', icone: '', link: '/socio/controle-contribuicao', permissao: Permissao.VISUALIZAR_CONTRIBUICOES, submenu: [] }
                 ]
             },

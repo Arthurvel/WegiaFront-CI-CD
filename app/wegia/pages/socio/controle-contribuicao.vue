@@ -1,5 +1,13 @@
 <template>
   <section class="tabela-contribuicao">
+
+    <Butao
+      class="sincronizar"
+      texto="Sincronizar Pagamentos"
+      @click="sincronizar"
+      v-if="pessoaStore.possuiPermissao(Permissao.SINCRONIZAR_PAGAMENTO)"
+    />
+
     <tabela-schema
       titulo="Tag"
       :isLoading="isLoading"
@@ -47,6 +55,34 @@
 
   </section>
 
+  <Modal
+    v-if="modalSincronizar"
+    :aparecerX="false"
+    class="modal-sincronizar"
+  >
+
+    <div class="textos" >
+      <h2>{{ tituloModal }}</h2>
+      <p>{{ textoModal }}</p>
+
+      <div class="icone-status">
+        <Loading v-if="statusModal === 'loading'" />
+
+        <i
+          v-else-if="statusModal === 'success'"
+          class="fas fa-check-circle sucesso"
+        />
+
+        <i
+          v-else-if="statusModal === 'error'"
+          class="fas fa-times-circle erro"
+        />
+      </div>
+
+    </div>
+
+  </Modal>
+
 </template>
 
 <script setup lang="ts">
@@ -57,11 +93,19 @@ definePageMeta({
 })
 
 const contribuicaoStore = useContribuicaoStore()
+const contribuicaoPagamentoStore = useContribuicaoPagamentoStore()
+const pessoaStore = usePessoaStore()
+const alertStore = useAlertStore()
 
 const isLoading = ref(true)
 const atualizarPagina = ref(1)
 const periodo = ref('')
 const status = ref('')
+const modalSincronizar = ref(false)
+
+const statusModal = ref('loading')
+const tituloModal = ref('Sincronizando Pagamentos')
+const textoModal = ref('Isso pode levar alguns minutos.')
 
 const contribuicoes = computed(() => {
   const c = contribuicaoStore?.getContribuicoes ?? {}
@@ -129,6 +173,40 @@ const periodos = computed(() => {
   ]
 })
 
+const sincronizar = async () => {
+  modalSincronizar.value = true
+  statusModal.value = 'loading'
+
+  tituloModal.value = 'Sincronizando Pagamentos'
+  textoModal.value = 'Isso pode levar alguns minutos.'
+
+  try {
+    await contribuicaoPagamentoStore.fetchPagamentoSincronizar()
+
+    statusModal.value = 'success'
+    tituloModal.value = 'Sincronização concluída'
+    textoModal.value = 'Pagamentos sincronizados com sucesso!'
+
+    atualizarPagina.value++
+    alertStore.mostrarAlerta('success', 'Pagamentos sincronizados com sucesso!')
+
+  } catch (e) {
+    statusModal.value = 'error'
+    tituloModal.value = 'Erro na sincronização'
+    textoModal.value = 'Não foi possível sincronizar os pagamentos.'
+
+    alertStore.mostrarAlerta('error', 'Erro ao sincronizar pagamentos!')
+  }
+
+  setTimeout(() => {
+    modalSincronizar.value = false
+    statusModal.value = 'loading'
+
+    tituloModal.value = 'Sincronizando Pagamentos'
+    textoModal.value = 'Isso pode levar alguns minutos.'
+  }, 3000)
+}
+
 onMounted(async () => {
   const contribuicoesLocal = contribuicaoStore.getContribuicoes
   if(
@@ -141,7 +219,41 @@ onMounted(async () => {
 
 </script>
 
-<style lang="scss" scoped>
+<style lang="scss">
 
+.tabela-contribuicao {
+
+  .sincronizar {
+    height: 36px;
+    margin: 48px;
+    width: 256px;
+  }
+}
+
+.modal-sincronizar {
+  .modal {
+    .textos {
+      align-items: center;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .icone-status {
+      margin-top: 16px;
+
+      i {
+        font-size: 48px;
+      }
+
+      .sucesso {
+        color: $color-primary;
+      }
+
+      .erro {
+        color: $color-error;
+      }
+    }
+  }
+}
 
 </style>

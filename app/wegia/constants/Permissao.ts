@@ -174,6 +174,8 @@ export const Permissao = {
   VISUALIZAR_TAG_SOCIO: 'Visualizar Tag de Socio',
   ATUALIZAR_TAG_SOCIO: 'Atualizar Tag de Socio',
 
+  SINCRONIZAR_PAGAMENTO: 'Sincronizar pagamentos',
+
   // Permissoes
 
   ATUALIZAR_SENHA_DE_OUTRAS_PESSOAS: 'Atualizar senha de outras pessoas',

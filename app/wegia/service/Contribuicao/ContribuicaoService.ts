@@ -6,5 +6,9 @@ class ContribuicaoService  extends BaseService <any, any, SocioControleContribui
       super('/contribuicao')
     }
 
+    buscarSegundaVia(cpfCnpj: string) {
+      return useHttp(`${this.baseRoute}/segunda-via/socio/${cpfCnpj}`);
+    }
+
 }
 export default new ContribuicaoService();

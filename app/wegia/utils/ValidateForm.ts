@@ -83,11 +83,11 @@ class ValidateForm {
         if (!documento) return "Documento obrigatório.";
 
         if (documento.length <= 11) {
-            return this.cpfValidacao(documento);
+            return new ValidateForm().cpfValidacao(documento);
         }
 
         if (documento.length <= 14) {
-            return this.cnpjValidacao(documento);
+            return new ValidateForm().cnpjValidacao(documento);
         }
 
         return "CPF ou CNPJ inválido!";
@@ -106,7 +106,7 @@ class ValidateForm {
         if (!file && !obrigatorio) return "";
 
         const extensoesPermitidas = tiposAceitos.split('|').map(ext => ext.toLowerCase());
-        const extensaoArquivo = file.name.split('.').pop()?.toLowerCase();
+        const extensaoArquivo = file?.name.split('.').pop()?.toLowerCase();
 
         if (!extensaoArquivo || !extensoesPermitidas.includes(extensaoArquivo)) {
             return `Tipo de arquivo inválido. Apenas arquivos: ${tiposAceitos.replace(/\|/g, ', ')} são permitidos.`;
@@ -181,6 +181,25 @@ class ValidateForm {
         const dataInformada = new Date(ano, mes - 1, dia, horaNum, minutoNum, 0);
 
         return dataInformada > agora ? "A data e hora não podem ser maiores que agora!" : "";
+    }
+
+    /**
+     * Valida se a data enviada é menor que a de hoje
+     * @param value - O value deve ser a string da data no padrão dd/mm/aaaa
+     * @returns string - Retorna a mensagem de erro para o usuário
+     */
+    dataMaiorQueHoje(value: string) {
+        const valida = new ValidateForm().dataValida(value);
+
+        if (valida.length) return valida;
+
+        const hoje = new Date();
+        hoje.setHours(0, 0, 0, 0);
+
+        const dataInformada = new Date(value.split('/').reverse().join('-'));
+        dataInformada.setHours(0, 0, 0, 0);
+
+        return dataInformada < hoje ? "A data não pode ser menor que hoje!" : "";
     }
 
 
@@ -367,6 +386,72 @@ class ValidateForm {
         }
 
         return '';
+    }
+
+    validarCampoComRegras = ({
+        valor,
+        regras,
+        mensagens = {}
+    }: {
+        valor: string,
+        regras?: ContribuicaoRegraMeioPagamentoInterface[] | null,
+        mensagens?: Partial<Record<string, string>>
+    }) => {
+
+        if (!regras || regras.length === 0) {
+            return { valido: true }
+        }
+
+        if (!valor) {
+            return {
+                valido: false,
+                mensagem: mensagens.OBRIGATORIO ?? 'Campo obrigatório.'
+            }
+        }
+
+        const valorNumerico = parseFloat(
+            valor.replace(/[^\d,]/g, '').replace(',', '.')
+        )
+
+        if (valorNumerico === null || isNaN(valorNumerico)) {
+            return {
+                valido: false,
+                mensagem: mensagens.INVALIDO ?? 'Valor inválido.'
+            }
+        }
+
+        for (const regraWrapper of regras) {
+            const regra = regraWrapper?.regra?.regra
+            const limite = Number(regraWrapper.valor)
+
+            if (isNaN(limite)) continue
+
+            switch (regra) {
+            case 'MIN_VALUE':
+                if (valorNumerico < limite) {
+                    return {
+                        valido: false,
+                        mensagem:
+                        mensagens.MIN_VALUE ??
+                        `O valor mínimo permitido é ${limite}`
+                    }
+                }
+                break
+
+            case 'MAX_VALUE':
+                if (valorNumerico > limite) {
+                    return {
+                        valido: false,
+                        mensagem:
+                        mensagens.MAX_VALUE ??
+                        `O valor máximo permitido é ${limite}`
+                    }
+                }
+                break
+            }
+        }
+
+        return { valido: true }
     }
 
 }

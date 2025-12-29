@@ -44,7 +44,10 @@ const props = defineProps({
     desabilitado: Boolean,
     obrigatorio: Boolean,
     icon: String,
-    mask: String,
+    mask: {
+      type: [String, Function] as any,
+      default: null
+    },
     regex: RegExp,
     opcoes: Array as () => { value: string, texto?: string, icon?: string }[]
 });

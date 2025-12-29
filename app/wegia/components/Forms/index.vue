@@ -2,11 +2,11 @@
 
   <SectionSimplesForm :titulo=titulo :bloqueado="bloqueado" :textoBotao="textoBotao" @enviar-formulario="enviar" class="forms">
       <section :class="sectionClass">
-          <Input
-              v-for="(item, index2) in formulario.itens"
-              :key="index2"
-              :placeholder=item.placeholder
-              :mask=item.mask
+          <template v-for="(item, index2) in formulario.itens" :key="index2">
+            <Input
+              v-if="!item.invisivel"
+              :placeholder="item.placeholder"
+              :mask="item.mask"
               :regex="item.regex"
               :erro="item.erro"
               :type="item.type"
@@ -16,7 +16,8 @@
               :desabilitado="item.desabilitado || bloqueado"
               :obrigatorio="item.obrigatorio"
               v-model="item.value"
-          />
+            />
+          </template>
 
           <slot name="form-manual" />
       </section>

@@ -20,6 +20,7 @@ export interface FormularioInterface {
     obrigatorio?: boolean
     max?: number
     desabilitado?: boolean
+    invisivel?: boolean
 }
 
 interface Opcoes {

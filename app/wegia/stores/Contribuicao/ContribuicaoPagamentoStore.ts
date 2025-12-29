@@ -14,7 +14,7 @@ export const useContribuicaoPagamentoStore = defineStore('contribuicaoPagamentoS
   },
 
   actions: {
-    async fetchPagamento(body: ContribuicaoPagamentoCadastrarInterface) {
+    async fetchPagamento(body: Partial<ContribuicaoPagamentoCadastrarInterface>) {
       try {
           const { data } = await ContribuicaoPagamentoService.criar(body) as { data: ContribuicaoPagamentoAposCriadoInterface[] };
           this.contribuicaoPagamento = data
@@ -27,6 +27,14 @@ export const useContribuicaoPagamentoStore = defineStore('contribuicaoPagamentoS
       try {
           const data = await ContribuicaoGatewayFactory.realizarPagamento(config, gateway)
           this.cartao_hash = data
+      } catch (e) {
+        throw e;
+      }
+    },
+
+    async fetchPagamentoSincronizar() {
+      try {
+          await ContribuicaoPagamentoService.sincronizar()
       } catch (e) {
         throw e;
       }

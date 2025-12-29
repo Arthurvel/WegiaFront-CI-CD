@@ -160,9 +160,7 @@ const enviarCadastro = (payload: {
   parcelas.value = payload.informacoes.parcelas || 1
   data_vencimento.value = payload.informacoes.data_vencimento || 25
 
-  console.log('Token do cartão recebido:', payload.token_cartao)
   if(payload.token_cartao) {
-    console.log('Token do cartão recebido:', payload.token_cartao)
     token_cartao.value = payload.token_cartao
     alertStore.mostrarAlerta('info', 'Processando pagamento com cartão de crédito. Aguarde...')
     realizarPagamento()
@@ -182,29 +180,13 @@ const realizarPagamento = async () => {
       cartao_hash: token_cartao.value
     })
 
-    const c = contribuicaoPagamentoStore.getContribuicaoPagamento[0]
     let tipoPagamento = ''
 
-    switch(c.metodo.toLowerCase()) {
-      case 'pix':
-        pix.value = c
-        tipoPagamento = 'PIX'
-        break
-      case 'boleto':
-        window.open(c.imagem, '_blank')
-        tipoPagamento = 'boleto'
-        break
-      case 'carne':
-        tipoPagamento = 'carnê'
-        const urlCompleta = `${window.location.origin}${c.url_privada}`
-        window.open(urlCompleta, '_blank')
-        baixarImagem(urlCompleta, 'pdf', `carne_contribuicao_${socio.value?.nome.replace(/\s+/g, '_').toLowerCase()}.pdf`)
-        break
-      case 'cartaocredito':
-      case 'recorrencia':
-        tipoPagamento = 'cartão de crédito'
-        break
-    }
+    if(!socio.value) return
+
+    tipoPagamento = Pagamento.execucaoAposCriadoPagamento(contribuicaoPagamentoStore.getContribuicaoPagamento, socio.value)
+
+    if(tipoPagamento === 'PIX') pix.value = contribuicaoPagamentoStore.getContribuicaoPagamento[0]
 
     alertStore.mostrarAlerta('success', `Pagamento via ${tipoPagamento} realizado com sucesso!`)
     cobrancaGerada.value = true

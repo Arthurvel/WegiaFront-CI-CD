@@ -1,9 +1,15 @@
 import BaseService from '../Base/BaseService'
 
-class ContribuicaoPagamentoService  extends BaseService <ContribuicaoPagamentoCadastrarInterface, any, any> {
+class ContribuicaoPagamentoService  extends BaseService <Partial<ContribuicaoPagamentoCadastrarInterface>, any, any> {
 
     constructor() {
       super('/contribuicao/pagamento')
+    }
+
+    sincronizar() {
+      return useHttp(`${this.baseRoute}/sincronizar`, {
+          method: 'PUT'
+      });
     }
 
 }
