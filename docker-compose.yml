@@ -8,6 +8,7 @@ services:
       - "3000:3000"
     volumes:
       - ./app/wegia:/app
+      - /app/wegia/node_modules
     environment:
       - NODE_ENV=development
     extra_hosts:

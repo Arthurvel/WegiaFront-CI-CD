@@ -1,5 +1,9 @@
-FROM node:22-alpine
+FROM node:24-alpine
 
 WORKDIR /app
 
-CMD ["npm", "run", "dev"]
+CMD ["sh", "-c", "\
+  npm install && \
+  rm -rf /tmp/nitro .nuxt/.cache && \
+  npm run dev\
+"]

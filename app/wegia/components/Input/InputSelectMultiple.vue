@@ -177,7 +177,7 @@ watch(() => props.modelValue, (newVal) => {
         font-size: 14px;
 
         &:hover {
-          background: darken($color-primary, 10%);
+          background: color.scale($color-primary, $lightness: -10%);
         }
       }
 
@@ -214,7 +214,7 @@ watch(() => props.modelValue, (newVal) => {
           font-size: 16px;
 
           &:hover {
-            color: darken($color-error, 10%);
+            color: color.scale($color-error, $lightness: -10%);
           }
         }
       }
@@ -227,7 +227,7 @@ watch(() => props.modelValue, (newVal) => {
         transition: color 0.2s, transform 0.2s;
 
         &:hover {
-          color: darken($color-primary, 10%);
+          color: color.scale($color-primary, $lightness: -10%);
           transform: rotate(135deg);
         }
       }

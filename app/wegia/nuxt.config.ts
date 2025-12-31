@@ -81,6 +81,7 @@ export default defineNuxtConfig({
       preprocessorOptions: {
         scss: {
           additionalData: `
+            @use "sass:color";
             @use "@/assets/scss/variables" as *;
             @use "@/assets/scss/responsive" as *;
           `,
