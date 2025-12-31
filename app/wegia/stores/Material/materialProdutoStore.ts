@@ -50,7 +50,7 @@ export const useMaterialProdutoStore = defineStore('materialProduto', {
         }
       },
 
-      async fetchAtualizarProduto(id: number, body: Partial<MaterialProdutoCadastrarInterface>) {
+      async fetchAtualizarProduto(id: number, body: Partial<MaterialProdutoAtualizarInterface>) {
         try {
           await MaterialProdutoService.atualizar(id, body)
         } catch (e) {

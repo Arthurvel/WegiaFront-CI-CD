@@ -1,4 +1,4 @@
-export interface MaterialProdutoCadastrarInterface {
+export interface MaterialProdutoAtualizarInterface {
   id_categoria?: number
   id_unidade?: number
   descricao?: string
