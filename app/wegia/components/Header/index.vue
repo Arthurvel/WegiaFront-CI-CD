@@ -1,6 +1,6 @@
 <template>
     <header>
-      <img src="@/assets/img/logo_wegia.png" alt="Logo do wegia" class="logo" />
+      <img :src="logoSrc" alt="Logo do wegia" class="logo" />
 
       <div class="dados" v-if="pessoa">
         <div class="notificacoes" ref="dropdownRef">
@@ -75,10 +75,11 @@
 import type { AvisoInterface } from '@/interface/Pessoa/Aviso/AvisoInterface'
 import type { PessoaAtualizarSenhaInterface } from "~/interface/Pessoa/PessoaAtualizarSenhaInterface"
 
-const pessoaStore = usePessoaStore()
-const authStore = useAuthStore()
-const avisoStore = useAvisoStore()
-const alertStore = useAlertStore()
+const pessoaStore                  = usePessoaStore()
+const authStore                    = useAuthStore()
+const avisoStore                   = useAvisoStore()
+const alertStore                   = useAlertStore()
+const configuracaoCampoImagemStore = useConfiguracaoCampoImagemStore()
 
 const pessoa = computed(() => pessoaStore.getPessoa)
 
@@ -88,6 +89,8 @@ const dropdownPerfilRef = ref<HTMLElement | null>(null)
 const mostrarDropdown = ref(false)
 const mostrarDropdownPerfil = ref(false)
 const mostrarModal = ref(false)
+
+const logoSrc = computed(() => configuracaoCampoImagemStore.getCampoImagemLogoUrl)
 
 const toggleDropdown = () => {
   mostrarDropdown.value = !mostrarDropdown.value

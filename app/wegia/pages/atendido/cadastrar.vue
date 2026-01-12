@@ -14,7 +14,14 @@
             :titulo="titulo"
             :formulario="primeiroForm"
             @enviarFormulario="enviarPrimeiroFormulario"
-        />
+        >
+            <template #botao>
+                <butao
+                    texto="Sem CPF"
+                    @click-botao="enviarSemCPF"
+                />
+            </template>
+        </FormsVariasSessoes>
 
         <FormsVariasSessoes
             v-if="etapaAtual == 2"
@@ -86,6 +93,12 @@ const enviarPrimeiroFormulario = async () => {
         preencherFormulario(data.json, segundoForm)
         etapaAtual.value++
     }
+}
+
+const enviarSemCPF = () => {
+    mudandoCampoNoFormArray(segundoForm, 'cpf', 'desabilitado', true)
+    mudandoCampoNoFormArray(segundoForm, 'cpf', 'obrigatorio', false)
+    etapaAtual.value++
 }
 
 const enviarSegundoFormulario = async () => {

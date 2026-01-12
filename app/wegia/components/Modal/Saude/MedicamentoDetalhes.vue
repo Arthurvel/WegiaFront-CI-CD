@@ -128,12 +128,7 @@ const salvar = async () => {
 
 onMounted(async() => {
   isLoading.value = true
-  if(
-    !saudeMedicacaoStore.getAdministracao?.items?.length ||
-    saudeMedicacaoStore.getAdministracao?.items[0].saude_medicacao_id_medicacao !== props.medicacao.id_medicacao ||
-    saudeMedicacaoStore.getAdministracao?.paginaAtual !== 1 ||
-    saudeMedicacaoStore.getAdministracao?.itensPorPagina > 10
-  ) await saudeMedicacaoStore.fetchAdministracao(props.medicacao.id_medicacao, {})
+  await saudeMedicacaoStore.fetchAdministracao(props.medicacao.id_medicacao, {})
 
   isLoading.value = false
 })

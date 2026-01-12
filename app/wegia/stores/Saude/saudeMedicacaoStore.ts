@@ -43,7 +43,15 @@ export const useSaudeMedicacaoStore = defineStore('saudeMedicacao', {
         } catch (e) {
             throw e;
         }
-    },
+      },
+
+      async fetchCadastrarAdministracaoEmMassa(body: SaudeMedicacaoAdministracaoCadastrarEmMassaInterface) {
+        try {
+            await SaudeMedicacaoService.medicacaoAdministracaoEmMassaCadastrar(body)
+        } catch (e) {
+            throw e;
+        }
+      },
 
       async fetchCadastrarAdministracao(id: number, body: SaudeMedicacaoAdministracaoCadastrarInterface) {
         try {

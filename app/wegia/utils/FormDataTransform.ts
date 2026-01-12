@@ -169,3 +169,22 @@ export const mudandoCampoNoForm = <T extends FormularioInterface, K extends keyo
   }
 
 }
+
+export const mudandoCampoNoFormArray = <
+  T extends FormularioInterface,
+  K extends keyof T
+>(
+  formularios: readonly { titulo: string; itens: T[] }[],
+  nome: string,
+  campo: K,
+  novoValor: T[K]
+) => {
+  for (const formulario of formularios) {
+    const item = formulario.itens.find(i => i.nome === nome);
+
+    if (item) {
+      item[campo] = novoValor;
+      return;
+    }
+  }
+};

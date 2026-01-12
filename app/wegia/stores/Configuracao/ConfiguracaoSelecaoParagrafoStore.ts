@@ -6,7 +6,28 @@ export const useConfiguracaoSelecaoParagrafoStore = defineStore('configuracaoSel
   },
 
   getters: {
-    getParagrafos: state => state.paragrafos
+    getParagrafos: state => state.paragrafos,
+
+    getTitulo: state =>
+      state.paragrafos.find(p => p.nome_campo === 'Titulo'),
+
+    getSubtitulo: state =>
+      state.paragrafos.find(p => p.nome_campo === 'Subtitulo'),
+
+    getConheca: state =>
+      state.paragrafos.find(p => p.nome_campo === 'Conheça'),
+
+    getObjetivo: state =>
+      state.paragrafos.find(p => p.nome_campo === 'Objetivo'),
+
+    getRodape: state =>
+      state.paragrafos.find(p => p.nome_campo === 'Rodapé'),
+
+    getContribuicaoMsg: state =>
+      state.paragrafos.find(p => p.nome_campo === 'ContribuiçãoMSG'),
+
+    getAgradecimentoDoador: state =>
+      state.paragrafos.find(p => p.nome_campo === 'agradecimento_doador'),
   },
 
   actions: {

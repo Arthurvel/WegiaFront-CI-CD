@@ -4,7 +4,7 @@
         <h2 class="sem-permissao" v-if="semPermissao">Você não possui permissão!</h2>
         <div v-else>
             <p v-if="texto">{{ texto }}</p>
-            <InputText v-model="valor" :placeholder="placeholder" />
+            <Input v-model="valor" :type="type" :placeholder="placeholder" />
             <div class="butoes">
                 <Butao texto="Cancelar" :class="'erro'" @click-botao="fecharModal" />
                 <Butao texto="Ok" @click-botao="enviar" />
@@ -25,6 +25,10 @@ const props = defineProps({
     valorExistente: {
         type: String,
         default: ''
+    },
+    type: {
+        type: String,
+        default: 'text'
     }
 })
 

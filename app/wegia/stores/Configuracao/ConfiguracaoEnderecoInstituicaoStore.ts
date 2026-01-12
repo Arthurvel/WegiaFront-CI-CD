@@ -1,7 +1,7 @@
 export const useConfiguracaoEnderecoInstituicaoStore = defineStore('configuracaoEnderecoInstituicaoStore', {
   state: () => {
     return {
-      endereco: {} as ConfiguracaoEnderecoInstituicaoInterface
+      endereco: null as null | ConfiguracaoEnderecoInstituicaoInterface
     }
   },
 

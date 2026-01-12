@@ -1,8 +1,15 @@
 <template>
   <section class="tabela-saude-medicacao">
+
+    <butao
+      class="aplicarTodos"
+      texto="Aplicar todos"
+      @click-botao="modalAplicarTodos = true"
+     />
+
     <tabela-schema
-      :isLoading="isLoading"
       titulo="Comorbidades"
+      :isLoading="isLoading"
       :paginacao="medicacaoPaginacao"
       :linhas="medicacoes"
       :cabecalhos="[
@@ -48,6 +55,13 @@
     @buscar="atualizarPagina++"
   />
 
+  <modal-saude-aplicar-todas-medicacoes
+    v-if="modalAplicarTodos"
+    :medicacoes="medicacoes"
+    @fechar-modal="modalAplicarTodos = false"
+    @buscar="atualizarPagina++"
+  />
+
 </template>
 
 <script setup lang="ts">
@@ -59,10 +73,11 @@ const props = defineProps<{
 
 const saudeMedicacaoStore = useSaudeMedicacaoStore()
 
-const isLoading = ref(true)
-const atualizarPagina = ref(1)
-const medicacaoAberta = ref<SaudeMedicacaoInterface | null>(null)
-const status = ref('Tratamento')
+const isLoading         = ref(true)
+const modalAplicarTodos = ref(false)
+const atualizarPagina   = ref(1)
+const medicacaoAberta   = ref<SaudeMedicacaoInterface | null>(null)
+const status            = ref('Tratamento')
 
 const medicacaoPaginacao = computed(() => saudeMedicacaoStore.getMedicacao)
 const medicacoes = computed(() => saudeMedicacaoStore.getMedicacao.items)
@@ -100,6 +115,11 @@ onMounted(async () => {
 <style lang="scss" scoped>
 
 .tabela-saude-medicacao {
+  .aplicarTodos {
+    margin: 40px;
+    width: 142px;
+  }
+
   .cadastrar-exames {
     height: 40px;
     width: 200px;
