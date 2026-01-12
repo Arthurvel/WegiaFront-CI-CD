@@ -4,7 +4,7 @@ export const cadastrarFichaMedica = {
   itens: [
       {
           nome: 'id_pessoa',
-          label: "Nome do adotante",
+          label: "Nome da pessoa",
           type: 'autoComplete',
           storeOpcoes: {
               store: usePessoaStore,

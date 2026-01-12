@@ -135,6 +135,7 @@ export const menuConfigMixin = ref([
         icone: 'fa-solid fa-gear',
         link: '',
         submenu: [
+            {  nome: 'Editar Conteudos', icone: 'fa fa-font', link: '/configuracao/editar-conteudos', permissao: '' },
             {  nome: 'Permissoes', icone: 'fa-solid fa-user-shield', link: '/configuracao/permissao', permissao: Permissao.VISUALIZAR_PERMISSAO }
         ]
     }

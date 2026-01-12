@@ -10,8 +10,24 @@
 
 <script setup>
 
-const alertStore = useAlertStore()
+const alertStore                        = useAlertStore()
+const configuracaoCampoImagemStore      = useConfiguracaoCampoImagemStore()
+const configuracaoSelecaoParagrafoStore = useConfiguracaoSelecaoParagrafoStore()
 
 const visivel = computed(() => alertStore.getVisivel)
+
+onMounted(async () => {
+  if(!configuracaoCampoImagemStore.getCampoImagemLogo) await configuracaoCampoImagemStore.fetchCampoImagem()
+  if(!configuracaoSelecaoParagrafoStore.getParagrafos.length) await configuracaoSelecaoParagrafoStore.fetchParagrafos()
+
+  useHead({
+    link: [
+      {
+        rel: 'icon',
+        href: configuracaoCampoImagemStore.getCampoImagemLogoUrl
+      }
+    ]
+  })
+})
 
 </script>

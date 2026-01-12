@@ -1,7 +1,8 @@
 <template>
   <div class="contribuicao-container">
     <div class="contribuicao">
-      <h2>Contribua você também!</h2>
+      <img :src="imagemUrl" alt="Logo do sistema" />
+      <h2>{{ contribuicaoTexto?.paragrafo }}</h2>
 
       <div v-if="!socio">
         <h3>Escolha sua forma de contribuição</h3>
@@ -95,10 +96,12 @@ definePageMeta({
   middleware: []
 })
 
-const contribuicaoMeioPagamentoStore = useContribuicaoMeioPagamentoStore()
-const contribuicaoPagamentoStore = useContribuicaoPagamentoStore()
-const socioTipoStore = useSocioTipoStore()
-const alertStore = useAlertStore()
+const contribuicaoMeioPagamentoStore    = useContribuicaoMeioPagamentoStore()
+const contribuicaoPagamentoStore        = useContribuicaoPagamentoStore()
+const socioTipoStore                    = useSocioTipoStore()
+const configuracaoSelecaoParagrafoStore = useConfiguracaoSelecaoParagrafoStore()
+const configuracaoCampoImagemStore      = useConfiguracaoCampoImagemStore()
+const alertStore                        = useAlertStore()
 
 const tipoSelecionado = ref<'unica' | 'mensal'>('unica')
 const modalAberto     = ref(false)
@@ -140,6 +143,10 @@ const meiosPagamentoFiltrados = computed(() => {
       nomeFormatado: tipoAtual.nomes[meio.meio?.toLowerCase() || ''] || meio.meio
     }))
 })
+
+const contribuicaoTexto = computed(() => configuracaoSelecaoParagrafoStore.getContribuicaoMsg)
+
+const imagemUrl = computed(() => configuracaoCampoImagemStore.getCampoImagemLogoUrl)
 
 const tipoEscolhido = (meio: ContribuicaoMeioPagamentoAtivoInterface) => {
   modalAberto.value = true
@@ -248,6 +255,11 @@ onMounted(async () => {
         box-shadow: 0 16px 56px rgba(0, 0, 0, 0.12),
                     0 4px 12px rgba(0, 0, 0, 0.06);
       }
+    }
+
+    img {
+      margin: auto;
+      width: 120px;
     }
 
 

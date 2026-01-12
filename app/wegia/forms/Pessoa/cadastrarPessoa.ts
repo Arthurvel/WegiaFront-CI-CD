@@ -102,6 +102,7 @@ export const cadastrarPessoaAtendido = [
                 value: '',
                 erro: '',
                 formatarParaEnviar: [/\D/g, ''],
+                desabilitado: false,
                 formatarParaAdicionarNoForm: FormatarParaForm.formatarCpf,
                 validacao: ValidateForm.cpfValidacao,
                 obrigatorio: true
