@@ -10,5 +10,14 @@ class ContribuicaoService  extends BaseService <any, any, SocioControleContribui
       return useHttp(`${this.baseRoute}/segunda-via/socio/${cpfCnpj}`);
     }
 
+    enviarComprovanteEmail(body: ContribuicaoEnviarEmailInterface) {
+
+        return useHttp(`${this.baseRoute}/gerar-comprovante/email`, {
+            method: 'POST',
+            body: JSON.stringify(body)
+        });
+    }
+
+
 }
 export default new ContribuicaoService();
