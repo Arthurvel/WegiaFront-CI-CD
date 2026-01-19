@@ -28,7 +28,16 @@ export const useContribuicaoStore = defineStore('contribuicaoStore', {
       } catch (e) {
           throw e;
       }
+    },
+
+    async fetchEnviarComprovanteEmail(body: ContribuicaoEnviarEmailInterface) {
+      try {
+        await ContribuicaoService.enviarComprovanteEmail(body)
+      } catch (e) {
+          throw e;
+      }
     }
+
 
   },
 })
