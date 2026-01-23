@@ -17,7 +17,7 @@ defineProps({
     texto: String,
     classExtra: String,
     type: {
-        type: String,
+        type: String as PropType<'button' | 'submit' | 'reset'>,
         default: 'button'
     },
     bloqueado: {

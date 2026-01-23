@@ -41,8 +41,6 @@ const salvar = async () => {
   if(!novaLogo.value) return alertStore.mostrarAlerta('error', 'Escolha uma imagem!')
   if(!logo.value) return
 
-  console.log(novaLogo.value )
-
   try {
     const formData = new FormData()
     const logoImagem = logo.value?.imagens?.[0]
