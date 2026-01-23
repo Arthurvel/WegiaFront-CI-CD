@@ -16,6 +16,7 @@ export const menuConfigMixin = ref([
             },
             { nome: 'Atendidos', icone: 'fa fa-user', link: '', permissao: [Permissao.CRIAR_ATENDIDO, Permissao.VISUALIZAR_ATENDIDO], submenu:
                 [
+                    { nome: 'Processo de aceitacao', icone: 'fa fa-check-circle', link: '/atendido/aceitacao', submenu: [], permissao: ''},
                     { nome: 'Cadastrar Atendido', icone: 'fa fa-address-book', link: '/atendido/cadastrar', submenu: [], permissao: Permissao.CRIAR_ATENDIDO },
                     { nome: 'Informações Atendidos', icone: 'far fa-address-card', link: '/atendido', submenu: [], permissao: Permissao.VISUALIZAR_ATENDIDO }
                 ]

@@ -227,8 +227,8 @@ const ordernar = (chave: string) => {
 
     .fa-download, .fa-edit {
       background-color: $color-primary;
-      border-radius: 8px; color:
-      $color-white;
+      border-radius: 8px;
+      color: $color-white;
       padding: 12px;
     }
 
