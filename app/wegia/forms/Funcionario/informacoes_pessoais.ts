@@ -51,6 +51,18 @@ export const informacoesPessoais = [
                 obrigatorio: true
             },
             {
+                nome: 'data_nascimento',
+                label: "Data de nascimento",
+                type: 'text',
+                value: '',
+                erro: '',
+                regex: /\D/g,
+                mask: Mascara.data,
+                formatarParaEnviar: [/(^\d{2})\/(\d{2})\/(\d{4})$/, '$3-$2-$1'],
+                formatarParaAdicionarNoForm: FormatarParaForm.formatarDataParaBR,
+                validacao: ValidateForm.dataMenorQueHoje
+            },
+            {
                 nome: 'nome_pai',
                 label: "Nome do pai",
                 type: 'text',
