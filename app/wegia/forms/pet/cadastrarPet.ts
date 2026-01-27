@@ -82,7 +82,7 @@ export const cadastrarPet = {
                 value: '',
                 erro: '',
                 regex: /\D/g,
-                mask: '##/##/####',
+                mask: Mascara.data,
                 formatarParaEnviar: [/(^\d{2})\/(\d{2})\/(\d{4})$/, '$3-$2-$1'],
                 validacao: ValidateForm.dataMenorQueHoje,
                 bloqueado: false,
@@ -96,7 +96,7 @@ export const cadastrarPet = {
                 value: '',
                 erro: '',
                 regex: /\D/g,
-                mask: '##/##/####',
+                mask: Mascara.data,
                 formatarParaEnviar: [/(^\d{2})\/(\d{2})\/(\d{4})$/, '$3-$2-$1'],
                 validacao: ValidateForm.dataMenorQueHoje,
                 bloqueado: false,
@@ -131,6 +131,15 @@ export const enviarCadastroPet = async (
     if(!validacao || foto.erro !== "") return {status: 422, json: {}}
 
     const formData = criarFormData([formulario])
+    const data     = formatFormToJson([formulario])
+
+    const nascimento  = FormatString.parseDataUS(data.data_nascimento)
+    const acolhimento = FormatString.parseDataUS(data.data_acolhimento)
+
+    if (nascimento && acolhimento && acolhimento < nascimento) {
+        mudandoCampoNoFormArray([formulario], 'data_acolhimento', 'erro', 'A data de acolhimento deve ser posterior à data de nascimento.')
+        return { status: 422, json: {} }
+    }
 
     if(foto?.value) {
         formData.append('foto', foto.value)
@@ -166,6 +175,15 @@ export const atualizarPet = async (
     if(!validacao || foto.erro !== "") return {status: 422, json: {}}
 
     const formData = criarFormData([formulario])
+    const data     = formatFormToJson([formulario])
+
+    const nascimento  = FormatString.parseDataUS(data.data_nascimento)
+    const acolhimento = FormatString.parseDataUS(data.data_acolhimento)
+
+    if (nascimento && acolhimento && acolhimento < nascimento) {
+        mudandoCampoNoFormArray([formulario], 'data_acolhimento', 'erro', 'A data de acolhimento deve ser posterior à data de nascimento.')
+        return { status: 422, json: {} }
+    }
 
     if(foto?.value && typeof foto.value !== 'string') {
         formData.append('foto', foto.value)

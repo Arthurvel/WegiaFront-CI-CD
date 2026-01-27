@@ -53,7 +53,6 @@ const enviar = async () => {
 onMounted(() => {
   if(props.etapa) {
     preencherFormulario(props.etapa, [formulario.value])
-    console.log(props.etapa)
     mudandoCampoNoFormArray([formulario.value], 'data_fim', 'invisivel', false)
   }
 })

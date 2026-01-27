@@ -1,5 +1,5 @@
 <template>
-    <FormsEditarBlock 
+    <FormsEditarBlock
         :formulario="formulario"
         @enviarFormulario="enviarFormulario"
     />
@@ -21,6 +21,7 @@ const enviarFormulario = () => {
 }
 
 onMounted(async () => {
+    limparCampos(formulario)
     preencherFormulario(props.pessoa, formulario)
 })
 

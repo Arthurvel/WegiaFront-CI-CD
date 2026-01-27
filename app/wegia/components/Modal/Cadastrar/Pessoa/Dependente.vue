@@ -2,7 +2,7 @@
 
 <Modal @fechar-modal="fecharModal">
 
-    <BreadCrumbTimeLine 
+    <BreadCrumbTimeLine
             :steps=etapas
             :currentStep="etapaAtual"
             @navigate="handleStepChange"
@@ -11,26 +11,26 @@
         <div class="form-container">
 
             <div class="formularios">
-                
-                <FormsVariasSessoes 
+
+                <FormsVariasSessoes
                     v-if="etapaAtual == 1"
                     :formulario="primeiroForm"
                     @enviarFormulario="enviarPrimeiroFormulario"
                 />
-    
-                <FormsVariasSessoes 
+
+                <FormsVariasSessoes
                     v-if="etapaAtual == 2"
                     :formulario="segundoForm"
                     @enviarFormulario="enviarSegundoFormulario"
                 />
 
-                <FormsVariasSessoes 
+                <FormsVariasSessoes
                     v-if="etapaAtual == 3"
                     :formulario="terceiroForm"
                     @enviarFormulario="enviarTerceiroFormulario"
                 />
             </div>
-            
+
         </div>
 
 </Modal>
@@ -54,7 +54,7 @@ const pessoaStore = usePessoaStore()
 
 const etapas = [
     { label: 'Adicionar CPF', icon: 'fa-solid fa-id-card' },
-    { label: 'Cadastrar Funcionario', icon: 'fa-solid fa-user-plus' },
+    { label: 'Cadastrar Pessoa', icon: 'fa-solid fa-user-plus' },
     { label: 'Parentesco', icon: 'fas fa-users' },
 ]
 const etapaAtual = ref(1);
@@ -68,6 +68,7 @@ const enviarPrimeiroFormulario = async () => {
 
     if(!data.enviado) return
 
+    desabilitarCampos(segundoForm, false)
     preencherFormulario(data.json, segundoForm)
     if(data.json?.nome) {
         desabilitarCampos(segundoForm)
@@ -81,12 +82,12 @@ const enviarPrimeiroFormulario = async () => {
 const enviarSegundoFormulario = async () => {
     if(!segundoForm[0].itens[0].desabilitado) {
         const data = await enviarDependenteDocumento(segundoForm)
-        
+
         if(!data.enviado) return
     }
-    
+
     return etapaAtual.value++
-    
+
 }
 
 const enviarTerceiroFormulario = async () => {

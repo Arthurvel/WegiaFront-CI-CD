@@ -4,10 +4,10 @@
             <i class="fas fa-sliders-h"></i>
         </div>
 
-        <Transition name="abrir-modal"> 
-            <div 
-                v-if="modalAberto" 
-                class="modal-atras" 
+        <Transition name="abrir-modal">
+            <div
+                v-if="modalAberto"
+                class="modal-atras"
                 @click.self="fecharModal"
             >
                     <div class="modal-filtro" >
@@ -15,51 +15,51 @@
                             <h3>Filtrar Resultados</h3>
                             <button class="fechar" @click="fecharModal">&times;</button>
                         </div>
-    
-                        
+
+
                         <div class="modal-body">
                             <slot name="inicio" />
-    
+
                             <InputText v-model="buscaLocal" placeholder="Search" />
-    
+
                             <slot name="ordenacao" />
-    
+
                             <div class="ordenacao">
                                 <span>Ordenação</span>
                                 <div>
-                                    <InputSelect 
+                                    <InputSelect
                                         v-model="orderByLocal"
                                         :opcoes="orderByArrayLocal"
                                     />
-    
-                                    <InputSelect 
+
+                                    <InputSelect
                                         v-model="tipoOrderByLocal"
                                         :opcoes="tipoOrderByArray"
                                     />
                                 </div>
                             </div>
-    
+
                             <slot name="paginacao" />
-    
+
                             <div >
                                 <span>Itens Por Página</span>
-                                <InputSelect 
+                                <InputSelect
                                     v-model="itensPorPaginaLocal"
                                     :opcoes="itensPorPaginaArray"
                                 />
                             </div>
-    
+
                             <slot name="fim" />
-                
+
                             <button @click="enviar" class="aplicar-filtro">Aplicar Filtros</button>
                         </div>
                     </div>
             </div>
         </Transition>
-        
+
     </div>
 </template>
-  
+
 <script setup lang="ts">
 
 const props = defineProps({
@@ -94,11 +94,11 @@ const orderByArrayLocal = computed(() => {
 })
 
 const modalAberto = ref(false)
-  
+
 const abrirModal = () => {
     modalAberto.value = true
 }
-  
+
 const fecharModal = () => {
     modalAberto.value = false
 }
@@ -129,7 +129,6 @@ watch(() => props.busca, (value) => {
 
 watch(() => props.orderBy, (value) => {
     if (value !== orderByLocal.value) {
-        console.log(props.orderBy)
         orderByLocal.value = value
     }
   }
@@ -143,7 +142,7 @@ watch(() => props.tipoOrderBy, (value) => {
 )
 
 </script>
-  
+
 <style scoped lang="scss">
 
 .abrir-modal-enter-active,
@@ -176,12 +175,12 @@ watch(() => props.tipoOrderBy, (value) => {
         justify-content: center;
         transition: background-color 0.3s;
         width: 60px;
-    
+
         &:hover {
             background-color: $color-tertiary;
         }
     }
-    
+
     .modal-atras {
         background-color: rgba($color-black, 0.4);
         bottom: 0;
@@ -192,7 +191,7 @@ watch(() => props.tipoOrderBy, (value) => {
         right: 0;
         top: 0;
         z-index: 1000;
-        
+
         .modal-filtro {
             background-color: $color-white;
             box-shadow: -4px 0 10px rgba($color-black, 0.2);
@@ -207,17 +206,17 @@ watch(() => props.tipoOrderBy, (value) => {
             @include sm {
                 max-width: 400px;
             }
-            
+
             @include md {
                 max-width: 480px;
             }
-            
+
             .modal-cabecalho {
                 align-items: center;
                 display: flex;
                 justify-content: space-between;
-            
-            
+
+
                 .fechar {
                     background: none;
                     border: none;
@@ -225,7 +224,7 @@ watch(() => props.tipoOrderBy, (value) => {
                     font-size: 24px;
                 }
             }
-            
+
             .modal-body {
                 display: flex;
                 flex-direction: column;
@@ -233,14 +232,14 @@ watch(() => props.tipoOrderBy, (value) => {
                 .ordenacao {
                     &>div {
                         display: flex;
-                        gap: 32px;                    
+                        gap: 32px;
 
                         .input-select {
                             width: 100%;
                         }
                     }
                 }
-            
+
                 .aplicar-filtro {
                     background-color: $color-primary;
                     border: none;
@@ -248,15 +247,14 @@ watch(() => props.tipoOrderBy, (value) => {
                     color: $color-white;
                     cursor: pointer;
                     padding: 10px;
-                
+
                     &:hover {
                         background-color: $color-primary-opacity;
                     }
                 }
             }
         }
-    }    
+    }
 }
 
 </style>
-  

@@ -150,18 +150,20 @@ const atualiazarPaginadorCompleto = (a : AtendidoOcorrenciaPaginacaoInterface) =
 const buscarOcorrencias = async () => {
 
     isLoading.value = true
+    const params: Partial<AtendidoOcorrenciaBuscarTodosParamsInterface> = {
+        itensPorPagina: String(itensPorPagina.value),
+        pagina: String(paginaAtual.value),
+        ordenacao: orderBy.value,
+        tipoOrdenacao: tipoOrderBy.value,
+        with: 'tipos,atendido.pessoa,funcionario.pessoa,documento'
+    }
 
-    await ocorrenciaStore.fetchBuscarOcorrencias(props.atendido?.idatendido,
-        {
-            id_tipo: tipo.value,
-            buscar:  buscar.value,
-            itensPorPagina: itensPorPagina.value,
-            pagina: paginaAtual.value,
-            ordenacao: orderBy.value,
-            tipoOrdenacao: tipoOrderBy.value,
-            with: 'tipos,atendido.pessoa,funcionario.pessoa,documento'
-        }
-    ).then(response => {
+    if (tipo.value) params.id_tipo = String(tipo.value)
+
+    if (buscar.value) params.buscar = buscar.value
+
+
+    await ocorrenciaStore.fetchBuscarOcorrencias(props.atendido?.idatendido,params).then(response => {
         const o = ocorrenciaStore.getOcorrencias
         atualiazarPaginadorCompleto(o)
     })
@@ -201,7 +203,6 @@ const atualizarFiltrosMobile = async (filtros: any) => {
 
 const clickLinha = async (o: AtendidoOcorrenciaInterface | null = null ) => {
     ocorrencia.value = o
-    console.log(o)
 }
 
 onMounted(async () => {

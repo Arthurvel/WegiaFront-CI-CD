@@ -261,12 +261,16 @@ export const enviarCadastroFuncionario = async (
 
     if(!validacao && imagem.erro.length > 0) return {status: 422}
 
-    const formData = criarFormData(formulario)
+    let dataEnvio;
+
     if (imagem.value) {
-        formData.append('imagem', imagem.value);
+        dataEnvio = criarFormData(formulario)
+        dataEnvio.append('imagem', imagem.value);
+    } else {
+        dataEnvio = formatFormToJson(formulario)
     }
 
-    return await funcionarioStore.fetchCadastrarFuncionario(formData).then((response) => {
+    return await funcionarioStore.fetchCadastrarFuncionario(dataEnvio).then((response) => {
         alertStore.mostrarAlerta('success', 'Funcionario cadastrado com sucesso!')
         return {status: 200}
     }).catch(e => {

@@ -50,14 +50,12 @@ export const preencherFormulario = (
       if (dadosApi[item.nome] !== undefined && dadosApi[item.nome] !== null) {
         let valor = dadosApi[item.nome];
         if (item.formatarParaAdicionarNoForm) {
-          console.log(item.nome)
           valor = item.formatarParaAdicionarNoForm(valor);
         }
         item.value = valor;
       }
     });
   });
-  console.log(formulario)
 };
 
 export const preecherFormularioComCep = (endereco: CepInterface, formulario: { titulo: string; itens: FormularioInterface[] }[]) => {
@@ -116,10 +114,10 @@ export const formatFormToJson = (formulario: { titulo: string; itens: Formulario
   return json
 }
 
-export const desabilitarCampos = (formulario: { titulo: string; itens: FormularioInterface[]}[]) => {
+export const desabilitarCampos = (formulario: { titulo: string; itens: FormularioInterface[]}[], desabilitado = true) => {
     formulario.forEach(secao => {
         secao.itens.forEach(campo => {
-            campo.desabilitado = true
+            campo.desabilitado = desabilitado
         });
     });
 }

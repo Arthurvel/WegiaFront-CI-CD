@@ -2,10 +2,12 @@ class FuncionarioService {
 
     protected baseRoute = '/funcionario'
 
-    async cadastrarFuncionario(body: object) {
-        return await useHttp(`${this.baseRoute}`, {
-            method: 'Post',
-            body: body
+    cadastrarFuncionario(body: object | FormData) {
+        const ehFormData = body instanceof FormData
+
+        return useHttp(`${this.baseRoute}`, {
+            method: 'POST',
+            body: ehFormData ? body : JSON.stringify(body)
         });
     }
 

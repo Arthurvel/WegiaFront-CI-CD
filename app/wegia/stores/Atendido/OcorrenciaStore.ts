@@ -34,7 +34,7 @@ export const useOcorrenciaStore = defineStore('ocorrencia', {
           throw e;
         }
       },
-      async fetchBuscarOcorrencias (id_atendido: number, params: object) {
+      async fetchBuscarOcorrencias (id_atendido: number, params: Partial<AtendidoOcorrenciaBuscarTodosParamsInterface>) {
         try {
           const queryString = new URLSearchParams(params).toString();
           const {data} = await AtendidoService.buscarOcorrencias(id_atendido, queryString) as { data: AtendidoOcorrenciaPaginacaoInterface };

@@ -6,16 +6,16 @@
     >
         <div class="item-container">
             <i :class="icone" v-if="icone"></i>
-            <span v-show="!menuFechado">{{ texto }}</span>
+            <span v-show="menuAberto">{{ texto }}</span>
         </div>
 
-        <div class="seta" v-if="subMenu?.length && !menuFechado">
+        <div class="seta" v-if="subMenu?.length && menuAberto">
             <i class="fas fa-chevron-down" :class="{ aberto: abrirOpcoes }"></i>
         </div>
     </li>
 
     <transition name="slide-fade">
-        <ul v-if="abrirOpcoes && subMenu?.length && !menuFechado" class="submenu">
+        <ul v-if="abrirOpcoes && subMenu?.length && menuAberto" class="submenu">
             <MenuItens
                 v-for="(item, index) in subMenu"
                 :key="index"
@@ -24,7 +24,6 @@
                 :link="item?.link"
                 :subMenu="item?.submenu"
                 :ehSubMenu="true"
-                :menuFechado="menuFechado"
             />
         </ul>
     </transition>
@@ -46,12 +45,30 @@ const props = defineProps({
 });
 
 const router = useRouter();
-const abrirOpcoes = ref(false);
+const menuSectionStore = useMenuSectionStore()
+
+const menuAberto = computed(() => menuSectionStore.getMenu)
+
+const abrirOpcoesLocal = ref(false)
+
+const abrirOpcoes = computed(() => {
+  if (!props.ehSubMenu) {
+    return menuSectionStore.getSubMenu === props.texto
+  }
+  return abrirOpcoesLocal.value
+})
 
 const mudarSubmenuOuNavegar = () => {
+    if(!menuAberto.value) menuSectionStore.setToggleMenu()
+
     if (props.subMenu?.length) {
-        abrirOpcoes.value = !abrirOpcoes.value;
+        if (!props.ehSubMenu) {
+            menuSectionStore.setSubMenu(props.texto!)
+        } else {
+            abrirOpcoesLocal.value = !abrirOpcoesLocal.value
+        }
     } else if (props.link) {
+        menuSectionStore.setToggleMenu()
         router.push(props.link);
     }
 };

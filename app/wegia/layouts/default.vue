@@ -3,12 +3,12 @@
         <Header />
 
         <div class="fundo-de-tela">
-            <Menu :menu-fechado="menuFechado" @toggle="menuFechado = !menuFechado" />
+            <Menu />
 
             <main>
                 <div class="titulo-sessao">
                     <span>
-                        <button v-if="isMobile" class="menu-mobile-btn" @click="toggleMenu">
+                        <button v-if="isMobile" class="menu-mobile-btn" @click="menuSectionStore.setToggleMenu">
                             <i class="fas fa-bars"></i>
                         </button>
                         <h2>{{ titulo }}</h2>
@@ -36,11 +36,6 @@ const titulo = computed(() => menuSectionStore.getTitulo)
 const complemento = computed(() => menuSectionStore.getComplemento)
 
 const isMobile = ref(false)
-const menuFechado = ref(true)
-
-const toggleMenu = () => {
-  menuFechado.value = !menuFechado.value
-}
 
 const checkWidth = () => {
   isMobile.value = window.innerWidth <= 768

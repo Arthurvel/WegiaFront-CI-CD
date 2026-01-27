@@ -130,7 +130,6 @@ const buscarArquivos = async () => {
       totalItens.value = arquivoLocal.totalItens
     })
 
-    console.log(pessoaArquivoStore.getArquivos)
 }
 
 const atualizarTodosFiltros = async (filtros: any) => {
@@ -147,6 +146,7 @@ watch([buscar, itensPorPagina, paginaAtual, orderBy], async () => {
 })
 
 onMounted(async () => {
+
 
   if (
     !pessoaArquivoStore.getArquivos.items ||
