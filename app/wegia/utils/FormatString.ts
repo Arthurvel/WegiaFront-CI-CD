@@ -12,6 +12,13 @@ class FormatString {
       return text
   }
 
+  parseDataUS (data: string): Date | null {
+    if (!data) return null
+
+    const [ano, mes, dia] = data.split('-')
+    return new Date(Number(ano), Number(mes) - 1, Number(dia))
+  }
+
 }
 
 export default new FormatString()

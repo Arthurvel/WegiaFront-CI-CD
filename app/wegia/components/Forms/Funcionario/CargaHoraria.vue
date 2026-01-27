@@ -35,14 +35,14 @@ const enviar = async () => {
 }
 
 onMounted( async () => {
+    limparCampos(formulario.value)
     await cargaHorariaStore.fetchCargaHoraria(props.id_funcionario).then(() => {
         const cargaHorariaLocal = cargaHorariaStore.getCargaHoraria
-        cargaHorariaLocal.id_tipo = cargaHorariaLocal.tipo.id_tipo
-        cargaHorariaLocal.id_escala = cargaHorariaLocal.escala.id_escala
+        const tipoEscala = { tipo: cargaHorariaLocal.tipo.id_tipo, escala: cargaHorariaLocal.escala.id_escala }
         preencherFormulario(cargaHorariaLocal, formulario.value)
+        preencherFormulario(tipoEscala, formulario.value)
     })
 })
-
 
 </script>
 

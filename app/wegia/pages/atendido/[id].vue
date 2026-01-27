@@ -42,7 +42,7 @@
                     />
                 </template>
 
-                <template #dependentes>
+                <template #familiares>
                     <TabelaPessoaDependente v-if="atendido.pessoa" :pessoa="atendido.pessoa"/>
                 </template>
 
@@ -77,7 +77,7 @@ menuSectionStore.setComplemento("Páginas / Atendido")
 
 const abas = ref([
     'Informações Pessoais', 'Endereço', 'Documentação',
-    'Arquivos', 'Dependentes', 'Ocorrências'
+    'Arquivos', 'Familiares', 'Ocorrências'
 ])
 const abaAberta = ref('informacoes-pessoais')
 
@@ -132,14 +132,15 @@ onMounted(async () => {
     gap: 24px;
     padding: 12px;
 
-    @include lg {
+    @include xl {
         flex-direction: row;
         padding: 48px;
     }
 
     .input-file-com-visualizacao {
         width: 100%;
-        @include lg {
+
+        @include xl {
             width: 250px;
         }
     }

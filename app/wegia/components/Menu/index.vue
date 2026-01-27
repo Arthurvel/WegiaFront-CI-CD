@@ -1,25 +1,25 @@
 <template>
-  <div :class="['menu', { 'menu-fechado': menuFechado }]">
+  <div :class="['menu', { 'menu-fechado': !menuAberto }]">
     <div class="menu-titulo">
-      <span v-show="!menuFechado"></span>
-      <div class="menu-hamburguer" @click="$emit('toggle')">
-        <i :class="menuFechado ? 'fas fa-chevron-right' : 'fas fa-chevron-left'"></i>
+      <span v-show="menuAberto"></span>
+      <div class="menu-hamburguer" @click="menuSectionStore.setToggleMenu">
+        <i :class="!menuAberto ? 'fas fa-chevron-right' : 'fas fa-chevron-left'"></i>
       </div>
     </div>
 
     <div class="navbar" >
-        <MenuNavBar :menuFechado="menuFechado" />
+        <MenuNavBar :menuFechado="!menuAberto" />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 
-const props = defineProps<{
-  menuFechado: boolean
-}>()
+const emit = defineEmits([ 'toggle'])
 
-defineEmits([ 'toggle'])
+const menuSectionStore = useMenuSectionStore()
+
+const menuAberto = computed(() => menuSectionStore.getMenu)
 
 const isMobile = ref(false)
 

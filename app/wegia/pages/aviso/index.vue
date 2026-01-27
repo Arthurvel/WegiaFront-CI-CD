@@ -147,7 +147,6 @@ const buscarAvisos = async () => {
 
   isLoading.value = true
   const params : Partial<AvisoBuscarTodosParamsInterface> = {}
-    console.log(status.value)
 
   if(status.value.length > 3) params.ativo = status.value
   if(buscar.value) params.titulo = buscar.value

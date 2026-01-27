@@ -122,8 +122,6 @@ const enviar = async () => {
   } catch(e) {
     const err = e as FetchError<ErroApiInterface>
 
-    console.log(err.response?._data)
-
     if (err.response?._data?.errors?.cpf?.some((msg : string) => msg.includes('unico'))) {
       alertStore.mostrarAlerta('error', `Pedido de aceitação já existe!`)
     }
