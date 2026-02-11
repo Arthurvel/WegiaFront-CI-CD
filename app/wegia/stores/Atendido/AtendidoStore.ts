@@ -55,6 +55,13 @@ export const useAtendidoStore = defineStore('atendido', {
           throw e;
         }
       },
+      async fetchAtualizarAtendido(id: number, body: Partial<AtendidoAtualizarInterface>) {
+        try {
+          await AtendidoService.atualizarAtendido(id, body)
+        } catch (e) {
+          throw e;
+        }
+      },
       async fetchBuscarAtendidos (params: object) {
         try {
           const queryString = new URLSearchParams(params).toString();

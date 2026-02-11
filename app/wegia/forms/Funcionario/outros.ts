@@ -107,6 +107,7 @@ export const outros = [
                 opcoes: [],
                 value: '',
                 erro: '',
+                desabilitado: true
             },
         ]
     }
