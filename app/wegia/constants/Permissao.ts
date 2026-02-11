@@ -17,6 +17,8 @@ export const Permissao = {
   VISUALIZAR_FUNCIONARIO: 'Visualizar Funcionario',
   ATUALIZAR_FUNCIONARIO:  'Atualizar Funcionario',
 
+  ATUALIZAR_CARGO_FUNCIONARIO: 'Atualizar Cargo do Funcionario',
+
   VISUALIZAR_FUNCIONARIO_ARQUIVO: 'Visualizar Arquivo do Funcionario',
   CRIAR_FUNCIONARIO_ARQUIVO: 'Cadastrar Arquivo do Funcionario',
   DELETAR_FUNCIONARIO_ARQUIVO: 'Deletar Arquivo do Funcionario',
@@ -35,6 +37,7 @@ export const Permissao = {
   VISUALIZAR_DEPENDENTE: 'Visualizar Dependente',
 
   CRIAR_ATENDIDO: 'Criar Atendido',
+  ATUALIZAR_ATENDIDO: 'Atualizar Atendido',
   VISUALIZAR_ATENDIDO: 'Visualizar Atendido',
 
   CRIAR_OCORRENCIA: 'Criar Ocorrencia dos atendidos',

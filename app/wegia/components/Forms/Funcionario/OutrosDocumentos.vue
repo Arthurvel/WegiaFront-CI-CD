@@ -42,6 +42,10 @@ onMounted(async () => {
         await funcionarioStore.fetchFuncionario(props.id_funcionario)
     }
 
+    const possuiPermissao = pessoaStore.possuiPermissao(Permissao.ATUALIZAR_CARGO_FUNCIONARIO)
+
+    if(possuiPermissao) mudandoCampoNoFormArray(formulario, 'id_perfil', 'desabilitado', false)
+
     preencherFormulario(funcionarioStore.getFuncionario, formulario)
 
 })
