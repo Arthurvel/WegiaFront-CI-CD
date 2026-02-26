@@ -92,7 +92,7 @@ const aceitacao = computed(() => {
     return {
       ...item,
       nome: item.pessoa.nome,
-      cpf: FormatarParaForm.formatarCpf(item.pessoa.cpf),
+      cpf: item.pessoa.cpf ? FormatarParaForm.formatarCpf(item.pessoa.cpf) : '-',
       status_nome: item.status.descricao
     }
   })
