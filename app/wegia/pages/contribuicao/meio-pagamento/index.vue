@@ -7,7 +7,7 @@
       :linhas="meios?.items ?? []"
       :cabecalhos="[
           { nome: 'Descrição', chave: 'meio', ordenavel: true },
-          { nome: 'Plataforma | Endpoint', chave: 'endPoint', ordenavel: false },
+          { nome: 'Plataforma', chave: 'endPoint', ordenavel: false },
           { nome: 'Status', chave: 'status_descricao', ordenavel: false },
           { nome: 'Ações', chave: 'acao', ordenavel: false },
       ]"
@@ -15,21 +15,11 @@
       :atualizacao="atualizarPagina"
       @buscar="buscarMeios"
       @editar="toggleAbrirModal"
-    >
-      <template #botoes>
-        <butao
-          v-if="pessoaStore.possuiPermissao(Permissao.CRIAR_MEIO_PAGAMENTO_DE_CONTRIBUICAO)"
-          class="cadastrar-meio-pagamento"
-          texto="Cadastrar Meio"
-          @click-botao="toggleAbrirModal"
-        />
-      </template>
-
-    </tabela-schema>
+    />
 
     <modal-cadastrar-contribuicao-meio-pagamento
       v-if="abrirModal"
-      :titulo="meioEditar ? 'Editar Meio de pagamento' : 'Cadastrar Meio de pagamento'"
+      titulo="Editar Meio de pagamento"
       :meio="meioEditar"
       @buscar="atualizarPagina++"
       @fechar-modal="toggleAbrirModal"
@@ -58,7 +48,7 @@ const meios = computed(() => {
   const items = data.items?.map(item => ({
     ...item,
     status_descricao: item.status ? 'Ativado' : 'Desativado',
-    endPoint: `${item.gateway.plataforma} | ${item.gateway.endPoint}`
+    endPoint: `${item.gateway.plataforma}`
   })) ?? []
 
   return {

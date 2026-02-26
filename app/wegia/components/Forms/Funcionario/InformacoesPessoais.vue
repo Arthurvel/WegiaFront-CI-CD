@@ -28,6 +28,7 @@ const enviarFormulario = () => {
 onMounted(async () => {
     const funcionarioLocal = funcionarioStore.getFuncionario
     if((!funcionarioLocal || funcionarioLocal.id_funcionario !== props.id_funcionario) && props.id_funcionario) {
+        limparCampos(formulario)
         await funcionarioStore.fetchFuncionario(props.id_funcionario)
     }
 

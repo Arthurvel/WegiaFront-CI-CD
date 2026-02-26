@@ -10,5 +10,9 @@ class ContribuicaoMeioPagamentoService  extends BaseService <ContribuicaoMeioPag
       return await useHttp(`${this.baseRoute}/filtro`);
     }
 
+    async ativo() {
+      return await useHttp(`${this.baseRoute}/ativos`);
+    }
+
 }
 export default new ContribuicaoMeioPagamentoService();

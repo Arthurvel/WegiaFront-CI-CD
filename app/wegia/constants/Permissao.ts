@@ -17,6 +17,8 @@ export const Permissao = {
   VISUALIZAR_FUNCIONARIO: 'Visualizar Funcionario',
   ATUALIZAR_FUNCIONARIO:  'Atualizar Funcionario',
 
+  ATUALIZAR_CARGO_FUNCIONARIO: 'Atualizar Cargo do Funcionario',
+
   VISUALIZAR_FUNCIONARIO_ARQUIVO: 'Visualizar Arquivo do Funcionario',
   CRIAR_FUNCIONARIO_ARQUIVO: 'Cadastrar Arquivo do Funcionario',
   DELETAR_FUNCIONARIO_ARQUIVO: 'Deletar Arquivo do Funcionario',
@@ -35,6 +37,7 @@ export const Permissao = {
   VISUALIZAR_DEPENDENTE: 'Visualizar Dependente',
 
   CRIAR_ATENDIDO: 'Criar Atendido',
+  ATUALIZAR_ATENDIDO: 'Atualizar Atendido',
   VISUALIZAR_ATENDIDO: 'Visualizar Atendido',
 
   CRIAR_OCORRENCIA: 'Criar Ocorrencia dos atendidos',
@@ -151,9 +154,7 @@ export const Permissao = {
 
   // Contribuicao
 
-  CRIAR_GATEWAY_DE_CONTRIBUICAO: 'Criar Gateway de contribuição',
   VISUALIZAR_GATEWAY_DE_CONTRIBUICAO: 'Visualizar Gateway de contribuição',
-  ATUALIZAR_GATEWAY_DE_CONTRIBUICAO: 'Atualizar Gateway de contribuição',
 
   CRIAR_MEIO_PAGAMENTO_DE_CONTRIBUICAO: 'Criar meio de pagamento de contribuição',
   VISUALIZAR_MEIO_PAGAMENTO_DE_CONTRIBUICAO: 'Visualizar meio de pagamento de contribuição',
@@ -162,6 +163,23 @@ export const Permissao = {
   CRIAR_REGRAS_PAGAMENTO_DE_CONTRIBUICAO: 'Criar regras de pagamento de contribuição',
   VISUALIZAR_REGRAS_PAGAMENTO_DE_CONTRIBUICAO: 'Visualizar regras de pagamento de contribuição',
   ATUALIZAR_REGRAS_PAGAMENTO_DE_CONTRIBUICAO: 'Atualizar regras de pagamento de contribuição',
+
+  VISUALIZAR_CONTRIBUICOES: 'Visualizar as contribuições',
+
+  VISUALIZAR_SOCIO: 'Visualizar os Socios',
+  VISUALIZAR_SOCIO_ANIVERSARIANTE: 'Visualizar os Socios Aniversariante',
+  VISUALIZAR_SOCIO_GRAFICO: 'Visualizar os Socios Gráfico',
+  VISUALIZAR_SOCIO_RELATORIO: 'Visualizar os Socios Relatorio',
+
+  ATUALIZAR_SOCIO: 'Atualizar o Socio',
+
+  CRIAR_TAG_SOCIO: 'Criar Tag de Socio',
+  VISUALIZAR_TAG_SOCIO: 'Visualizar Tag de Socio',
+  ATUALIZAR_TAG_SOCIO: 'Atualizar Tag de Socio',
+
+  SINCRONIZAR_PAGAMENTO: 'Sincronizar pagamentos',
+
+  // Permissoes
 
   ATUALIZAR_SENHA_DE_OUTRAS_PESSOAS: 'Atualizar senha de outras pessoas',
 };

@@ -1,27 +1,22 @@
 <template>
     <div class="login">
         <div class="login-text-image">
-            <img src="@/assets/img/logo_wegia.png" alt="Logo Wegia">
+            <img :src="logoUrl" alt="Logo Wegia">
             <div>
                 <h2>CONHEÇA</h2>
-                <p>O WEGIA é um software livre licenciado pela GNU/GPL v3.</p>
+                <p>{{ conheca?.paragrafo }}</p>
             </div>
             <div class="objetivo">
                 <h2>OBJETIVO</h2>
-                <p>Promover uma boa administração ao fornecer serviços de ajuda e controle de estoques, gerenciamento de funcionários e pessoal, visando um maior proveito de recursos.</p>
-                <p>Entre com suas credenciais padrão de administrador para configurar o sistema:</p>
-                <div>
-                    <p>usuário: admin</p>
-                    <p>senha: wegia</p>
-                </div>
+                <p>{{ objetivo?.paragrafo }}</p>
             </div>
         </div>
         <div class="login-box">
             <div class="login-header">
-                <img src="@/assets/img/logo_wegia.png" alt="Logo Wegia">
+                <img :src="logoUrl" alt="Logo Wegia">
                 <div>
-                    <h2>WeGIA</h2>
-                    <h2>Web Gerenciador Institucional</h2>
+                   <h2>{{ titulo?.paragrafo }}</h2>
+                   <h3>{{ subtitulo?.paragrafo }}</h3>
                 </div>
             </div>
             <form @submit.prevent="enviarFormulario">
@@ -31,21 +26,32 @@
             </form>
         </div>
     </div>
+    <footer>
+        <p>{{ footer?.paragrafo }}</p>
+    </footer>
 </template>
 
 <script setup lang="ts">
-
-import { useAuthStore } from '~/stores/authStore';
 
 definePageMeta({
   layout: false
 });
 
-const authStore = useAuthStore()
+const authStore                         = useAuthStore()
+const configuracaoCampoImagemStore      = useConfiguracaoCampoImagemStore()
+const configuracaoSelecaoParagrafoStore = useConfiguracaoSelecaoParagrafoStore()
+
 const credenciais = reactive({
     cpf: '',
     senha: ''
 })
+
+const logoUrl   = computed(() => configuracaoCampoImagemStore.getCampoImagemLogoUrl)
+const titulo    = computed(() => configuracaoSelecaoParagrafoStore.getTitulo)
+const subtitulo = computed(() => configuracaoSelecaoParagrafoStore.getSubtitulo)
+const footer    = computed(() => configuracaoSelecaoParagrafoStore.getRodape)
+const conheca   = computed(() => configuracaoSelecaoParagrafoStore.getConheca)
+const objetivo  = computed(() => configuracaoSelecaoParagrafoStore.getObjetivo)
 
 const enviarFormulario = () => {
     authStore.fetchLogin(credenciais)
@@ -150,6 +156,16 @@ const enviarFormulario = () => {
             flex-direction: column;
             gap: 16px;
         }
+    }
+}
+
+footer {
+    background: $color-quaternary;
+    padding: 8px;
+
+    p {
+        color: $color-white;
+        font-size: 10px;
     }
 }
 

@@ -34,7 +34,7 @@ export const cadastrarAtendido = [
             }
         ]
     }
-        
+
 ];
 
 export const enviarCadastroAtendido = async (
@@ -43,15 +43,13 @@ export const enviarCadastroAtendido = async (
 ) => {
     const atendidoStore = useAtendidoStore();
     const alertStore = useAlertStore();
-   
+
     const validacao = await ValidateForm.validate(formulario)
     if(!validacao) return {status: 422, json: {}}
 
     const formData = criarFormData(formulario)
     const json : { [key: string]: any } = formDataParaJson(formData)
     json.pessoa_id_pessoa = id_pessoa
-    console.log(json)
-    console.log(id_pessoa)
 
     return await atendidoStore.fetchAtendido(json).then((response) => {
         alertStore.mostrarAlerta('success', 'Funcionario cadastrado com sucesso!')

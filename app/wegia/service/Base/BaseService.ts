@@ -12,7 +12,7 @@ export default class BaseService<TCriar, TAtualizar, TParams> {
             method: 'POST',
             body: ehFormData ? body : JSON.stringify(body)
         });
-  }
+    }
 
   async listar(params?: Partial<TParams>) {
       const query = params ? `?${new URLSearchParams(params).toString()}` : '';

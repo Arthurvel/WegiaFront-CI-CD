@@ -16,6 +16,7 @@ export const menuConfigMixin = ref([
             },
             { nome: 'Atendidos', icone: 'fa fa-user', link: '', permissao: [Permissao.CRIAR_ATENDIDO, Permissao.VISUALIZAR_ATENDIDO], submenu:
                 [
+                    { nome: 'Processo de aceitacao', icone: 'fa fa-check-circle', link: '/atendido/aceitacao', submenu: [], permissao: ''},
                     { nome: 'Cadastrar Atendido', icone: 'fa fa-address-book', link: '/atendido/cadastrar', submenu: [], permissao: Permissao.CRIAR_ATENDIDO },
                     { nome: 'Informações Atendidos', icone: 'far fa-address-card', link: '/atendido', submenu: [], permissao: Permissao.VISUALIZAR_ATENDIDO }
                 ]
@@ -90,7 +91,8 @@ export const menuConfigMixin = ref([
         link: '',
         permissao: [Permissao.CRIAR_FICHA_MEDICA, Permissao.VISUALIZAR_FICHA_MEDICA],
         submenu: [
-            {  nome: 'Paciente', icone: 'fa-solid fa-user-injured', link: '', permissao: [Permissao.CRIAR_FICHA_MEDICA, Permissao.VISUALIZAR_FICHA_MEDICA], submenu:
+            {
+                nome: 'Paciente', icone: 'fa-solid fa-user-injured', link: '', permissao: [Permissao.CRIAR_FICHA_MEDICA, Permissao.VISUALIZAR_FICHA_MEDICA], submenu:
                 [
                     {nome: 'Cadastrar Ficha Médica', icone: '', link: '/saude/cadastrar/ficha-medica', permissao: Permissao.CRIAR_FICHA_MEDICA },
                     {nome: 'Fichas Médica', icone: '', link: '/saude/ficha-medica', permissao: Permissao.VISUALIZAR_FICHA_MEDICA }
@@ -99,12 +101,32 @@ export const menuConfigMixin = ref([
         ]
     },
     {
+        nome: 'Socios',
+        icone: 'fa fa-users',
+        link: '',
+        permissao: '',
+        submenu: [
+            {  nome: 'Lista de Sócios', icone: 'fa fa-users', link: '/socio', permissao: Permissao.VISUALIZAR_SOCIO, submenu: [] },
+            {  nome: 'Relatórios Sócios', icone: 'fa fa-clipboard', link: '/socio/relatorio', permissao: Permissao.VISUALIZAR_SOCIO_RELATORIO, submenu: [] },
+            {  nome: 'Contribuições', icone: 'fa fa-money-bill', link: '', permissao: '', submenu:
+                [
+                    { nome: 'Gerar carnê/boleto para sócio', icone: '', link: '/socio/gerar-carne-boleto', permissao: '', submenu: [] },
+                    { nome: 'Controle de Contribuições', icone: '', link: '/socio/controle-contribuicao', permissao: Permissao.VISUALIZAR_CONTRIBUICOES, submenu: [] }
+                ]
+            },
+            {  nome: 'Extra', icone: 'far fa-plus-square', link: '', permissao: [Permissao.VISUALIZAR_TAG_SOCIO], submenu:
+                [
+                    { nome: 'Tags', icone: '', link: '/socio/tag', permissao: Permissao.VISUALIZAR_TAG_SOCIO, submenu: [] },
+                ]
+            },
+        ]
+    },
+    {
         nome: 'Contribuição',
         icone: 'fa-solid fa-hand-holding-heart',
         link: '',
         permissao: [ Permissao.VISUALIZAR_GATEWAY_DE_CONTRIBUICAO, Permissao.VISUALIZAR_MEIO_PAGAMENTO_DE_CONTRIBUICAO, Permissao.VISUALIZAR_REGRAS_PAGAMENTO_DE_CONTRIBUICAO ],
         submenu: [
-            {  nome: 'Gateway de pagamento', icone: 'fa-solid fa-building', link: '/contribuicao/gateway', submenu: [], permissao: Permissao.VISUALIZAR_GATEWAY_DE_CONTRIBUICAO },
             {  nome: 'Meio de pagamento', icone: 'fa-regular fa-credit-card', link: '/contribuicao/meio-pagamento', submenu: [], permissao: Permissao.VISUALIZAR_MEIO_PAGAMENTO_DE_CONTRIBUICAO },
             {  nome: 'Regras de pagamento', icone: 'fa-solid fa-circle-exclamation', link: '/contribuicao/meio-pagamento/regra', submenu: [], permissao: Permissao.VISUALIZAR_REGRAS_PAGAMENTO_DE_CONTRIBUICAO }
         ]
@@ -114,6 +136,7 @@ export const menuConfigMixin = ref([
         icone: 'fa-solid fa-gear',
         link: '',
         submenu: [
+            {  nome: 'Editar Conteudos', icone: 'fa fa-font', link: '/configuracao/editar-conteudos', permissao: '' },
             {  nome: 'Permissoes', icone: 'fa-solid fa-user-shield', link: '/configuracao/permissao', permissao: Permissao.VISUALIZAR_PERMISSAO }
         ]
     }

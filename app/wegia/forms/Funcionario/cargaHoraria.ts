@@ -7,7 +7,7 @@ export const cargaHorariaForm = [
         titulo: 'Carga Horária',
         itens: [
             {
-                nome: 'id_escala',
+                nome: 'escala',
                 label: "Escala",
                 type: 'select',
                 storeOpcoes: {
@@ -22,7 +22,7 @@ export const cargaHorariaForm = [
                 obrigatorio: true
             },
             {
-                nome: 'id_tipo',
+                nome: 'tipo',
                 label: "Tipo",
                 type: 'select',
                 storeOpcoes: {
@@ -47,7 +47,7 @@ export const cargaHorariaForm = [
                 value: '',
                 erro: '',
                 validacao: ValidateForm.obrigatorio,
-                obrigatorio: true 
+                obrigatorio: true
             },
             {
                 nome: 'saida1',
@@ -60,7 +60,7 @@ export const cargaHorariaForm = [
                 value: '',
                 erro: '',
                 validacao: ValidateForm.obrigatorio,
-                obrigatorio: true 
+                obrigatorio: true
             },
             {
                 nome: 'entrada2',
@@ -73,7 +73,7 @@ export const cargaHorariaForm = [
                 value: '',
                 erro: '',
                 validacao: ValidateForm.obrigatorio,
-                obrigatorio: true 
+                obrigatorio: true
             },
             {
                 nome: 'saida2',
@@ -86,7 +86,7 @@ export const cargaHorariaForm = [
                 value: '',
                 erro: '',
                 validacao: ValidateForm.obrigatorio,
-                obrigatorio: true 
+                obrigatorio: true
             },
             {
                 nome: 'dias_trabalhados',
@@ -128,7 +128,7 @@ export const cargaHorariaForm = [
             },
         ]
     }
-        
+
 ];
 
 export const enviarCargaHoraria = async (formulario: { titulo: string; itens: FormularioInterface[] }[], id_funcionario: number) => {
@@ -138,7 +138,7 @@ export const enviarCargaHoraria = async (formulario: { titulo: string; itens: Fo
     const validacao = await ValidateForm.validate(formulario)
 
     if(!validacao) return
-    
+
     const formData = criarFormData(formulario)
     const json = formDataParaJson(formData);
 
@@ -162,7 +162,7 @@ const calcularCargaHorariaSemanal = (json) => {
     const minutosTrabalhados = tempo1 + tempo2;
     const horas = Math.floor(minutosTrabalhados / 60);
     const minutos = minutosTrabalhados % 60;
-    const diaria = `${horas.toString().padStart(2, '0')}:${minutos.toString().padStart(2, '0')}`; 
+    const diaria = `${horas.toString().padStart(2, '0')}:${minutos.toString().padStart(2, '0')}`;
 
     const diasTrabalhados = json.dias_trabalhados ? json.dias_trabalhados.split(',').length : 0;
     const cargaSemanalMin = minutosTrabalhados * diasTrabalhados;

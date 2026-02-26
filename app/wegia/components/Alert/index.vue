@@ -8,7 +8,7 @@
       <div class="timeline"></div>
     </div>
 </template>
-  
+
 <script setup lang="ts">
 
 const alertStore = useAlertStore()
@@ -29,7 +29,7 @@ onUnmounted(() => {
   clearTimeout(timeoutId);
 });
 
-  
+
 const iconClass = computed(() => {
   switch (tipo.value) {
     case 'success':
@@ -44,9 +44,9 @@ const iconClass = computed(() => {
       return 'fas fa-info-circle';
   }
 });
-  
+
 </script>
-  
+
 <style scoped lang="scss">
 
 @keyframes timeline {
@@ -67,7 +67,7 @@ const iconClass = computed(() => {
   justify-content: space-between;
   left: 50%;
   margin-bottom: 16px;
-  overflow: hidden; 
+  overflow: hidden;
   padding: 12px 16px;
   position: absolute;
   top: 8px;
@@ -78,21 +78,21 @@ const iconClass = computed(() => {
 
   &.success {
     background-color: $color-primary;
-    border: 1px solid darken($color-primary, 10%);
+    border: 1px solid color.scale($color-primary, $lightness: -10%);
     color: white;
     z-index: 99999999;
   }
 
   &.error {
     background-color: $color-error;
-    border: 1px solid darken($color-error, 10%);
+    border: 1px solid color.scale($color-error, $lightness: -10%);
     color: white;
     z-index: 99999999;
   }
 
   &.warning {
     background-color: $color-warning;
-    border: 1px solid darken($color-warning, 10%);
+    border: 1px solid color.scale($color-warning, $lightness: -10%);
     color: white;
     z-index: 99999999;
   }
@@ -100,7 +100,7 @@ const iconClass = computed(() => {
   &.info {
     background-color: $color-intercurrences;
     color: white;
-    border: 1px solid darken($color-intercurrences, 10%);
+    border: 1px solid color.scale($color-intercurrences, $lightness: -10%);
     z-index: 99999999;
   }
 

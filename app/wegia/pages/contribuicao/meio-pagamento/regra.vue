@@ -7,7 +7,7 @@
       :linhas="regrasMeiosPagamento?.items ?? []"
       :cabecalhos="[
           { nome: 'Meio de Pagamento', chave: 'meio', ordenavel: true },
-          { nome: 'Plataforma | Endpoint', chave: 'endPoint', ordenavel: false },
+          { nome: 'Plataforma', chave: 'endPoint', ordenavel: false },
           { nome: 'Regra', chave: 'regra_nome', ordenavel: false },
           { nome: 'Valor', chave: 'valor', ordenavel: true },
           { nome: 'Status', chave: 'status_descricao', ordenavel: false },
@@ -61,7 +61,7 @@ const regrasMeiosPagamento = computed(() => {
     ...item,
     meio: item.meio_pagamento.meio,
     status_descricao: item.status ? 'Ativado' : 'Desativado',
-    endPoint: `${item.meio_pagamento.gateway.plataforma} | ${item.meio_pagamento.gateway.endPoint}`,
+    endPoint: `${item.meio_pagamento.gateway.plataforma}`,
     regra_nome: item?.regra?.regra ? item.regra.regra : 'Sem regra',
   })) ?? []
 

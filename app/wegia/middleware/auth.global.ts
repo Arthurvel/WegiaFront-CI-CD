@@ -1,6 +1,17 @@
 export default defineNuxtRouteMiddleware((to, from) => {
     const pessoaStore = usePessoaStore();
 
+    const publicRoutes = [
+        '/contribuicao',
+        '/contribuicao/segunda-via',
+        '/contribuicao/gerar-comprovante',
+        '/login'
+    ]
+
+    if (publicRoutes.includes(to.path)) {
+        return
+    }
+
     if (process.client) {
         const authCookie = buscarTokenCookie()
 

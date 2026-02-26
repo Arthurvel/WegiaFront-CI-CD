@@ -22,6 +22,18 @@ class FormatarParaForm {
         );
     }
 
+    formatarCpfOuCnpj(valor: string) {
+
+        const valorLimpo = valor.replace(/\D/g, '');
+
+        if(valor.length > 11) {
+            return this.formatarCnpj(valor)
+        }
+
+        return this.formatarCpf(valor)
+
+    }
+
     formatarRg(rg: string): string {
         const rgLimpo = rg.replace(/\D/g, '');
 
@@ -74,6 +86,15 @@ class FormatarParaForm {
 
     formatarDinheiro(valor: string): string {
         return valor.replace('.', ',');
+    }
+
+    formatarDataParaBR(data: string): string {
+        if (!data) return '';
+
+        const [ano, mes, dia] = data.split('-');
+        if (!ano || !mes || !dia) return data;
+
+        return `${dia}/${mes}/${ano}`;
     }
 }
 

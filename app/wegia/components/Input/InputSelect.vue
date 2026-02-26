@@ -183,7 +183,7 @@ const abrirModal = () => {
             transition: color 0.2s, transform 0.2s;
 
             &:hover {
-                color: darken($color-primary, 10%);
+                color: color.scale($color-primary, $lightness: -10%);
                 transform: rotate(180deg)
             }
         }

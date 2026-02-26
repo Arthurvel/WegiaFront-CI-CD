@@ -1,11 +1,16 @@
 <template>
     <h2 class="sem-permissao" v-if="!pessoaStore.possuiPermissao(Permissao.VISUALIZAR_ATENDIDO)">Você não possui permissão!</h2>
     <div class="atendido-id" v-else>
-        <InputFileComVisualizacao v-model="imagemForm.value" :mimeType="imagemForm.mimeType" :erro="imagemForm.erro" :semPermissao="!pessoaStore.possuiPermissao(Permissao.ATUALIZAR_PESSOA)" >
-            <template #embaixoImagem>
-                <Butao texto="Atualizar" class="botao-atualizar-imagem" @click-botao="salvarImagem" v-if="pessoaStore.possuiPermissao(Permissao.ATUALIZAR_PESSOA)" />
-            </template>
-        </InputFileComVisualizacao>
+        <div class="form-esquerdo">
+            <InputFileComVisualizacao v-model="imagemForm.value" :mimeType="imagemForm.mimeType" :erro="imagemForm.erro" :semPermissao="!pessoaStore.possuiPermissao(Permissao.ATUALIZAR_PESSOA)" >
+                <template #embaixoImagem>
+                    <Butao texto="Atualizar" class="botao-atualizar-imagem" @click-botao="salvarImagem" v-if="pessoaStore.possuiPermissao(Permissao.ATUALIZAR_PESSOA)" />
+                </template>
+            </InputFileComVisualizacao>
+
+            <Butao :texto="atendido?.atendido_status_idatendido_status === 1 ? 'Desativar' : 'Ativar'" class="botao-atualizar-status" @click-botao="atualizarStatus" v-if="pessoaStore.possuiPermissao(Permissao.ATUALIZAR_ATENDIDO)" />
+        </div>
+
 
         <div class="formularios">
             <Loading v-if="isLoading" class="loading" />
@@ -42,7 +47,7 @@
                     />
                 </template>
 
-                <template #dependentes>
+                <template #familiares>
                     <TabelaPessoaDependente v-if="atendido.pessoa" :pessoa="atendido.pessoa"/>
                 </template>
 
@@ -77,7 +82,7 @@ menuSectionStore.setComplemento("Páginas / Atendido")
 
 const abas = ref([
     'Informações Pessoais', 'Endereço', 'Documentação',
-    'Arquivos', 'Dependentes', 'Ocorrências'
+    'Arquivos', 'Familiares', 'Ocorrências'
 ])
 const abaAberta = ref('informacoes-pessoais')
 
@@ -91,13 +96,18 @@ const imagemForm = ref<{
     mimeType: 'png|jpg|jpeg'
 })
 
-const salvarImagem = async () => {
-    imagemForm.value.erro = ValidateForm.arquivoValidacao(imagemForm.value.value, imagemForm.value.mimeType, true)
+const isLoading = ref(true)
 
-    if(imagemForm.value.erro != "" || imagemForm.value.value == null) return
+const salvarImagem = async () => {
+    const file = imagemForm.value.value
+    if (!file || !(file instanceof File)) return
+
+    imagemForm.value.erro = ValidateForm.arquivoValidacao(file, imagemForm.value.mimeType, true)
+
+    if(imagemForm.value.erro != "" || file == null) return
 
     const formData = new FormData()
-    formData.append('imagem', imagemForm.value.value)
+    formData.append('imagem', file)
 
     if(!atendido.value.pessoa) return
 
@@ -108,12 +118,25 @@ const salvarImagem = async () => {
     })
 }
 
-const isLoading = ref(true)
+const atualizarStatus = async () => {
+    const body = {
+        atendido_status_idatendido_status: atendido.value.atendido_status_idatendido_status === 1 ? 2 : 1
+    }
+
+    try {
+        await atendidoStore.fetchAtualizarAtendido(id_atendido, body)
+        alertStore.mostrarAlerta('success', 'Atendido atualizado com sucesso')
+        await atendidoStore.fetchBuscarAtendidoId(id_atendido, 'pessoa,atendidoStatus')
+    } catch (e) {
+        alertStore.mostrarAlerta('error', 'Erro ao atualizar o atendido')
+    }
+
+}
 
 onMounted(async () => {
     const id: number = Number(router.currentRoute.value.params.id);
 
-    await atendidoStore.fetchBuscarAtendidoId(id, 'pessoa')
+    await atendidoStore.fetchBuscarAtendidoId(id, 'pessoa,atendidoStatus')
 
     const pessoaLocal = atendidoStore.getAtendido.pessoa
     if(pessoaLocal) {
@@ -132,27 +155,42 @@ onMounted(async () => {
     gap: 24px;
     padding: 12px;
 
-    @include lg {
+    @include xl {
         flex-direction: row;
         padding: 48px;
     }
 
-    .input-file-com-visualizacao {
-        width: 100%;
-        @include lg {
-            width: 250px;
+    .form-esquerdo {
+        .input-file-com-visualizacao {
+            height: auto;
+            width: 100%;
+
+            @include xl {
+                width: 250px;
+            }
+        }
+
+        .botao-atualizar-imagem {
+            background-color: $color-octonary;
+            transition: 0.5s;
+
+            &:hover {
+                background-color: $color-tenth;
+                color: $color-black;
+            }
+        }
+
+        .botao-atualizar-status {
+            background-color: $color-primary;
+            margin-top: 16px;
+            transition: 0.5s;
+
+            &:hover {
+                background-color: $color-primary-opacity;
+            }
         }
     }
 
-    .botao-atualizar-imagem {
-        background-color: $color-octonary;
-        transition: 0.5s;
-
-        &:hover {
-            background-color: $color-tenth;
-            color: $color-black;
-        }
-    }
 
     .formularios {
         width: 100%;

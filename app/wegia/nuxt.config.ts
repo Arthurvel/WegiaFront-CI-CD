@@ -15,6 +15,8 @@ export default defineNuxtConfig({
     public: {
       BASE_URL_API_WEGIA: process.env.BASE_URL_API_WEGIA,
       BASE_URL_API_CEP: process.env.BASE_URL_API_CEP,
+      BASE_URL_API_PAGAR_ME: process.env.BASE_URL_API_PAGAR_ME,
+      PUBLIC_KEY_PAGAR_ME: process.env.PUBLIC_KEY_PAGAR_ME,
     },
 
   },
@@ -53,6 +55,22 @@ export default defineNuxtConfig({
             });
           },
         },
+        '/api-pagar-me': {
+          target: process.env.BASE_URL_API_PAGAR_ME,
+          changeOrigin: true,
+          rewrite: path => path.replace(/^\/api-pagar-me/, ''),
+          configure: (proxy, _options) => {
+            proxy.on('error', (err, _req, _res) => {
+              console.log('proxy error', err);
+            });
+            proxy.on('proxyReq', (proxyReq, req, _res) => {
+              console.log('Sending Request to the Target:', req.method, req.url);
+            });
+            proxy.on('proxyRes', (proxyRes, req, _res) => {
+              console.log('Received Response from the Target:', proxyRes.statusCode, req.url);
+            });
+          },
+        },
       },
       watch: {
         usePolling: true,
@@ -63,6 +81,7 @@ export default defineNuxtConfig({
       preprocessorOptions: {
         scss: {
           additionalData: `
+            @use "sass:color";
             @use "@/assets/scss/variables" as *;
             @use "@/assets/scss/responsive" as *;
           `,

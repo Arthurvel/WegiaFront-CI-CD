@@ -21,6 +21,14 @@ class AtendidoService {
         });
     }
 
+    async atualizarAtendido(id: number, body: Partial<AtendidoAtualizarInterface>) {
+        return await useHttp(`${this.baseRoute}/${id}`, {
+            method: 'PUT',
+            body: body,
+        });
+    }
+
+
     async buscarStatus() {
         return await useHttp(`${this.baseRoute}/status`, {
             method: 'GET',
